@@ -991,6 +991,20 @@ body::before{background:radial-gradient(ellipse at 80% 0%,#4a263539,transparent 
 #page-continent .realm-explore-heading{margin-top:14px}
 @media(max-width:680px){#page-continent .realm-cover-title h1{font-size:clamp(30px,8vw,44px)}#page-continent .continent-atlas-shell .map-wrap{aspect-ratio:auto;height:clamp(260px,75vw,440px)}#page-continent .continent-atlas-shell .map-svg.strategic-atlas{width:auto;min-width:0;height:100%;max-width:none}#page-continent .continent-atlas-shell .map-head{padding:10px 12px}#page-continent .continent-atlas-shell .map-tools{display:none}}
 
+
+/* V2 · 위치 유지형 열람 UI */
+html{scroll-behavior:auto;overflow-anchor:none;scrollbar-gutter:stable}
+#realmExpander{scroll-snap-type:none;overflow-anchor:none}
+#realmExpander .realm-strip{scroll-snap-align:none}
+#factionQuickDialog{width:min(1000px,calc(100% - 32px));max-width:none;max-height:90dvh;padding:0;margin:auto;border:1px solid #9b7c796f;border-radius:12px;color:#f2e9e6;background:#19151e;box-shadow:0 24px 100px #000c;overflow:auto;overscroll-behavior:contain;overflow-anchor:none}
+#factionQuickDialog::backdrop{background:#09070cbd;backdrop-filter:blur(4px)}
+.faction-quick-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:#1d1721f5;border-bottom:1px solid #9b7c7955}
+.faction-quick-header small{color:#c5a899;font-size:11px;letter-spacing:1px}.faction-quick-header h2{font-size:23px;margin:5px 0 0;color:#f1e2d6}
+#factionQuickClose{width:44px;height:44px;flex:none;border:1px solid #9b7c796f;background:#382630;color:#f1e2d6;border-radius:6px;font-size:26px}
+#page-factions #factionQuickBody{padding:20px;animation:none}
+#page-factions #factionQuickBody .fac2-chapter{margin:0;min-width:0}
+@media(max-width:600px){.faction-quick-header{padding:12px 14px}.faction-quick-header h2{font-size:18px}#page-factions #factionQuickBody{padding:12px}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1087,6 +1101,7 @@ body::before{background:radial-gradient(ellipse at 80% 0%,#4a263539,transparent 
   <div class="fac2-index-head"><span>EXPLORE FACTIONS <b>08</b></span><small>국가를 선택하면 아래 전략 보고서가 전환됩니다</small></div>
   <div class="fac-picker fac2-picker" id="factionCards" aria-label="국가별 세력 선택"></div>
   <div id="factionDetail" class="fac-detail fac2-detail" aria-live="polite"></div>
+  <dialog id="factionQuickDialog" aria-labelledby="factionQuickTitle"><div class="faction-quick-shell"><header class="faction-quick-header"><div><small id="factionQuickCountry"></small><h2 id="factionQuickTitle"></h2></div><button type="button" id="factionQuickClose" aria-label="전략 보고서 닫기" autofocus>×</button></header><div id="factionQuickBody" class="fac2-detail"></div></div></dialog>
   <p class="fac-bottom-note" id="factionSeasonText">동부대륙 8개 국가의 제도, 군사, 권력 구조에 대한 전략적 분석.</p>
 </section>
       <section class="page" id="page-figures"><div class="page-head cin-figures-head" data-image-slot="figuresHeader"><div class="eyebrow">HIGH-VALUE PERSONNEL</div><h1 class="hero-title">핵심 <span>인물</span></h1><p class="hero-desc">동부대륙 8개국의 핵심 인물 24명과 서브 조연 24명, 마왕군 직속 간부 7인을 소개합니다. 핵심 인물을 선택하면 전신 포스터와 상세 기록을 열람할 수 있습니다.</p></div><div class="archive-grid" id="figureCards"></div><p class="section-explain" id="figureSeasonText">핵심 인물은 상세 열람이 가능하며, 기타 주요 인물은 목록에서 확인할 수 있습니다.</p></section>
@@ -2345,10 +2360,6 @@ function renderRealmExpander(){
  applyImageSlots(host);
  host.querySelectorAll('[data-realm-strip]').forEach(b=>b.addEventListener('click',()=>{
   const i=Number(b.dataset.realmStrip);if(i!==selectedIndex)selectSector(i);
-  if(window.matchMedia('(max-width:850px)').matches){
-    const left=b.offsetLeft-(host.clientWidth-b.clientWidth)/2;
-    host.scrollTo({left:Math.max(0,left),behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
-  }
  }));
  renderRealmExpanderSelection();
 }
@@ -2371,7 +2382,7 @@ let activeChronicle=0;
 function renderNationSlots(){renderChroniclePicker();renderChronicleDetail();}
 function renderChroniclePicker(){const root=$('chroniclePicker');if(!root)return;
 root.innerHTML=NATIONS.map((n,i)=>`<button type="button" class="chrono-pick" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" aria-pressed="${i===activeChronicle}" data-chrono="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${ESCAPE(n.short)}<small>${ESCAPE(n.zone)}</small></span></button>`).join('');
-applyImageSlots(root);root.querySelectorAll('[data-chrono]').forEach(b=>b.onclick=()=>{activeChronicle=Number(b.dataset.chrono);renderChroniclePicker();renderChronicleDetail();const head=$('chronicleDetail');head?.scrollIntoView({behavior:'smooth',block:'start'});});
+applyImageSlots(root);root.querySelectorAll('[data-chrono]').forEach(b=>b.onclick=()=>{activeChronicle=Number(b.dataset.chrono);root.querySelectorAll('[data-chrono]').forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.chrono)===activeChronicle)));renderChronicleDetail();});
 $('chronicleMapBtn').onclick=()=>{selectedIndex=activeChronicle;showPage('continent');renderMaps();renderIntel()};
 }
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
@@ -2441,7 +2452,7 @@ function renderFactionDetail(){
      <h2>${ESCAPE(n.name)}</h2>
      <div class="fac-tag">${ESCAPE(n.zone)} <span style="opacity:.5;padding:0 8px">✦</span> ${ESCAPE(n.tag)}</div>
      <p class="fac-intro">${ESCAPE(n.intro)}</p>
-     <div class="fac-hero-buttons"><button id="fac2Explore" type="button">권력 구조 살펴보기　↗</button><button class="secondary" id="fac2Outlook" type="button">정복 이후 전망　↗</button></div>
+     <div class="fac-hero-buttons"><button id="fac2Explore" type="button" aria-haspopup="dialog">권력 구조 살펴보기　↗</button><button class="secondary" id="fac2Outlook" type="button" aria-haspopup="dialog">정복 이후 전망　↗</button></div>
     </div>
     <aside class="fac-sidecards" aria-label="세력 핵심 브리핑">
      <div class="fac-sidecard"><span class="fac-sideglyph" aria-hidden="true" data-image-slot="countries.${n.id}.culture" data-image-fallback="countries.${n.id}.hero">♛</span><div class="fac-sidetext"><small>01 · 지배 체제</small><strong>${ESCAPE(n.kind)}</strong><p>${ESCAPE(mini(n.civ))}</p></div></div>
@@ -2487,12 +2498,24 @@ function renderFactionDetail(){
  if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(representative)){art.style.setProperty('--uploaded-image','url('+JSON.stringify(representative)+')');art.classList.add('has-image')}
  sec.querySelectorAll('[data-faction-person]').forEach(b=>b.onclick=()=>openFigurePoster(activeFaction,Number(b.dataset.factionPerson)));
  const power=$('fac2Power'), conquest=$('fac2Conquest');
- const scrollTo=(el)=>el&&el.scrollIntoView({behavior:'smooth',block:'start'});
- const explore=$('fac2Explore'),outlook=$('fac2Outlook');if(explore)explore.onclick=()=>scrollTo(power);if(outlook)outlook.onclick=()=>scrollTo(conquest);
+ const explore=$('fac2Explore'),outlook=$('fac2Outlook');if(explore)explore.onclick=()=>openFactionReport(power,'권력 구조',n,color);if(outlook)outlook.onclick=()=>openFactionReport(conquest.closest('.fac2-chapter'),'정복 이후 전망',n,color);
  const mapBtn=$('facToMap');if(mapBtn)mapBtn.onclick=()=>{selectedIndex=activeFaction;showPage('continent');renderMaps();renderIntel()};
  document.querySelectorAll('#factionCards [data-faction]').forEach(b=>{const on=Number(b.dataset.faction)===activeFaction;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
 
+// 보고서 빠른 열람: 본문으로 스크롤하는 대신 현재 위치에서 상세 창만 표시.
+function openFactionReport(source,title,n,color){
+ if(!source)return;
+ const dialog=$('factionQuickDialog'),body=$('factionQuickBody');
+ $('factionQuickTitle').textContent=title;$('factionQuickCountry').textContent=n.name+' / 마왕군 기밀 기록';
+ body.style.setProperty('--fac-color',color);
+ const copy=source.cloneNode(true);copy.removeAttribute('id');copy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ body.replaceChildren(copy);applyImageSlots(body);
+ if(!dialog.open){document.body.classList.add('figure-dialog-open');dialog.showModal()}
+}
+$('factionQuickClose').onclick=()=>$('factionQuickDialog').close();
+$('factionQuickDialog').addEventListener('click',e=>{if(e.target===$('factionQuickDialog'))$('factionQuickDialog').close()});
+$('factionQuickDialog').addEventListener('close',()=>document.body.classList.remove('figure-dialog-open'));
 let activeFigure=[0,0];
 function openFigurePoster(i,j){
  const n=NATIONS[i];if(!n)return;
@@ -2549,7 +2572,6 @@ function openFigurePoster(i,j){
  let pos=0;function loadArt(){if(pos>=urls.length){img.hidden=true;empty.hidden=false;return}img.src=urls[pos++]}
  img.onload=()=>{img.hidden=false;empty.hidden=true};img.onerror=loadArt;if(urls.length)loadArt();
  if(!dialog.open){document.body.classList.add('figure-dialog-open');dialog.showModal()}
- dialog.scrollTop=0;$('figureProfilePane').scrollTop=0;
 }
 $('figurePosterClose').onclick=$('figureMobileClose').onclick=()=>$('figureDialog').close();
 $('figureDialog').addEventListener('click',e=>{if(e.target===$('figureDialog'))$('figureDialog').close()});
@@ -2561,10 +2583,10 @@ function renderSupporting(n){
  return `<section class="figure-secondary"><header class="figure-secondary-head"><strong>${n.id==='demon'?'직속 간부':'기타 주요 인물'}</strong><small>${n.id==='demon'?'DIRECT COMMAND':'SUPPORTING CAST'} · ${String(people.length).padStart(2,'0')}</small></header><div class="figure-secondary-grid">${people.map((p,j)=>`<article class="figure-secondary-card${p.name?'':' is-empty'}"><div class="figure-secondary-photo media-slot" data-support-image="${n.id}:${j}"><span class="slot-await">SUB ${String(j+1).padStart(2,'0')}</span></div><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small>${p.summary?`<p>${ESCAPE(p.summary)}</p>`:''}</article>`).join('')}</div></section>`;
 }
 function applySupportingImages(root){root.querySelectorAll('[data-support-image]').forEach(el=>{const [country,index]=el.dataset.supportImage.split(':');const url=String(SUPPORTING_FIGURES[country]?.[Number(index)]?.image||'').trim();if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(url)){el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image')}})}
-function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail();$('factionDetail').scrollIntoView({behavior:'smooth',block:'start'})});renderFactionDetail()}
+function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail()});renderFactionDetail()}
 const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderSupporting({id:'demon'})}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)})}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
 const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'국가 기록',factions:'세력 분석',figures:'핵심 인물'};
-function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];closeSidebar();window.scrollTo({top:0,behavior:'instant'});}
+function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];closeSidebar();}
 function closeSidebar(){$('sidebar').classList.remove('open');$('sidebarShade').classList.remove('show');}
 function toggleSidebar(){const open=$('sidebar').classList.toggle('open');$('sidebarShade').classList.toggle('show',open);}
 
