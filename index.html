@@ -1255,6 +1255,37 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-place{min-height:210px;padding:25px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#353d43,#20262c)}#page-nations .lr-place.has-image{min-height:clamp(235px,24vw,365px);background:linear-gradient(0deg,#12171cf5,#12171c82 45%,transparent 90%),var(--uploaded-image) center/cover no-repeat}
 #page-nations .lr-place h4{font-size:clamp(20px,2vw,29px);font-weight:500;margin:9px 0 6px}#page-nations .lr-place p{font-size:14px;color:#f0eae0;margin:0}
 @media(max-width:700px){#page-nations .lr-hero{min-height:460px}#page-nations .lr-hero.has-image{background:linear-gradient(0deg,#10151bf5 0%,#10151b9e 46%,#10151b08 85%),var(--uploaded-image) center 40%/cover no-repeat}#page-nations .lr-meta{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px}#page-nations .lr-meta>div{border-bottom:1px solid #b8a17c30}#page-nations .lr-meta>div:nth-child(2){border-right:0}#page-nations .lr-facts,#page-nations .lr-city-grid,#page-nations .lr-culture,#page-nations .lr-place-grid{grid-template-columns:1fr}#page-nations .lr-culture-art{min-height:200px}#page-nations .lr-culture-art.has-image{min-height:350px}#page-nations .lr-city-grid article{border-right:0;border-bottom:1px solid #b7a88e;margin:0;padding:16px 0}#page-nations .lr-land.has-image{background:linear-gradient(90deg,#eae3d8ee,#eae3d8cf),var(--uploaded-image) center/cover no-repeat}#page-nations .lr-place{min-height:160px;padding:20px}}
+
+/* Luminus finished art: image-led editorial layout. */
+#page-nations .lr-hero.has-image{min-height:clamp(480px,53vw,800px);background:linear-gradient(0deg,#10151bf5 0%,#10151bd9 22%,#10151b25 49%,transparent 72%),var(--uploaded-image) center 46%/cover no-repeat}
+#page-nations .lr-hero-copy{max-width:890px;padding:clamp(28px,4.4vw,68px);text-shadow:0 2px 12px #10151bb0}
+#page-nations .lr-hero-copy p{max-width:720px;color:#fff8ed}
+#page-nations .lr-tag{color:#f9deb0}
+#page-nations .lr-land.has-image{min-height:clamp(530px,47vw,710px);background:linear-gradient(90deg,#f4eee3fa 0%,#f4eee3ed 25%,#f4eee3db 42%,#f4eee310 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-land .lr-lead{max-width:min(520px,47%)}
+#page-nations .lr-facts{background:#a38e6b66;box-shadow:0 8px 35px #151a2522}
+#page-nations .lr-facts>div{background:#fbf5e9f2}
+#page-nations .lr-culture{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:0}
+#page-nations .lr-culture-art.has-image{background-position:center 50%;min-height:clamp(480px,60vw,780px)}
+#page-nations .lr-culture-copy{align-self:center}
+#page-nations .lr-capital.has-image{min-height:clamp(480px,52vw,780px);background:linear-gradient(0deg,#151a21f5 0%,#151a21d9 18%,#151a2130 42%,transparent 65%),var(--uploaded-image) center 46%/cover no-repeat}
+#page-nations .lr-capital .lr-lead{text-shadow:0 2px 8px #000a}
+#page-nations .lr-place.has-image{min-height:clamp(275px,32vw,470px);background:linear-gradient(0deg,#12171cf7 0%,#12171cc9 20%,#12171c15 45%,transparent 72%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-place h4,#page-nations .lr-place p{text-shadow:0 2px 6px #000a}
+#page-nations .lr-place .lr-kicker{color:#ffe0ad}
+@media(max-width:700px){
+#page-nations .lr-hero.has-image,#page-nations .lr-capital.has-image{display:block;min-height:0;padding:0;background:var(--uploaded-image) center top/100% auto no-repeat #1c2329}
+#page-nations .lr-hero.has-image::before,#page-nations .lr-capital.has-image::before{content:'';display:block;aspect-ratio:1216/832;background:linear-gradient(0deg,#1c2329,transparent 35%)}
+#page-nations .lr-hero-copy,#page-nations .lr-capital .lr-lead{padding:20px 20px 25px;max-width:none;margin-top:-2px;background:#1c2329;text-shadow:none}
+#page-nations .lr-land.has-image{min-height:0;padding:0 20px 25px;background:var(--uploaded-image) center top/100% auto no-repeat #f4eee3;gap:18px}
+#page-nations .lr-land.has-image::before{content:'';display:block;aspect-ratio:1216/832;margin-inline:-20px;background:linear-gradient(0deg,#f4eee3,transparent 30%)}
+#page-nations .lr-land .lr-lead{max-width:none}
+#page-nations .lr-culture{grid-template-columns:1fr}
+#page-nations .lr-culture-art.has-image{min-height:0;aspect-ratio:3/4;background-position:center 50%}
+#page-nations .lr-culture-copy{padding:25px 20px}
+#page-nations .lr-place.has-image{min-height:260px}
+}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1424,16 +1455,16 @@ const IMAGE_URLS = {
   "countries": {
     "luminus": {
       "card": "images/continent/luminus.webp",
-      "culture": "",
+      "culture": "images/nations/luminus/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":"", "4":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/luminus/cathedral.webp", "2":"images/nations/luminus/assembly.webp", "3":"images/nations/luminus/convent.webp", "4":"images/nations/luminus/knights.webp"},
+      "hero": "images/nations/luminus/hero.webp",
+      "capital": "images/nations/luminus/capital.webp",
+      "landscape": "images/nations/luminus/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
