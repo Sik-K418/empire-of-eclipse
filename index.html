@@ -1222,6 +1222,39 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 @media(max-width:420px){#page-continent .realm-strip.is-active{min-height:490px}#page-continent .realm-strip:not(.is-active){min-height:175px}#page-continent .realm-direct-actions button{font-size:12px;gap:5px;padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){#page-continent .atlas-lift,#page-continent .atlas-marker-float,#page-continent .realm-strip{transition:none!important}}
 
+
+/* Luminus national chronicle — editorial prototype, independent of the other records. */
+#page-nations .lr{--lr-gold:#e0c69b;--lr-ink:#252729;--lr-paper:#eae3d8;display:grid;gap:0;color:#f4efe6;line-height:1.85;overflow:hidden}
+#page-nations .lr *{box-sizing:border-box}
+#page-nations .lr h2,#page-nations .lr h3{font-family:Georgia,'Noto Serif KR',serif;font-weight:500;letter-spacing:-.035em;line-height:1.25;margin:9px 0 19px;color:inherit}
+#page-nations .lr h2{font-size:clamp(34px,5.9vw,77px)}#page-nations .lr h3{font-size:clamp(27px,3.6vw,48px)}
+#page-nations .lr p{font-size:clamp(14px,1.14vw,16px);line-height:1.95;margin:0 0 12px;color:inherit;word-break:keep-all;overflow-wrap:break-word}
+#page-nations .lr-kicker{font-size:11px;letter-spacing:.18em;font-weight:600;color:var(--lr-gold);display:block}
+#page-nations .lr-hero{min-height:clamp(440px,45vw,660px);position:relative;display:flex;align-items:end;background:linear-gradient(115deg,#12171c,#323a42);isolation:isolate}
+#page-nations .lr-hero.has-image{background:linear-gradient(90deg,#10151bf5 0%,#10151bc9 35%,#10151b25 75%),linear-gradient(0deg,#10151bdb,transparent 52%),var(--uploaded-image) center 45%/cover no-repeat}
+#page-nations .lr-hero-copy{padding:clamp(26px,5vw,76px);max-width:780px}#page-nations .lr-hero-copy p{color:#f2ece3;max-width:650px;text-shadow:0 2px 8px #0008}
+#page-nations .lr-tag{color:#e0c69b;font-size:clamp(16px,1.7vw,23px);margin-bottom:18px}
+#page-nations .lr-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#22292e;border-bottom:1px solid #b8a17c40;padding:0 clamp(15px,3.5vw,52px)}
+#page-nations .lr-meta>div{padding:20px 12px;border-right:1px solid #b8a17c30}#page-nations .lr-meta>div:last-child{border:0}#page-nations .lr-meta small{display:block;color:#cabb9f;font-size:11px}#page-nations .lr-meta b{font-size:15px;color:#fff;font-weight:600}
+#page-nations .lr-section{padding:clamp(27px,5vw,74px);position:relative;isolation:isolate}
+#page-nations .lr-land{background:#eae3d8;color:#252729;min-height:440px;display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+#page-nations .lr-land.has-image{background:linear-gradient(90deg,#eae3d8f5 0%,#eae3d8dd 40%,#eae3d810 90%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-paper .lr-kicker,#page-nations .lr-land .lr-kicker{color:#785e38}
+#page-nations .lr-lead{max-width:720px}#page-nations .lr-land .lr-lead{max-width:610px}
+#page-nations .lr-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#8a775d55}
+#page-nations .lr-facts>div{background:#f4ede2f2;padding:20px;color:#262827}#page-nations .lr-facts b{display:block;font-size:15px;margin-bottom:6px;color:#59472d}#page-nations .lr-facts p{font-size:14px;margin:0}
+#page-nations .lr-culture{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#1c2329;min-height:500px}
+#page-nations .lr-culture-art{background:radial-gradient(ellipse at 50% 35%,#8e7954a0,transparent 55%),linear-gradient(155deg,#34383b,#171c21);min-height:450px;display:grid;place-items:center;color:#d8c29b}
+#page-nations .lr-culture-art.has-image{background:var(--uploaded-image) center/cover no-repeat}#page-nations .lr-culture-art.has-image span{display:none}#page-nations .lr-culture-art span{font:120px Georgia,serif;opacity:.4}
+#page-nations .lr-culture-copy{padding:clamp(27px,4.6vw,65px)}#page-nations .lr-culture-copy p{color:#e6e0d8}#page-nations .lr-subhead{display:block;color:#e8cda5;font-size:16px;font-weight:650;margin:20px 0 6px}
+#page-nations .lr-capital{background:linear-gradient(120deg,#252c33,#1c2429);min-height:400px;display:flex;align-items:end}#page-nations .lr-capital.has-image{background:linear-gradient(0deg,#151a21f2,#151a21b0 40%,transparent 90%),var(--uploaded-image) center/cover no-repeat;min-height:clamp(380px,43vw,620px)}
+#page-nations .lr-capital .lr-lead{max-width:840px}
+#page-nations .lr-paper{background:var(--lr-paper);color:var(--lr-ink)}#page-nations .lr-city-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:26px;border-top:1px solid #b7a88e}
+#page-nations .lr-city-grid article{padding:25px 20px 0 0;border-right:1px solid #b7a88e;margin-right:20px}#page-nations .lr-city-grid article:last-child{border:0;margin:0;padding-right:0}#page-nations .lr-city-grid h4{font-size:21px;margin:8px 0 10px;font-weight:650}#page-nations .lr-city-grid small{font:12px Georgia,serif;color:#846d4b;letter-spacing:.12em}
+#page-nations .lr-landmarks{background:#171d22}#page-nations .lr-place-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:26px}
+#page-nations .lr-place{min-height:210px;padding:25px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(145deg,#353d43,#20262c)}#page-nations .lr-place.has-image{min-height:clamp(235px,24vw,365px);background:linear-gradient(0deg,#12171cf5,#12171c82 45%,transparent 90%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-place h4{font-size:clamp(20px,2vw,29px);font-weight:500;margin:9px 0 6px}#page-nations .lr-place p{font-size:14px;color:#f0eae0;margin:0}
+@media(max-width:700px){#page-nations .lr-hero{min-height:460px}#page-nations .lr-hero.has-image{background:linear-gradient(0deg,#10151bf5 0%,#10151b9e 46%,#10151b08 85%),var(--uploaded-image) center 40%/cover no-repeat}#page-nations .lr-meta{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 12px}#page-nations .lr-meta>div{border-bottom:1px solid #b8a17c30}#page-nations .lr-meta>div:nth-child(2){border-right:0}#page-nations .lr-facts,#page-nations .lr-city-grid,#page-nations .lr-culture,#page-nations .lr-place-grid{grid-template-columns:1fr}#page-nations .lr-culture-art{min-height:200px}#page-nations .lr-culture-art.has-image{min-height:350px}#page-nations .lr-city-grid article{border-right:0;border-bottom:1px solid #b7a88e;margin:0;padding:16px 0}#page-nations .lr-land.has-image{background:linear-gradient(90deg,#eae3d8ee,#eae3d8cf),var(--uploaded-image) center/cover no-repeat}#page-nations .lr-place{min-height:160px;padding:20px}}
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1397,7 +1430,7 @@ const IMAGE_URLS = {
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
+      "landmarks": {"1":"", "2":"", "3":"", "4":""},
       "hero": "",
       "capital": "",
       "landscape": "",
@@ -2583,7 +2616,23 @@ root.innerHTML=NATIONS.map((n,i)=>`<button type="button" class="chrono-pick" dat
 applyImageSlots(root);root.querySelectorAll('[data-chrono]').forEach(b=>b.onclick=()=>{activeChronicle=Number(b.dataset.chrono);root.querySelectorAll('[data-chrono]').forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.chrono)===activeChronicle)));renderChronicleDetail();});
 $('chronicleMapBtn').onclick=()=>{selectedIndex=activeChronicle;atlasHasSelection=true;showPage('continent');renderMaps();renderIntel()};
 }
+
+function renderLuminusRecord(root){root.innerHTML=`<div class="lr">
+<article class="lr-hero" data-image-slot="countries.luminus.hero" data-image-fallback="countries.luminus.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 01 / THE HOLY EMPIRE</span><h2 id="chronoTitle">루미나스 신성제국</h2><div class="lr-tag">성녀국 · 여신의 빛과 여성 우위의 신정 제국</div><p>빛의 여신을 섬기며 대륙 서부를 수호해 온 신정 제국. 신성력이 여성에게 편중되어 발현되는 특성에 따라 대성녀가 이끄는 교황청과 순수 모계 혈통의 귀족원이 사회의 양대 정점에 군림합니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 서부</b></div><div><small>주요 종족</small><b>인간</b></div><div><small>수도</small><b>성도 루미나스</b></div><div><small>국가 체제</small><b>여성 중심 신정 제국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.luminus.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>황금 평원과 성스러운 물길</h3><p>동부대륙 서부의 고원에서 황금빛 평원과 완만한 구릉이 이어지며, 맑은 성천(聖泉)이 그 사이를 흐릅니다. 사계절 온화한 기후 속에서 황금 밀과 성수 약초가 풍부하게 자라며, 성밀주와 황금 밀빵은 이 지역의 대표 산물입니다.</p><p>전국에는 교회와 수녀원, 무료 치유원, 대귀족의 장원이 촘촘히 자리합니다. 지방 교구와 순례 관문 도시는 수도를 향하는 순례 가도로 연결됩니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>서부 고원 · 황금 평원 · 성천과 구릉</p></div><div><b>기후 및 산물</b><p>온화한 사계절 · 성밀주 · 황금 밀빵 · 성수 약초</p></div><div><b>지방 구조</b><p>순례 관문 도시 · 곡창 지대 · 장원 · 교구</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.luminus.culture"><span aria-hidden="true">✠</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>신앙으로 세워진 문명</h3><b class="lr-subhead">빛의 신성 마법</b><p>여신의 가호와 신앙으로 발현되는 인간 고유의 빛의 신성력이 대륙 최고 수준으로 발달했습니다. 치유와 정화, 축복, 신성 결계는 루미나스 문명의 핵심입니다.</p><b class="lr-subhead">여성 중심의 사회 질서</b><p>여성 쪽으로 크게 기울어진 성비와 신성력의 편중으로 여성 우위의 신분 질서가 형성되어 있습니다. 교황청의 여사제와 모계 대귀족, 여성 중심의 성기사단과 전투 수녀단이 권력과 무력을 독점하며 남성은 하급 사제·행정·시종 등의 보조 역할에 머뭅니다.</p><b class="lr-subhead">복지와 귀족 문화의 공존</b><p>성수 수로와 무료 치유원, 고아원, 순례 가도 등 성직 복지 시설이 발달해 민생이 안정적입니다. 한편 천 년 모계 혈통과 막대한 부를 지닌 대귀족들의 화려한 대저택과 장원도 함께 존재합니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.luminus.capital"><div class="lr-lead"><span class="lr-kicker">03 / IMPERIAL CAPITAL</span><h3>성도 루미나스</h3><p>서부 고원 정상에 세워진 백색 대리석 신전 도시. 여신의 대성당과 귀족원 대의사당을 상징으로, 순례자와 성직자, 귀족의 생활 영역이 외성·중성·내성으로 나뉘어 있습니다. 수도에는 대수녀원과 신학교, 성기사단 본부, 대성녀의 성역이 자리합니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>성도의 세 구역</h3><div class="lr-city-grid"><article><small>01 / OUTER CITY</small><h4>외성</h4><p>순례자 거리와 치유원이 자리한 외곽 구역. 지방에서 수도로 이어지는 순례 가도가 이곳으로 연결됩니다.</p></article><article><small>02 / MIDDLE CITY</small><h4>중성</h4><p>대수녀원과 신학교, 대귀족 저택가, 성기사단 본부가 자리한 구역입니다.</p></article><article><small>03 / INNER CITY</small><h4>내성</h4><p>교황청과 대성녀의 성역, 귀족원이 자리한 수도의 중심부입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>성도를 상징하는 네 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.luminus.landmarks.1"><span class="lr-kicker">01 / SACRED CATHEDRAL</span><h4>여신의 대성당</h4><p>빛의 여신 신앙을 상징하는 성도의 대표 신전.</p></article>
+<article class="lr-place" data-image-slot="countries.luminus.landmarks.2"><span class="lr-kicker">02 / NOBLE ASSEMBLY</span><h4>귀족원 대의사당</h4><p>모계 대귀족들의 귀족원이 자리한 권력의 상징.</p></article>
+<article class="lr-place" data-image-slot="countries.luminus.landmarks.3"><span class="lr-kicker">03 / CONVENT & SEMINARY</span><h4>대수녀원·신학교</h4><p>성직자와 수녀의 신앙 및 교육을 담당하는 중성의 시설.</p></article>
+<article class="lr-place" data-image-slot="countries.luminus.landmarks.4"><span class="lr-kicker">04 / KNIGHT HEADQUARTERS</span><h4>성기사단 본부</h4><p>성도 중성에 위치한 성기사단의 핵심 거점.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
+if(n.id==='luminus'){renderLuminusRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
