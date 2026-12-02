@@ -939,7 +939,7 @@ body::before{background:radial-gradient(ellipse at 80% 0%,#383d4539,transparent 
 /* 사령부: 이미지가 카드 뒤까지 연결되며 글자는 독립 레이어 */
 #page-command .command-header{margin:0 0 18px}#page-command .command-header .hero-title{font-size:clamp(28px,3vw,43px);margin:8px 0}#page-command .header-stamp{display:none}
 #page-command .council-hero{display:flex;align-items:end;min-height:clamp(390px,43vw,650px);isolation:isolate;border-radius:var(--cin-radius);border:1px solid var(--cin-line);background:radial-gradient(ellipse at 75% 20%,#61594b,#212428 48%,#16131b 80%);overflow:hidden}
-#page-command .council-hero::before{content:'ECLIPSE';position:absolute;left:3%;top:5%;font:400 clamp(62px,12vw,180px)/1 Georgia,serif;color:#dfd8cc20;pointer-events:none;z-index:-1}
+
 #page-command .council-hero-media{position:absolute;inset:0;z-index:-2;min-height:0;border:0;background-size:cover;background-position:center}.council-hero-media:not(.has-image){background:transparent!important}.council-hero-media:not(.has-image) .slot-await{display:none}.council-hero-media:not(.has-image)::after{display:none}
 #page-command .council-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#100d15df 0%,#100d1570 43%,transparent 75%),linear-gradient(0deg,#100d15ec,transparent 75%);pointer-events:none}
 #page-command .council-hero-text{width:min(100%,620px);padding:clamp(24px,5vw,66px);background:none}.council-hero-text h2{font-size:clamp(33px,4.3vw,62px)}
@@ -1052,7 +1052,7 @@ body::before{background:none;opacity:0}.content::before,.section-head::after{dis
 #page-command .council-hero{min-height:clamp(410px,44vw,680px);border:0;border-radius:4px;background:radial-gradient(ellipse at 78% 12%,#52616e,#2e3943 44%,#161c23 80%);margin-bottom:0}#page-command .council-hero::before{color:#eae3d825;top:7%;left:4%;letter-spacing:-.055em;font-size:clamp(65px,13vw,200px)}#page-command .council-hero::after{background:linear-gradient(90deg,#101318e8,#10131855 53%,transparent 85%),linear-gradient(0deg,#101318 0%,transparent 60%)}#page-command .council-hero-text{width:min(100%,760px);padding:clamp(25px,5vw,78px)}#page-command .council-hero-text h2{font-size:clamp(34px,4.2vw,64px);line-height:1.22;text-shadow:0 3px 18px #0008}#page-command .council-hero-text>span{color:var(--gold-light)}#page-command .council-hero-text p{color:#d4d2cd;font-size:14px}
 .council-main-action,.council-notice button{background:var(--gold);color:#171b20;border:1px solid var(--gold);border-radius:2px;font-family:inherit;font-weight:650;box-shadow:none;padding:14px 20px}.council-main-action:hover,.council-notice button:hover{background:var(--gold-light);border-color:var(--gold-light);color:#101318}
 #page-command .council-stats{gap:0;background:#1d242c;border:0;border-radius:0 0 5px 5px;margin:0 0 46px;padding:8px 0}#page-command .council-stats .stat{background:none;border:0;border-right:1px solid #ffffff15;box-shadow:none;border-radius:0;padding:20px clamp(12px,3vw,40px)}#page-command .council-stats .stat:last-child{border-right:0}#page-command .council-stats .stat::after{display:none}#page-command .council-stats .stat-main{color:var(--cream);font-weight:500}#page-command .stat-main b{color:var(--gold-light)}#page-command .stat-top{color:var(--gold);letter-spacing:.12em;font-family:inherit}#page-command .stat-foot{color:var(--muted)}
-#page-command .command-realm,#page-command .council-destination,#page-command .council-bottom{border:0;box-shadow:none;border-radius:5px}#page-command .command-realm:not(:has(.has-image)),#page-command .council-destination:not(.has-image){background:#242c34}#page-command .command-realm-copy h3,#page-command .council-destination h3{font-weight:500;color:#f1e7d7}#page-command .command-realm-copy small,#page-command .council-destination small,#page-command .council-destination strong{color:var(--gold-light)}#page-command .command-realm-copy p,#page-command .council-destination p{color:#c9cbcc}#page-command .council-destination:hover{box-shadow:0 0 0 1px #c4a57585;transform:translateY(-2px)}#page-command .council-notice{background:#1d242c;border:0}#page-command .council-notice h3{color:var(--cream)}
+#page-command .command-realm,#page-command .council-destination,#page-command .council-bottom{border:0;box-shadow:none;border-radius:5px}#page-command .command-realm:not(.has-image),#page-command .council-destination:not(.has-image){background:#242c34}#page-command .command-realm-copy h3,#page-command .council-destination h3{font-weight:500;color:#f1e7d7}#page-command .command-realm-copy small,#page-command .council-destination small,#page-command .council-destination strong{color:var(--gold-light)}#page-command .command-realm-copy p,#page-command .council-destination p{color:#c9cbcc}#page-command .council-destination:hover{box-shadow:0 0 0 1px #c4a57585;transform:translateY(-2px)}#page-command .council-notice{background:#1d242c;border:0}#page-command .council-notice h3{color:var(--cream)}
 /* Continental atlas: preserve map's cartographic color palette and coordinates. */
 #page-continent .realm-cover-header:not(.has-image){background:#101318;border:0;padding-left:0;padding-right:0}#page-continent .realm-cover-header:after{color:#eae3d809}#page-continent .realm-cover-title h1{color:var(--cream);font-weight:500;letter-spacing:-.035em}#page-continent .realm-cover-title h1 em{color:var(--gold-light)}#page-continent .continent-atlas-shell .map-panel{border:1px solid #c4a57535;border-radius:4px;box-shadow:none}#page-continent .map-head,#page-continent .map-foot{background:#1d242c;border-color:#c4a57524}#page-continent .map-panel::before{display:none}#page-continent .realm-selected-ribbon{background:#1d242c;border:0;border-left:2px solid var(--gold);box-shadow:none;border-radius:3px}#page-continent .realm-direct-actions button{background:transparent;color:var(--gold-light);border:1px solid #c4a57566;border-radius:2px}#page-continent .realm-direct-actions button:hover{background:#c4a57516;border-color:var(--gold)}#page-continent .realm-pick{background:#1d242c;border:1px solid var(--cin-line);border-radius:3px;color:#d5d6d4}#page-continent .realm-pick.selected{border-color:var(--gold);color:var(--gold-light);background:#30383f;box-shadow:none}
 /* Shared editorial sections and selectors. Nation-specific inline accents remain intact. */
@@ -1076,7 +1076,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 /* Command: first screen is a single full-bleed scene, including its status rail. */
 #page-command .command-opening{position:relative;isolation:isolate;margin:0 calc(-1 * var(--ed-gutter));padding:clamp(32px,6vw,90px) var(--ed-gutter) 0;min-height:clamp(560px,49vw,760px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 75% 25%,#343b40 0%,#1d2227 40%,#111417 79%);overflow:hidden}
 #page-command .command-opening.has-image{background:linear-gradient(90deg,#101418eb 0%,#1114179c 36%,#11141712 75%),linear-gradient(0deg,#111417 0%,#11141788 20%,transparent 65%),var(--uploaded-image) center/cover no-repeat}
-#page-command .command-opening::before{content:'ECLIPSE';position:absolute;z-index:-1;top:8%;left:var(--ed-gutter);font:500 clamp(75px,18vw,270px)/.9 var(--ed-serif);letter-spacing:-.055em;color:#fff;opacity:.12;pointer-events:none;white-space:nowrap}
+#page-command .command-opening::before{display:none!important;content:none!important}
 #page-command .command-header{margin:0 0 14px;align-items:flex-start;max-width:100%;position:relative}#page-command .command-header .hero-title{font-size:clamp(20px,2.2vw,30px);margin:12px 0;color:#f4f0e6}#page-command .command-header .hero-title span{color:inherit}#page-command .command-header .hero-desc{max-width:570px;color:#cccac3;font-size:13px}#page-command .header-stamp{border:0;color:#d4c8b5}
 #page-command .council-hero{display:block;min-height:0;margin:0;background:none;border:0;box-shadow:none;overflow:visible;isolation:auto}#page-command .council-hero::before,#page-command .council-hero::after{display:none}#page-command .council-hero-text{background:none;width:min(100%,690px);padding:24px 0 52px}#page-command .council-hero-text h2{font:500 clamp(36px,5.2vw,77px)/1.14 var(--ed-serif);letter-spacing:-.035em;color:#fff6e7;text-shadow:0 3px 24px #0006;margin:16px 0 22px}#page-command .council-hero-text p{color:#e2ded6;max-width:600px;font-size:14px;line-height:1.9}#page-command .council-main-action{border-radius:999px;padding:13px 22px;background:#d8c3a1;color:#1b2022;border:0}
 #page-command .council-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:auto 0 0;border-block:1px solid #e8dfcf36;background:#11141760;backdrop-filter:blur(10px)}#page-command .council-stats .stat{border:0;border-right:1px solid #e8dfcf26;box-shadow:none;background:transparent;padding:22px 26px;border-radius:0}#page-command .council-stats .stat:last-child{border:0}#page-command .council-stats .stat::after{display:none}#page-command .stat-top{color:#bcb6a9;font-size:10px}#page-command .stat-main{font:500 clamp(22px,3vw,37px) var(--ed-serif)}#page-command .stat-foot{color:#bdbab3}
@@ -1104,6 +1104,37 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #intro .door.right.has-image{background-position:calc(50% - 25vw) center}
 #intro:has(.door.has-image) .door-crest{width:84px;height:84px;top:25%;filter:drop-shadow(0 2px 8px #000)}
 #intro:has(.door.has-image) .intro-content{top:auto;bottom:12%;background:linear-gradient(0deg,#080b10c9,transparent);padding:16px 8px;border-radius:4px}
+
+/* Ghostwriter patch: remove oversized ECLIPSE hero word and keep uploaded imagery visible without hover-only reveal. */
+#page-command .command-opening::before{display:none!important;content:none!important}
+#page-command .command-realm.has-image,
+#page-command .council-destination.has-image,
+#page-command .council-bottom.has-image,
+#page-continent .realm-strip.has-image,
+#page-nations .chronicle-intro.has-image,
+#page-nations .chrono-section.has-image,
+#page-factions .fac2-introduction.has-image,
+#page-factions .fac2-detail .ed-power.has-image,
+#page-factions .fac2-detail .fac2-org.has-image,
+#page-factions .fac2-detail .fac2-army-media.has-image,
+#page-factions .fac2-detail .fac2-widecard.has-image,
+#page-figures .figure-group.has-image,
+#page-figures .figure-secondary-photo.has-image,
+#page-figures .figure-person .figure-portrait.has-image,
+#page-figures .figure-poster.complete .poster-complete-layer{opacity:1!important;visibility:visible!important}
+#page-continent .realm-strip.has-image::before{opacity:1!important;background-image:var(--uploaded-image)!important}
+
+
+/* Council: artwork is visible at rest, with no hover reveal or darkening. */
+#page-command .command-opening::before,#page-command .council-hero::before{content:none!important;display:none!important}
+#page-command .command-opening.has-image{background:linear-gradient(90deg,#101418b8 0%,#11141740 43%,transparent 76%),linear-gradient(0deg,#11141795 0%,transparent 38%),var(--uploaded-image) center/cover no-repeat}
+#page-command .command-realm.has-image,#page-command .command-realm.has-image:hover{background:linear-gradient(0deg,#101418ed 0%,#101418a0 24%,transparent 63%),var(--uploaded-image) center/cover no-repeat;filter:none;opacity:1}
+#page-command .command-realm.has-image::after,#page-command .council-bottom.has-image::after{display:none}
+#page-command .council-destination.has-image,#page-command .council-destination.has-image:hover,#page-command .council-destination.has-image:focus-visible{background:linear-gradient(0deg,#101418f2 0%,#101418c4 21%,#10141830 48%,transparent 72%),var(--uploaded-image) center/cover no-repeat;filter:none;opacity:1;transform:none;transition:none}
+#page-command .council-destination:hover{box-shadow:inset 0 -2px var(--gold)}
+#page-command .council-bottom.has-image{background:linear-gradient(90deg,#101418d9 0%,#10141880 47%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+@media(max-width:600px){#page-command .command-opening.has-image{background:linear-gradient(0deg,#111417d9 0%,#11141775 55%,#11141722),var(--uploaded-image) 65% center/cover no-repeat}#page-command .council-destination.has-image{background-position:center 40%}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1131,7 +1162,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
     <main class="content">
       <section class="page active" id="page-command">
         <div class="command-opening" data-image-slot="councilHero"><div class="command-header"><div><div class="eyebrow">THE BLACK THRONE · IMPERIAL WAR COUNCIL</div><h1 class="hero-title">마왕군 <span>전략회의실</span></h1><p class="hero-desc">마계의 영토와 군세, 중간계의 전황을 한곳에서 점검하는 최고 사령부. 각국의 정찰 기록과 세력 분석을 토대로 다음 진군을 결정하십시오.</p></div><div class="header-stamp">EMPIRE OF ECLIPSE<strong>WAR COUNCIL</strong>마왕 직속 · 최고 사령부</div></div>
-        <div class="council-hero"><div class="council-hero-text"><span>WAR COUNCIL · COMMAND CHAMBER</span><h2>왕좌의 명령,<br>그 다음 진군을 위하여.</h2><p>마계의 분열된 영토를 되찾았습니다. 이제 중간계 동부대륙의 여덟 국가를 대상으로 정찰과 전략 검토를 진행합니다. <b>다음 작전의 방향을 결정하십시오.</b></p><button type="button" class="council-main-action" data-council-nav="continent">동부대륙 군략도 열람 <span>↗</span></button></div></div>
+        <div class="council-hero"><div class="council-hero-text"><span>WAR COUNCIL · COMMAND CHAMBER</span><h2>왕좌의 명령,<br>그 다음 진군을 위하여.</h2><p>마계 통일을 마쳤습니다. 용사가 각성하고 여덟 국가가 결집하기 전에 동부대륙을 장악하기 위한 선제 침공을 개시합니다. <b>다음 작전의 방향을 결정하십시오.</b></p><button type="button" class="council-main-action" data-council-nav="continent">동부대륙 군략도 열람 <span>↗</span></button></div></div>
         <div class="overview-stats council-stats"><div class="stat"><div class="stat-top">DEMON REALM</div><div class="stat-main">침공 <b>준비</b></div><div class="stat-foot">황성 이클립스 · 본진 유지</div></div><div class="stat"><div class="stat-top">INTELLIGENCE FILES</div><div class="stat-main"><b>08</b>개 국가</div><div class="stat-foot">동부대륙 국가 자료 확보</div></div><div class="stat"><div class="stat-top">KEY PERSONNEL</div><div class="stat-main"><b>55</b>명</div><div class="stat-foot">직속 간부 7인 · 중간계 48인</div></div></div></div>
         <div class="section-head"><strong>제국 및 전선 현황</strong><small>IMPERIAL SITUATION REPORT</small></div>
         <div class="command-realms">
