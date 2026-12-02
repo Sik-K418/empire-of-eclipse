@@ -1339,6 +1339,17 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-verdia .lr-landmarks{background:#1d3024}
 @media(max-width:700px){#page-nations .lr-verdia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e9eddf}#page-nations .lr-verdia .lr-land.has-image::before{background:linear-gradient(0deg,#e9eddf,transparent 30%)}}
 
+/* Azulon — jade and gold mountain archive. */
+#page-nations .lr-azulon{--lr-gold:#b9e8e2;--lr-paper:#e6efea}
+#page-nations .lr-azulon .lr-tag,#page-nations .lr-azulon .lr-subhead,#page-nations .lr-azulon .lr-place .lr-kicker{color:#b9e8e2}
+#page-nations .lr-azulon .lr-meta{background:#173b40;border-bottom-color:#6fada999}
+#page-nations .lr-azulon .lr-meta small{color:#b9dcd9}
+#page-nations .lr-azulon .lr-culture{background:#18383e}
+#page-nations .lr-azulon .lr-land.has-image{background:linear-gradient(90deg,#e6efeafc 0%,#e6efeaf5 25%,#e6efeae8 42%,#e6efea10 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-azulon .lr-facts{background:#619b9b66}#page-nations .lr-azulon .lr-facts>div{background:#f1f7f3f5}#page-nations .lr-azulon .lr-facts b,#page-nations .lr-azulon .lr-paper .lr-kicker,#page-nations .lr-azulon .lr-land .lr-kicker,#page-nations .lr-azulon .lr-city-grid small{color:#24666a}
+#page-nations .lr-azulon .lr-landmarks{background:#122e35}
+@media(max-width:700px){#page-nations .lr-azulon .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e6efea}#page-nations .lr-azulon .lr-land.has-image::before{background:linear-gradient(0deg,#e6efea,transparent 30%)}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1604,16 +1615,16 @@ const IMAGE_URLS = {
     },
     "azulon": {
       "card": "images/continent/azulon.webp",
-      "culture": "",
+      "culture": "images/nations/azulon/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/azulon/palace.webp", "2":"images/nations/azulon/altar.webp", "3":"images/nations/azulon/temple.webp", "4":"images/nations/azulon/riders.webp"},
+      "hero": "images/nations/azulon/hero.webp",
+      "capital": "images/nations/azulon/capital.webp",
+      "landscape": "images/nations/azulon/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
@@ -2785,6 +2796,20 @@ function renderVerdiaRecord(root){root.innerHTML=`<div class="lr lr-verdia">
 <article class="lr-place" data-image-slot="countries.verdia.landmarks.4"><span class="lr-kicker">04 / DRUID SANCTUARY</span><h4>드루이드 성소</h4><p>약초와 식물 마법을 연구하고 자연과 정령의 교감을 수련하는 성소.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
+function renderAzulonRecord(root){root.innerHTML=`<div class="lr lr-azulon">
+<article class="lr-hero" data-image-slot="countries.azulon.hero" data-image-fallback="countries.azulon.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 07 / THE AZURE DRAGON EMPIRE</span><h2 id="chronoTitle">아줄론 청룡 제국</h2><div class="lr-tag">청룡국 · 창공 산의 수호신과 수인들이 공존하는 용인 제국</div><p>동부대륙 북서부의 영산 창공 산을 중심으로 세워진 청룡 용인들의 제국입니다. 산 정상의 청룡들이 산 아래 수인 부족을 외적과 재해로부터 지켜 주며, 수인들은 청룡을 살아 있는 수호신으로 추앙하고 공물과 충성을 바치는 보호·공존 체제를 이루고 있습니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 북서부</b></div><div><small>주요 종족</small><b>청룡 용인 · 수인</b></div><div><small>수도</small><b>창공성 아줄론</b></div><div><small>국가 체제</small><b>청룡 중심 보호·공존 제국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.azulon.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>창공 산과 풍요로운 대초원</h3><p>구름을 뚫고 솟은 창공 산의 정상과 절벽은 청룡의 거주 구역이며, 산 아래 비옥한 분지와 대초원은 수인 부족들의 생활 터전입니다. 정상에는 강풍과 뇌우가 몰아치지만 청룡들이 기류를 다스려 산기슭에는 사계절 온화한 기후가 유지됩니다.</p><p>산 위에서는 번개 기운이 서린 청옥과 희귀 광석이, 산 아래에서는 풍부한 식량과 우유, 가죽, 약초가 생산됩니다. 창공 산 주변에는 수인 부족 자치 영지와 산악 관문 요새, 뇌전 광산 지대가 펼쳐집니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>창공 산 · 절벽 · 산기슭 분지 · 대초원</p></div><div><b>기후와 특산물</b><p>정상의 뇌우와 강풍 · 산기슭의 온화한 기후 · 청옥 · 희귀 광석 · 식량 · 우유 · 가죽 · 약초</p></div><div><b>지방 구조</b><p>수인 부족 자치 영지 · 산악 관문 요새 · 뇌전 광산</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.azulon.culture"><span aria-hidden="true">龍</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>청룡의 가호와 수인의 공존</h3><b class="lr-subhead">뇌전 마법과 수렵의 전통</b><p>청룡 용인들은 폭풍과 뇌전, 기류를 다스리는 마법과 뛰어난 개인 무예를 발전시켰습니다. 수인들은 각 종족의 신체적 특성을 살린 수렵과 전투 기술을 계승하며 제국의 생활과 문화를 뒷받침합니다.</p><b class="lr-subhead">수호신을 섬기는 공동체</b><p>청룡 여황제와 용혈 귀족, 창공 용기병단이 제국의 상층을 이룹니다. 산기슭에서는 대무녀장 밀레아를 비롯한 소 수인들이 신전을 이끌고, 울리카를 중심으로 한 늑대 수인과 표범·호랑이·사자·조류 수인 등 여러 부족이 공존합니다.</p><b class="lr-subhead">산과 초원을 잇는 생활 기반</b><p>정상의 청옥 신궁과 비룡 계류장, 산기슭의 수인 신전 마을과 교역 시장, 온천과 제례 광장이 계단식 가도로 이어집니다. 공물과 교역, 수호신 신앙이 서로 다른 거주 구역을 연결합니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.azulon.capital"><div class="lr-lead"><span class="lr-kicker">03 / SKY MOUNTAIN CAPITAL</span><h3>창공성 아줄론</h3><p>창공 산 정상과 산기슭을 수직으로 잇는 거대 복합 도시입니다. 청옥 신궁과 수호 대제단, 수인 신전 수련원을 상징으로 삼으며 하층 산기슭·중층 절벽·최상층 정상으로 나뉩니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>창공성을 이루는 세 구역</h3><div class="lr-city-grid"><article><small>01 / FOOTHILL DISTRICT</small><h4>하층 산기슭</h4><p>수인 거주구와 대시장, 수인 신전이 자리한 교역과 생활의 중심입니다.</p></article><article><small>02 / CLIFF DISTRICT</small><h4>중층 절벽</h4><p>용기병단 양성소와 수인 전사단 병영, 제례 가도가 위치합니다.</p></article><article><small>03 / SUMMIT SANCTUM</small><h4>최상층 정상</h4><p>청옥 신궁과 청룡 성역이 자리한 수호신 신앙과 제국 권위의 중심입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>창공성을 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.azulon.landmarks.1"><span class="lr-kicker">01 / JADE PALACE</span><h4>청옥 신궁</h4><p>창공 산 정상에 위치한 청룡 여황제의 궁전이자 제국의 상징.</p></article>
+<article class="lr-place" data-image-slot="countries.azulon.landmarks.2"><span class="lr-kicker">02 / GUARDIAN ALTAR</span><h4>수호 대제단</h4><p>수인 부족들이 수호신 청룡에게 공물을 바치고 제례를 올리는 장소.</p></article>
+<article class="lr-place" data-image-slot="countries.azulon.landmarks.3"><span class="lr-kicker">03 / BEASTFOLK TEMPLE</span><h4>수인 신전 수련원</h4><p>수인 무녀들이 제례와 신앙의 전통을 익히는 수련 시설.</p></article>
+<article class="lr-place" data-image-slot="countries.azulon.landmarks.4"><span class="lr-kicker">04 / SKY DRAGOON ACADEMY</span><h4>창공 용기병단 양성소</h4><p>절벽 지대에 조성된 용기병 수련장과 비룡 계류 시설.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
 if(n.id==='astria'){renderAstriaRecord(root);return;}
@@ -2792,6 +2817,7 @@ if(n.id==='etheria'){renderEtheriaRecord(root);return;}
 if(n.id==='silvarion'){renderSilvarionRecord(root);return;}
 if(n.id==='selenia'){renderSeleniaRecord(root);return;}
 if(n.id==='verdia'){renderVerdiaRecord(root);return;}
+if(n.id==='azulon'){renderAzulonRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
