@@ -1350,6 +1350,17 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-azulon .lr-landmarks{background:#122e35}
 @media(max-width:700px){#page-nations .lr-azulon .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e6efea}#page-nations .lr-azulon .lr-land.has-image::before{background:linear-gradient(0deg,#e6efea,transparent 30%)}}
 
+/* Frijia — silver and ice-blue sacred archive. */
+#page-nations .lr-frijia{--lr-gold:#d5e8fa;--lr-paper:#e9f0f6}
+#page-nations .lr-frijia .lr-tag,#page-nations .lr-frijia .lr-subhead,#page-nations .lr-frijia .lr-place .lr-kicker{color:#d5e8fa}
+#page-nations .lr-frijia .lr-meta{background:#253c50;border-bottom-color:#8caecb99}
+#page-nations .lr-frijia .lr-meta small{color:#c6ddf0}
+#page-nations .lr-frijia .lr-culture{background:#263c50}
+#page-nations .lr-frijia .lr-land.has-image{background:linear-gradient(90deg,#e9f0f6fc 0%,#e9f0f6f5 25%,#e9f0f6e8 42%,#e9f0f610 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-frijia .lr-facts{background:#87a4be66}#page-nations .lr-frijia .lr-facts>div{background:#f4f8fcf5}#page-nations .lr-frijia .lr-facts b,#page-nations .lr-frijia .lr-paper .lr-kicker,#page-nations .lr-frijia .lr-land .lr-kicker,#page-nations .lr-frijia .lr-city-grid small{color:#3b5e7c}
+#page-nations .lr-frijia .lr-landmarks{background:#172b3d}
+@media(max-width:700px){#page-nations .lr-frijia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e9f0f6}#page-nations .lr-frijia .lr-land.has-image::before{background:linear-gradient(0deg,#e9f0f6,transparent 30%)}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1631,16 +1642,16 @@ const IMAGE_URLS = {
     },
     "frijia": {
       "card": "images/continent/frijia.webp",
-      "culture": "",
+      "culture": "images/nations/frijia/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/frijia/temple.webp", "2":"images/nations/frijia/altar.webp", "3":"images/nations/frijia/spring.webp", "4":"images/nations/frijia/monastery.webp"},
+      "hero": "images/nations/frijia/hero.webp",
+      "capital": "images/nations/frijia/capital.webp",
+      "landscape": "images/nations/frijia/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
@@ -2810,6 +2821,20 @@ function renderAzulonRecord(root){root.innerHTML=`<div class="lr lr-azulon">
 <article class="lr-place" data-image-slot="countries.azulon.landmarks.4"><span class="lr-kicker">04 / SKY DRAGOON ACADEMY</span><h4>창공 용기병단 양성소</h4><p>절벽 지대에 조성된 용기병 수련장과 비룡 계류 시설.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
+function renderFrijiaRecord(root){root.innerHTML=`<div class="lr lr-frijia">
+<article class="lr-hero" data-image-slot="countries.frijia.hero" data-image-fallback="countries.frijia.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 08 / THE WHITE DRAGON KINGDOM</span><h2 id="chronoTitle">프리지아 백룡 왕국</h2><div class="lr-tag">백룡국 · 태고의 성룡 신앙과 수인 신도들이 받드는 고룡 왕국</div><p>동부대륙 최북단의 백석 고원과 성봉에 군림하는 신성한 고룡 왕국입니다. 태고의 강인한 혈통을 이어받은 백룡들이 살아 있는 신이자 구원자로 추앙받으며, 수많은 수인 부족이 백룡을 섬기는 신앙 중심의 공존 체제를 이루고 있습니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 최북단</b></div><div><small>주요 종족</small><b>백룡 용인 · 수인</b></div><div><small>수도</small><b>성룡도 프리지아</b></div><div><small>국가 체제</small><b>성룡 신앙 중심 왕국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.frijia.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>백석 고원과 순례 계곡</h3><p>눈부신 백색 암반으로 이루어진 백석 고원과 거대한 성봉은 백룡의 성역이며, 고원 아래 비옥한 계곡과 구릉지는 수인 신도들의 생활 터전입니다. 고원 특유의 맑고 서늘한 기후와 험준한 절벽이 왕국의 독특한 경관을 이룹니다.</p><p>태고의 용기가 스며든 백석과 순도 높은 광물, 고원 약초가 생산되며 계곡에서는 목축이 발달했습니다. 지방에는 백석 관문 요새와 수인 신도 부족의 자치 영지, 성룡을 섬기는 순례 신전이 자리합니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>백석 고원 · 성봉 · 백색 절벽 · 순례 계곡</p></div><div><b>기후와 특산물</b><p>맑고 서늘한 고원 기후 · 백석 · 고순도 광물 · 고원 약초 · 목축 자원</p></div><div><b>지방 구조</b><p>백석 관문 요새 · 수인 부족 자치 영지 · 성룡 순례 신전</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.frijia.culture"><span aria-hidden="true">龍</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>태고의 성룡 신앙과 공존 문명</h3><b class="lr-subhead">고룡의 힘과 순백의 용언</b><p>백룡들은 강인한 육체와 용의 위압을 지니며, 정화와 분쇄를 아우르는 고대 용언 마법과 순백의 브레스를 계승해 왔습니다. 태고의 고룡 혈통은 왕국의 신앙과 권위의 근간입니다.</p><b class="lr-subhead">성룡을 섬기는 수인 공동체</b><p>백룡 여왕 프리지아와 고룡 혈통 귀족·여사제가 정점에 섭니다. 설화가 이끄는 백여우 무녀단, 미엘이 이끄는 토끼·양·고양이 수인 시녀단, 백랑·충견 수인 성전 기사단이 신정 질서와 공동체를 뒷받침합니다.</p><b class="lr-subhead">백석 신전과 순례 문화</b><p>백석 절벽을 깎아 세운 거대한 성룡 대성전과 순백의 대계단, 용천 목욕탕, 수인 기사단의 대연무장이 왕국의 신전 문명을 이룹니다. 성봉을 향하는 순례 가도와 지방 신전은 신도들의 일상과 신앙을 연결합니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.frijia.capital"><div class="lr-lead"><span class="lr-kicker">03 / THE SACRED DRAGON CAPITAL</span><h3>성룡도 프리지아</h3><p>백석 고원 최정상의 성봉과 순례 계곡을 잇는 거대 신전 성채 도시입니다. 성룡 대성전과 순백의 대제단, 용천 목욕탕을 상징으로 삼으며 하층·중층·최상층으로 구분됩니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>성룡도를 이루는 세 구역</h3><div class="lr-city-grid"><article><small>01 / PILGRIM DISTRICT</small><h4>하층 순례 구역</h4><p>수인 순례자 거리와 신도 거주구, 대시장이 자리한 생활과 교역의 중심입니다.</p></article><article><small>02 / TEMPLE DISTRICT</small><h4>중층 신전 구역</h4><p>수인 성전 기사단 본부와 순백의 무녀 수도원, 대연무장이 위치합니다.</p></article><article><small>03 / SUMMIT SANCTUM</small><h4>최상층 성봉</h4><p>성룡 대성전과 백룡 여왕의 성역이 자리한 왕국 신앙과 권위의 중심입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>성룡도를 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.frijia.landmarks.1"><span class="lr-kicker">01 / DRAGON CATHEDRAL</span><h4>성룡 대성전</h4><p>성봉 정상에 위치한 장엄한 백석 신전이자 백룡 여왕의 성역.</p></article>
+<article class="lr-place" data-image-slot="countries.frijia.landmarks.2"><span class="lr-kicker">02 / THE WHITE ALTAR</span><h4>순백의 대제단</h4><p>백룡을 섬기는 신도들이 제례를 올리는 신성한 장소.</p></article>
+<article class="lr-place" data-image-slot="countries.frijia.landmarks.3"><span class="lr-kicker">03 / DRAGON SPRINGS</span><h4>용천 목욕탕</h4><p>성봉의 용천을 활용한 신성한 휴양 시설.</p></article>
+<article class="lr-place" data-image-slot="countries.frijia.landmarks.4"><span class="lr-kicker">04 / WHITE MONASTERY</span><h4>순백의 무녀 수도원</h4><p>수인 무녀들이 성룡 신앙과 제례의 전통을 익히는 수도원.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
 if(n.id==='astria'){renderAstriaRecord(root);return;}
@@ -2818,6 +2843,7 @@ if(n.id==='silvarion'){renderSilvarionRecord(root);return;}
 if(n.id==='selenia'){renderSeleniaRecord(root);return;}
 if(n.id==='verdia'){renderVerdiaRecord(root);return;}
 if(n.id==='azulon'){renderAzulonRecord(root);return;}
+if(n.id==='frijia'){renderFrijiaRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
