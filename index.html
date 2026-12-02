@@ -948,7 +948,7 @@ body::before{background:radial-gradient(ellipse at 80% 0%,#383d4539,transparent 
 #page-command .council-destination{border-radius:12px;box-shadow:none;display:flex;flex-direction:column;align-items:flex-start;justify-content:end;min-height:clamp(250px,25vw,360px);position:relative}#page-command .council-destination .dest-glyph{opacity:.65;margin:auto 0 12px}#page-command .council-destination.has-image .dest-glyph{opacity:0}#page-command .council-destination p{margin-bottom:16px}#page-command .council-bottom{position:relative;isolation:isolate;border-radius:var(--cin-radius);overflow:hidden;display:flex;min-height:310px;align-items:end;background:#1b1921;border:1px solid var(--cin-line)}#page-command .council-notice{background:transparent;position:relative;max-width:650px;z-index:2;border:0;padding:clamp(22px,4vw,48px)}#page-command .council-notice-media{position:absolute;inset:0;z-index:-1;border:0}#page-command .council-notice-media:not(.has-image) .slot-await{display:none}#page-command .council-bottom::after{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#100e16ed,#100e1699 55%,transparent);pointer-events:none}
 /* 동부대륙: 기존 인터랙션 유지, 이미지 위 문장/국가명/행동 */
 #page-continent .realm-cover-header{min-height:clamp(205px,22vw,320px);border-radius:var(--cin-radius);padding:clamp(20px,3vw,42px);overflow:hidden}#page-continent .realm-cover-title h1{font-size:clamp(38px,5vw,68px);line-height:1.1}#page-continent .realm-expander{border-radius:12px 12px 0 0;overflow:hidden}#page-continent .realm-strip.has-image::before{opacity:1;background-image:var(--uploaded-image)}#page-continent .realm-strip.has-image .realm-strip-shadowart{display:none}#page-continent .realm-strip.has-image::after{background:linear-gradient(0deg,#08080eea,transparent 75%)}#page-continent .realm-selected-ribbon{border-radius:0 0 12px 12px;background:#212428;border-color:var(--cin-line)}#page-continent .realm-strip-glyph.has-image{width:clamp(32px,5vw,80px);height:clamp(32px,5vw,80px)}#page-continent .realm-strip.is-active .realm-strip-glyph.has-image{width:clamp(70px,10vw,145px);height:clamp(70px,10vw,145px);opacity:.7}#page-continent .realm-map-optional{border-radius:12px;overflow:hidden;margin-top:24px}
-/* 국가 기록: 표지, 풍경, 문화, 수도를 편집형 이미지 레이아웃으로 */
+/* 국가 열람: 표지, 풍경, 문화, 수도를 편집형 이미지 레이아웃으로 */
 #page-nations .chronicle-intro,#page-factions .fac2-introduction{min-height:0;padding:26px clamp(12px,2.4vw,32px);border-radius:12px}#page-nations .chronicle-intro h1,#page-factions .fac2-introduction h1{font-size:clamp(32px,4.2vw,59px);line-height:1.1;margin:10px 0 14px}#page-nations .chronicle-intro p,#page-factions .fac2-introduction p{font-size:13px;line-height:1.7}
 #page-nations .chronicle-country-picker{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}#page-nations .chrono-pick{min-width:0;min-height:95px;padding:12px 9px;border-radius:7px;position:relative;text-shadow:0 1px 7px #000}#page-nations .chrono-pick.has-image,#page-factions .fac2-picker .fac-select.has-image{background:linear-gradient(0deg,#131019f5,#13101965),var(--uploaded-image) center/cover no-repeat}#page-nations .chrono-pick.has-image[aria-pressed=true],#page-factions .fac2-picker .fac-select.has-image.active{border-color:#d0c4b1;box-shadow:inset 0 0 0 1px #d0c4b1}
 #page-nations .chrono-hero{border-radius:var(--cin-radius);isolation:isolate}#page-nations .cin-ghost{position:absolute;top:16%;left:3%;right:3%;z-index:1;font:400 clamp(48px,10vw,145px)/1 Georgia,serif;text-align:center;letter-spacing:-.045em;color:#f4f1eb29;pointer-events:none;overflow:hidden}#page-nations .chrono-crest{position:absolute;right:5%;top:13%;width:65px;height:65px;z-index:2;display:grid;place-items:center;color:#e5ddd0;font-size:40px}#page-nations .chrono-hero-copy{z-index:3}#page-nations .chrono-hero-top{z-index:3}
@@ -1286,6 +1286,26 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-place.has-image{min-height:260px}
 }
 
+
+/* Astria: shared national archive design, imperial gold and crimson accent. */
+#page-nations .lr-astria{--lr-gold:#f0ce91;--lr-paper:#eee4d6}
+#page-nations .lr-astria .lr-meta{border-bottom-color:#b38a5880}
+#page-nations .lr-astria .lr-culture{background:#251f22}
+#page-nations .lr-astria .lr-culture-art.has-image{background-position:50% 50%}
+#page-nations .lr-astria .lr-portrait-place.has-image{min-height:clamp(380px,47vw,650px);background-position:center 43%}
+@media(max-width:700px){#page-nations .lr-astria .lr-culture-art.has-image{aspect-ratio:1216/832}#page-nations .lr-astria .lr-portrait-place.has-image{min-height:0;aspect-ratio:832/1216;background-position:center}}
+
+
+/* Etheria: the same editorial archive with arcane blue and violet accents. */
+#page-nations .lr-etheria{--lr-gold:#b9e6f3;--lr-paper:#e5e9ed}
+#page-nations .lr-etheria .lr-tag,#page-nations .lr-etheria .lr-subhead,#page-nations .lr-etheria .lr-place .lr-kicker{color:#bfe9ff}
+#page-nations .lr-etheria .lr-meta{background:#202a39;border-bottom-color:#8cbdd477}
+#page-nations .lr-etheria .lr-meta small{color:#b6cfe1}
+#page-nations .lr-etheria .lr-culture{background:#20263a}
+#page-nations .lr-etheria .lr-land.has-image{background:linear-gradient(90deg,#edf2f4fa 0%,#edf2f4ed 25%,#edf2f4db 42%,#edf2f410 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-etheria .lr-facts{background:#879baa66}#page-nations .lr-etheria .lr-facts>div{background:#f2f7faf5}#page-nations .lr-etheria .lr-facts b,#page-nations .lr-etheria .lr-paper .lr-kicker,#page-nations .lr-etheria .lr-land .lr-kicker,#page-nations .lr-etheria .lr-city-grid small{color:#375976}
+#page-nations .lr-etheria .lr-landmarks{background:#182233}
+@media(max-width:700px){#page-nations .lr-etheria .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #edf2f4}#page-nations .lr-etheria .lr-land.has-image::before{background:linear-gradient(0deg,#edf2f4,transparent 30%)}}
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1303,7 +1323,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
     <nav class="nav" id="sideNav" aria-label="주요 카테고리">
       <button type="button" data-page="command" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 7 9-5 9 5v12l-9 4-9-4Z"/><path d="m3 7 9 5 9-5M12 12v11"/></svg>전략회의실</button>
       <button type="button" data-page="continent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15m6-12v15"/></svg>동부대륙</button>
-      <button type="button" data-page="nations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14ZM9 21v-7h6v7M3 21h18M8 9h1m6 0h1"/></svg>국가 기록</button>
+      <button type="button" data-page="nations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14ZM9 21v-7h6v7M3 21h18M8 9h1m6 0h1"/></svg>국가 열람</button>
       <button type="button" data-page="factions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M3 21v-3a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3M12 10v11M6 21h12"/></svg>세력 분석</button>
       <button type="button" data-page="figures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 11h6M9 15h6"/></svg>핵심 인물</button>
     </nav>
@@ -1323,7 +1343,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
         <div class="section-head"><strong>사령부 작전 자료실</strong><small>SELECT AN ARCHIVE / 작전 항목을 선택하십시오</small></div>
         <div class="council-destinations">
           <button type="button" class="council-destination" data-image-slot="councilMenu.continent" data-image-fallback="continentHeader|councilMiddleWorld" data-council-nav="continent"><small>01 / TERRITORIAL ATLAS</small><span class="dest-glyph">✥</span><h3>동부대륙 지도</h3><p>영토와 지형을 확인하고 진군 경로를 검토합니다.</p><strong>전략 지도 열람 ↗</strong></button>
-          <button type="button" class="council-destination" data-image-slot="councilMenu.nations" data-image-fallback="nationsHeader" data-council-nav="nations"><small>02 / COUNTRY CHRONICLES</small><span class="dest-glyph">♜</span><h3>국가 기록</h3><p>수도와 지형, 문명 및 주요 거점의 정찰 기록을 열람합니다.</p><strong>국가 기록 열람 ↗</strong></button>
+          <button type="button" class="council-destination" data-image-slot="councilMenu.nations" data-image-fallback="nationsHeader" data-council-nav="nations"><small>02 / COUNTRY CHRONICLES</small><span class="dest-glyph">♜</span><h3>국가 열람</h3><p>수도와 지형, 문명 및 주요 거점의 정찰 기록을 열람합니다.</p><strong>국가 열람 ↗</strong></button>
           <button type="button" class="council-destination" data-image-slot="councilMenu.factions" data-image-fallback="factionsHeader" data-council-nav="factions"><small>03 / MILITARY DOSSIER</small><span class="dest-glyph">⚔</span><h3>세력 분석</h3><p>군사력, 내부 균열과 세력 관계를 분석합니다.</p><strong>세력 분석 열람 ↗</strong></button>
           <button type="button" class="council-destination" data-image-slot="councilMenu.figures" data-image-fallback="figuresHeader" data-council-nav="figures"><small>04 / PERSONNEL ARCHIVE</small><span class="dest-glyph">♛</span><h3>핵심 인물</h3><p>직속 간부와 동부대륙 주요 인물의 신상 기록을 열람합니다.</p><strong>핵심 인물 열람 ↗</strong></button>
         </div>
@@ -1344,11 +1364,11 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
     <span class="realm-selected-tag" id="realmSelectedTag">선택 국가의 안내</span>
   </div>
   <div class="realm-direct-actions" aria-label="선택한 국가의 상세 페이지">
-    <button id="realmReadNation" type="button"><span>01</span> 국가 기록 보기 <b aria-hidden="true">↗</b></button>
+    <button id="realmReadNation" type="button"><span>01</span> 국가 열람 보기 <b aria-hidden="true">↗</b></button>
     <button id="realmReadFaction" type="button"><span>02</span> 세력 분석 보기 <b aria-hidden="true">↗</b></button>
   </div>
 </div>
-        <div class="realm-explore-heading"><span><i></i> EXPLORE THE EIGHT REALMS <b>08</b></span><span>국가 기록집을 선택하여 펼쳐보세요 <strong>✦</strong></span></div>
+        <div class="realm-explore-heading"><span><i></i> EXPLORE THE EIGHT REALMS <b>08</b></span><span>국가별 책자을 선택하여 펼쳐보세요 <strong>✦</strong></span></div>
         <div class="realm-expander" id="realmExpander" aria-label="동부대륙 여덟 국가의 선택형 펼침 패널"></div>
         </section>
       <section class="page" id="page-nations">
@@ -1471,32 +1491,32 @@ const IMAGE_URLS = {
     },
     "astria": {
       "card": "images/continent/astria.webp",
-      "culture": "",
+      "culture": "images/nations/astria/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/astria/palace.webp", "2":"images/nations/astria/theater.webp", "3":"images/nations/astria/knights.webp", "4":"images/nations/astria/noble-quarter.webp"},
+      "hero": "images/nations/astria/hero.webp",
+      "capital": "images/nations/astria/capital.webp",
+      "landscape": "images/nations/astria/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
     },
     "etheria": {
       "card": "images/continent/etheria.webp",
-      "culture": "",
+      "culture": "images/nations/etheria/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/etheria/tower.webp", "2":"images/nations/etheria/palace.webp", "3":"images/nations/etheria/academy.webp", "4":"images/nations/etheria/alchemy.webp"},
+      "hero": "images/nations/etheria/hero.webp",
+      "capital": "images/nations/etheria/capital.webp",
+      "landscape": "images/nations/etheria/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
@@ -2615,7 +2635,7 @@ function renderRealmExpander(){
   return `<button type="button" class="realm-strip${on?' is-active':''}" data-realm-strip="${i}" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--strip-accent:${n.tone};--strip-sky:${skies[i][0]};--strip-mid:${skies[i][1]};--strip-sun:${skies[i][2]}" aria-pressed="${on}" aria-label="${ESCAPE(n.name)} 선택하여 펼쳐보기">
  <span class="realm-strip-shadowart" aria-hidden="true"></span><span class="realm-strip-number">${num} / 08</span><span class="realm-strip-glyph asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${symbols[i]}</span>
  <span class="realm-strip-vertical" aria-hidden="true"><span class="spine-full">${ESCAPE(n.name)}</span><span class="spine-short">${ESCAPE(n.short)}</span></span>
- <span class="realm-strip-info"><span class="realm-strip-small">REALM ${num} / EASTERN CONTINENT</span><h2>${ESCAPE(n.name)}</h2><span class="realm-strip-tag">${ESCAPE(n.tag)}</span><span class="realm-strip-intro">${ESCAPE(n.intro)}</span><span class="realm-strip-cta">위의 국가 기록 및 세력 분석에서 자세히 열람할 수 있습니다.</span></span>
+ <span class="realm-strip-info"><span class="realm-strip-small">REALM ${num} / EASTERN CONTINENT</span><h2>${ESCAPE(n.name)}</h2><span class="realm-strip-tag">${ESCAPE(n.tag)}</span><span class="realm-strip-intro">${ESCAPE(n.intro)}</span><span class="realm-strip-cta">위의 국가 열람 및 세력 분석에서 자세히 열람할 수 있습니다.</span></span>
  </button>`}).join('');
  host.innerHTML=strips;
  applyImageSlots(host);
@@ -2636,7 +2656,7 @@ function renderIntel(){
  renderRealmExpanderSelection();
  const n=NATIONS[selectedIndex];
  const label=$('realmSelectedLabel');if(label)label.textContent=atlasHasSelection?n.name:'국가를 선택하십시오';
- const tag=$('realmSelectedTag');if(tag)tag.textContent=atlasHasSelection?n.tag:'지도 또는 아래의 국가 기록집을 선택하면 영토와 대표 풍경이 펼쳐집니다.';
+ const tag=$('realmSelectedTag');if(tag)tag.textContent=atlasHasSelection?n.tag:'지도 또는 아래의 국가별 책자을 선택하면 영토와 대표 풍경이 펼쳐집니다.';
  for(const id of ['realmReadNation','realmReadFaction']){const b=$(id);if(b)b.disabled=!atlasHasSelection;}
 }
 function selectSector(i){if(!NATIONS[i])return;selectedIndex=i;atlasHasSelection=true;renderMaps();renderIntel();}
@@ -2662,8 +2682,38 @@ function renderLuminusRecord(root){root.innerHTML=`<div class="lr">
 <article class="lr-place" data-image-slot="countries.luminus.landmarks.4"><span class="lr-kicker">04 / KNIGHT HEADQUARTERS</span><h4>성기사단 본부</h4><p>성도 중성에 위치한 성기사단의 핵심 거점.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
+function renderAstriaRecord(root){root.innerHTML=`<div class="lr lr-astria">
+<article class="lr-hero" data-image-slot="countries.astria.hero" data-image-fallback="countries.astria.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 02 / THE GREAT EMPIRE</span><h2 id="chronoTitle">아스트리아 대제국</h2><div class="lr-tag">인간 대제국 · 기사도와 마법이 조화된 대륙의 패권국</div><p>동부대륙 중앙의 광활한 대평원을 차지한 인간 진영 최대 규모의 대제국입니다. 검술과 성휘(투기)로 대표되는 기사도 무예와 실전 마법을 균형 있게 발전시켰으며, 풍부한 물자와 인구를 기반으로 대륙의 교역과 문화를 주도하고 있습니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 중앙</b></div><div><small>주요 종족</small><b>인간</b></div><div><small>수도</small><b>황도 아스트리아</b></div><div><small>국가 체제</small><b>황실 중심 대제국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.astria.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>대륙을 잇는 풍요의 평원</h3><p>동부대륙 정중앙의 광활한 대평원과 대하(大河) 유역에 자리합니다. 온화한 대륙성 기후 아래 곡창지대와 명마 목장, 포도주 산지가 발달해 대륙 최고의 물자와 인구 규모를 자랑합니다.</p><p>대하를 따라 놓인 아치교와 대가도는 사방의 교역로를 이어 줍니다. 지방에는 대귀족의 직할 영지와 장원, 곡창 및 상업 도시가 자리합니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>중앙 대평원 · 대하 유역 · 교역로</p></div><div><b>기후 및 산물</b><p>온화한 대륙성 기후 · 곡물 · 명마 · 포도주</p></div><div><b>지방 구조</b><p>대귀족 직할 영지 · 장원 · 곡창 · 상업 도시</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.astria.culture"><span aria-hidden="true">♜</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>기사도와 번영의 문명</h3><b class="lr-subhead">성휘 검술과 제국 마법</b><p>육체 단련과 의지를 통해 검과 몸에 성휘(투기)를 두르는 정통 검술과 실전 위주의 제국 마법이 함께 발달했습니다. 기사도와 마법 교육을 통해 영웅과 기사, 유능한 관료들이 배출되어 왔습니다.</p><b class="lr-subhead">황실과 귀족, 기사들의 사회</b><p>황제·황후·황녀로 이어지는 황실과 막대한 영지와 재력을 갖춘 대귀족 가문이 사회의 정점에 있습니다. 성휘기사단과 황립 사관학교, 대륙의 교역을 담당하는 거대 상단도 제국 사회의 중요한 축입니다.</p><b class="lr-subhead">제국 개선 광장과 도시 문화</b><p>대리석 대가도와 대형 아치교, 제국 개선 광장을 중심으로 대극장과 무도회장, 귀족 대저택 및 대공중목욕탕이 자리합니다. 대륙에서 가장 세련되고 풍요로운 도시 문명을 갖추고 있습니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.astria.capital"><div class="lr-lead"><span class="lr-kicker">03 / IMPERIAL CAPITAL</span><h3>황도 아스트리아</h3><p>중앙 평원의 대하를 끼고 세워진 대륙 최대의 성곽 도시입니다. 황금의 황궁과 제국 개선 광장, 황도 대극장, 귀족 대온천장이 수도를 상징하며, 시민의 상업 구역부터 대귀족의 거주지와 황실의 성역까지 외성·중성·내성으로 나뉩니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>황도의 세 구역</h3><div class="lr-city-grid"><article><small>01 / OUTER CITY</small><h4>외성</h4><p>상업 지구와 시민 거주지, 황도 대극장이 자리한 외곽 구역입니다.</p></article><article><small>02 / MIDDLE CITY</small><h4>중성</h4><p>대귀족가와 귀족 대온천장, 황립 사관학교와 성휘기사단 본부가 자리합니다.</p></article><article><small>03 / INNER CITY</small><h4>내성</h4><p>황금의 황궁, 황궁 무도회장과 근위대 성역이 자리한 황실의 중심부입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>황도를 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place lr-portrait-place" data-image-slot="countries.astria.landmarks.1"><span class="lr-kicker">01 / GOLDEN PALACE</span><h4>황금의 황궁</h4><p>황실의 권위와 제국의 번영을 상징하는 내성의 궁전.</p></article>
+<article class="lr-place lr-portrait-place" data-image-slot="countries.astria.landmarks.2"><span class="lr-kicker">02 / IMPERIAL THEATRE</span><h4>황도 대극장</h4><p>제국의 화려한 공연 예술과 사교 문화를 대표하는 외성의 극장.</p></article>
+<article class="lr-place" data-image-slot="countries.astria.landmarks.3"><span class="lr-kicker">03 / KNIGHT HEADQUARTERS</span><h4>성휘기사단 본부</h4><p>성휘 검술과 제국 마법을 수련하는 최정예 기사단의 거점.</p></article>
+<article class="lr-place" data-image-slot="countries.astria.landmarks.4"><span class="lr-kicker">04 / NOBLE QUARTER</span><h4>대귀족가 · 귀족 대온천장</h4><p>호화로운 저택과 정원, 대온천장이 어우러진 상류층의 생활 공간.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
+function renderEtheriaRecord(root){root.innerHTML=`<div class="lr lr-etheria">
+<article class="lr-hero" data-image-slot="countries.etheria.hero" data-image-fallback="countries.etheria.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 03 / THE ARCANE KINGDOM</span><h2 id="chronoTitle">에테리아 마법왕국</h2><div class="lr-tag">인간 마법국 · 순수 마법 학문과 전이·연금술의 왕국</div><p>동부대륙 동남부의 거대한 마력 맥과 청정 호수 지대에 세워진 순수 마법 중심의 인간 왕국입니다. 마법의 성취와 지성을 최고의 가치로 여기며, 하이엘프와의 학술 교류를 바탕으로 인간 진영에서 가장 앞선 원소 마법과 연금술, 전이 체계를 발전시켰습니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 동남부</b></div><div><small>주요 종족</small><b>인간</b></div><div><small>수도</small><b>마법도시 에테리아</b></div><div><small>국가 체제</small><b>마법사 중심 왕국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.etheria.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>마력이 흐르는 호수와 구릉</h3><p>마력이 응집된 거대 호수와 완만한 마정석 구릉지, 속성별 마탑이 솟은 분지가 영토를 이룹니다. 호수와 마맥의 영향으로 연중 맑고 온화하며 마력 포도주와 정제 마정석, 희귀 약초가 풍부합니다.</p><p>지방에는 마정석 채굴 도시와 연구 마탑 단지, 마력 관측 요새가 자리합니다. 마법 공방과 단거리 전이진이 전국에 연결되어 생활과 물자 운송을 뒷받침합니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>마력 호수 · 마정석 구릉 · 분지</p></div><div><b>기후 및 산물</b><p>맑고 온화한 기후 · 마력 포도주 · 마정석 · 희귀 약초</p></div><div><b>지방 구조</b><p>마정석 채굴 도시 · 연구 마탑 · 마력 관측 요새</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.etheria.culture"><span aria-hidden="true">✧</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>지성과 마법으로 이루어진 문명</h3><b class="lr-subhead">원소 마법과 연금술</b><p>체내 마나와 대기 마나를 함께 활용하는 순수 원소 마법을 비롯해 연금술, 마법공학, 공간 전이술이 고도로 발달했습니다. 마정석 가공과 지팡이·마도구 제작 기술도 대륙 최상위권에 속합니다.</p><b class="lr-subhead">마법사를 중심으로 한 사회</b><p>왕실 비전 마법을 계승한 여왕 에밀리아와 성운의 대마탑주 이졸데 등 대마법사들이 사회의 상층을 이룹니다. 마법학회 원로와 연구자, 왕립 마법 군단, 마탑 수호기사단 및 왕립 대마법학원 생도가 엄격한 지성 서열 속에 자리하며, 마법 재능이 사회적 지위를 결정하는 중요한 기준이 됩니다.</p><b class="lr-subhead">일상에 스며든 마법 기술</b><p>부유 마력등과 자동 정화 수로, 연금술·마법구 공방가, 도시 간 단거리 전이진 등 마법 기술이 생활과 교통, 생산 전반에 활용됩니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.etheria.capital"><div class="lr-lead"><span class="lr-kicker">03 / ARCANE CAPITAL</span><h3>마법도시 에테리아</h3><p>거대 호수 중앙의 섬과 호반을 잇는 푸른 첨탑 도시입니다. 성운의 대마탑, 왕궁, 왕립 대마법학원을 중심으로 마법 연구와 학술, 마도구 생산이 이루어지며 도시의 기능에 따라 외성·중성·내성으로 구분됩니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>마법도시의 세 구역</h3><div class="lr-city-grid"><article><small>01 / OUTER CITY</small><h4>외성</h4><p>마법구 상가와 연금술 공방, 비마법사 거주구가 자리한 생활 및 생산 구역입니다.</p></article><article><small>02 / MIDDLE CITY</small><h4>중성</h4><p>속성별 마탑과 왕립 대마법학원, 왕립 마법 군단 및 마탑 수호기사단 본부가 자리합니다.</p></article><article><small>03 / INNER CITY</small><h4>내성</h4><p>왕궁과 대마탑주 의회가 자리한 왕국의 중심부입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>마법도시를 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.etheria.landmarks.1"><span class="lr-kicker">01 / NEBULA TOWER</span><h4>성운의 대마탑</h4><p>대마탑주 이졸데가 이끄는 왕국의 대표적인 마법 연구 거점.</p></article>
+<article class="lr-place" data-image-slot="countries.etheria.landmarks.2"><span class="lr-kicker">02 / ROYAL PALACE</span><h4>에테리아 왕궁</h4><p>왕실 비전 마법을 계승하는 여왕 에밀리아와 왕실의 중심지.</p></article>
+<article class="lr-place" data-image-slot="countries.etheria.landmarks.3"><span class="lr-kicker">03 / ROYAL ACADEMY</span><h4>왕립 대마법학원</h4><p>원소 마법과 학술 연구를 통해 왕국의 마법 인재를 양성하는 교육 기관.</p></article>
+<article class="lr-place" data-image-slot="countries.etheria.landmarks.4"><span class="lr-kicker">04 / ALCHEMY WORKSHOP</span><h4>대형 연금술 공방</h4><p>마정석 가공과 마법구 제작, 연금술 기술이 집약된 생산 및 연구 공간.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
+if(n.id==='astria'){renderAstriaRecord(root);return;}
+if(n.id==='etheria'){renderEtheriaRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
@@ -2863,7 +2913,7 @@ function renderSupporting(n){
 function applySupportingImages(root){root.querySelectorAll('[data-support-image]').forEach(el=>{const [country,index]=el.dataset.supportImage.split(':');const url=String(SUPPORTING_FIGURES[country]?.[Number(index)]?.image||'').trim();if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(url)){el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image')}})}
 function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail()});renderFactionDetail()}
 const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderSupporting({id:'demon'})}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)})}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
-const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'국가 기록',factions:'세력 분석',figures:'핵심 인물'};
+const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'국가 열람',factions:'세력 분석',figures:'핵심 인물'};
 function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];}
 
 $('sideNav').querySelectorAll('button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-council-nav]').forEach(b=>b.onclick=()=>showPage(b.dataset.councilNav));
