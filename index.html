@@ -1306,6 +1306,17 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-etheria .lr-facts{background:#879baa66}#page-nations .lr-etheria .lr-facts>div{background:#f2f7faf5}#page-nations .lr-etheria .lr-facts b,#page-nations .lr-etheria .lr-paper .lr-kicker,#page-nations .lr-etheria .lr-land .lr-kicker,#page-nations .lr-etheria .lr-city-grid small{color:#375976}
 #page-nations .lr-etheria .lr-landmarks{background:#182233}
 @media(max-width:700px){#page-nations .lr-etheria .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #edf2f4}#page-nations .lr-etheria .lr-land.has-image::before{background:linear-gradient(0deg,#edf2f4,transparent 30%)}}
+/* Silvarion — shared archive, champagne gold and pale jade. */
+#page-nations .lr-silvarion{--lr-gold:#f5dda5;--lr-paper:#eeeae0}
+#page-nations .lr-silvarion .lr-tag,#page-nations .lr-silvarion .lr-subhead,#page-nations .lr-silvarion .lr-place .lr-kicker{color:#f5dda5}
+#page-nations .lr-silvarion .lr-meta{background:#28312f;border-bottom-color:#b5ad7d99}
+#page-nations .lr-silvarion .lr-meta small{color:#d4e3da}
+#page-nations .lr-silvarion .lr-culture{background:#252f2e}
+#page-nations .lr-silvarion .lr-land.has-image{background:linear-gradient(90deg,#f0eee5fa 0%,#f0eee5ed 25%,#f0eee5db 42%,#f0eee510 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-silvarion .lr-facts{background:#a9ab9466}#page-nations .lr-silvarion .lr-facts>div{background:#faf8eef5}#page-nations .lr-silvarion .lr-facts b,#page-nations .lr-silvarion .lr-paper .lr-kicker,#page-nations .lr-silvarion .lr-land .lr-kicker,#page-nations .lr-silvarion .lr-city-grid small{color:#5b654b}
+#page-nations .lr-silvarion .lr-landmarks{background:#202b29}
+@media(max-width:700px){#page-nations .lr-silvarion .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #f0eee5}#page-nations .lr-silvarion .lr-land.has-image::before{background:linear-gradient(0deg,#f0eee5,transparent 30%)}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1523,16 +1534,16 @@ const IMAGE_URLS = {
     },
     "silvarion": {
       "card": "images/continent/silvarion.webp",
-      "culture": "",
+      "culture": "images/nations/silvarion/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/silvarion/palace.webp", "2":"images/nations/silvarion/senate.webp", "3":"images/nations/silvarion/academy.webp", "4":"images/nations/silvarion/garden.webp"},
+      "hero": "images/nations/silvarion/hero.webp",
+      "capital": "images/nations/silvarion/capital.webp",
+      "landscape": "images/nations/silvarion/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
@@ -2710,10 +2721,25 @@ function renderEtheriaRecord(root){root.innerHTML=`<div class="lr lr-etheria">
 <article class="lr-place" data-image-slot="countries.etheria.landmarks.4"><span class="lr-kicker">04 / ALCHEMY WORKSHOP</span><h4>대형 연금술 공방</h4><p>마정석 가공과 마법구 제작, 연금술 기술이 집약된 생산 및 연구 공간.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
+function renderSilvarionRecord(root){root.innerHTML=`<div class="lr lr-silvarion">
+<article class="lr-hero" data-image-slot="countries.silvarion.hero" data-image-fallback="countries.silvarion.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 04 / THE HIGH ELVEN EMPIRE</span><h2 id="chronoTitle">실바리온 하이엘프 제국</h2><div class="lr-tag">하이엘프국 · 고위 비전 마법의 원류이자 초고도 마법 제국</div><p>동부대륙 동쪽 끝, 고도의 마법 공학으로 완성된 천공과 고원의 고대 제국입니다. 대륙 모든 마법의 원류를 자부하며, 인접한 에테리아 마법왕국과 학술 교류를 이어가면서 수천 년간 번영해 왔습니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 동쪽 끝</b></div><div><small>주요 종족</small><b>하이엘프</b></div><div><small>수도</small><b>천공도 실바리온</b></div><div><small>국가 체제</small><b>여제·순혈 원로원 중심 제국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.silvarion.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>고원에서 천공으로 이어지는 영토</h3><p>대륙 동쪽 끝의 광활한 고원 전체를 마법 공학으로 개조한 계단식 도시군과 상공의 부유섬이 영토를 이룹니다. 고위 기상 제어 결계 덕분에 사계절 내내 온화하고 쾌적한 인공 기후가 유지됩니다.</p><p>지방에는 자동화 마법 공방 도시와 비전 마법 연구 영지가 자리하며, 서쪽 국경 관문은 에테리아와의 학술 교류를 잇습니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>동부 고원 · 계단식 도시 · 천공 부유섬</p></div><div><b>기후와 기반 시설</b><p>기상 제어 결계 · 중앙 마력로 · 통합 제어망</p></div><div><b>지방 구조</b><p>자동화 마법 공방 도시 · 비전 연구 영지 · 에테리아 국경 관문</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.silvarion.culture"><span aria-hidden="true">✧</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>장명종이 이룩한 비전 문명</h3><b class="lr-subhead">고대 비전 마법의 정점</b><p>체내 마나와 대기 마나를 극한까지 다루며 공간·시간 간섭, 고위 정령술, 영구 마법 부여와 광역 결계를 발전시켰습니다. 단순 원소 마법을 넘어선 비전 마법의 전통을 계승하고 있습니다.</p><b class="lr-subhead">장명종과 순혈 귀족 사회</b><p>인간의 약 다섯 배에 달하는 수명을 지닌 하이엘프 사회는 엄격한 계급과 순혈 혈통을 중시합니다. 여제 아우렐리아와 순혈 대귀족 원로원, 궁정 대마법사 루시엘을 비롯해 은빛 마법 여기사단과 황립 비전 마법원의 생도들이 각자의 지위를 이룹니다.</p><b class="lr-subhead">일상을 움직이는 초고도 마법 공학</b><p>공중 회랑, 마력 엘리베이터, 자동 정화 수로와 빛으로 작동하는 교통망이 도시를 연결합니다. 자동화 마법 공방과 영원의 온천 정원은 기술과 여유가 어우러진 장명종의 생활상을 보여 줍니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.silvarion.capital"><div class="lr-lead"><span class="lr-kicker">03 / CELESTIAL CAPITAL</span><h3>천공도 실바리온</h3><p>계단식 도시 최정상부와 상공의 부유섬을 은빛 다리로 이은 환상적인 수도입니다. 여제의 천공궁, 원로원 대의사당, 황립 비전 마법원을 중심으로 하층·중층·상층 부유도가 이어지는 입체적인 도시 구조를 갖추고 있습니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>천공도의 세 구역</h3><div class="lr-city-grid"><article><small>01 / LOWER CITY</small><h4>하층</h4><p>교류구와 상업 지구가 자리하는 도시의 교류 및 유통 중심부입니다.</p></article><article><small>02 / MIDDLE CITY</small><h4>중층</h4><p>순혈 귀족 저택과 황립 비전 마법원, 마법 기사단 본부가 자리합니다.</p></article><article><small>03 / UPPER ISLANDS</small><h4>상층 부유도</h4><p>여제의 천공궁과 원로원 성역이 위치한 제국의 중심부입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>천공도를 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.silvarion.landmarks.1"><span class="lr-kicker">01 / CELESTIAL PALACE</span><h4>여제의 천공궁</h4><p>상층 부유도에 자리한 여제의 궁전이자 하이엘프 제국의 상징.</p></article>
+<article class="lr-place" data-image-slot="countries.silvarion.landmarks.2"><span class="lr-kicker">02 / HIGH SENATE</span><h4>원로원 대의사당</h4><p>순혈 대귀족 원로원의 권위와 오랜 전통을 상징하는 의회장.</p></article>
+<article class="lr-place" data-image-slot="countries.silvarion.landmarks.3"><span class="lr-kicker">03 / IMPERIAL ARCANE INSTITUTE</span><h4>황립 비전 마법원</h4><p>고대 비전 마법을 연구하고 계승하는 황립 학술 기관.</p></article>
+<article class="lr-place" data-image-slot="countries.silvarion.landmarks.4"><span class="lr-kicker">04 / ETERNAL SPRING GARDEN</span><h4>영원의 온천 정원</h4><p>마법 공학과 우아한 정원 문화가 어우러진 하이엘프의 휴양 시설.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
 if(n.id==='astria'){renderAstriaRecord(root);return;}
 if(n.id==='etheria'){renderEtheriaRecord(root);return;}
+if(n.id==='silvarion'){renderSilvarionRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
