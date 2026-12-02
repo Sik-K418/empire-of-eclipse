@@ -1162,6 +1162,66 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-continent .realm-strip-number{background:#11151bc0;border-radius:3px;padding:5px 7px;font-size:11px}
 #page-continent .realm-strip-vertical{background:#11151b88;border-radius:3px;padding:9px 5px}
 @media(max-width:680px){#page-continent .continent-atlas-shell .map-svg.uploaded-atlas{width:720px;min-width:720px;height:auto;max-width:none}#page-continent .realm-cover-header.has-image{min-height:210px;background-position:center}#page-continent .realm-expander{overflow-x:auto;overflow-y:hidden}}
+
+/* Eastern atlas · raised territory and closed archive bindings */
+#page-continent .spine-short{display:none}
+@media(max-width:850px){#page-continent .spine-full{display:none}#page-continent .spine-short{display:inline}}
+#page-continent .atlas-region .atlas-lift{opacity:0;transform:translateY(0);pointer-events:none;transition:opacity .18s ease,transform .42s cubic-bezier(.18,.85,.24,1.18)}
+#page-continent .atlas-region.selected .atlas-lift{opacity:1;transform:translateY(-15px)}
+#page-continent .atlas-region.selected .atlas-hit{fill:transparent;stroke:transparent}
+#page-continent .atlas-marker-float{transition:transform .42s cubic-bezier(.18,.85,.24,1.18)}
+#page-continent .atlas-region.selected .atlas-marker-float{transform:translateY(-15px)}
+#page-continent .atlas-region.selected .atlas-label-bg{fill:#332a1d;stroke:#ffe0a1}
+#page-continent .atlas-region.selected .atlas-ring{fill:#5d462b;stroke:#ffe0a1}
+#page-continent .atlas-name{font-size:20px;font-weight:700}
+#page-continent .realm-cover-meta{font-weight:600}
+#page-continent .realm-cover-kicker{color:#fff3db;font-size:12px;background:#101318a6;padding:6px 10px;display:inline-block}
+#page-continent .realm-cover-title h1{font-weight:600;text-shadow:0 2px 8px #000,0 0 24px #0008}
+#page-continent .map-head strong{color:#f3eee4;font-size:15px}
+#page-continent .map-head small,#page-continent .map-foot,#page-continent .map-scroll-tip{color:#dfd8cb;font-size:12px;line-height:1.65}
+#page-continent .realm-pick{color:#e8e3da;font-size:14px;min-height:44px}
+#page-continent .realm-selected-copy small,#page-continent .realm-selected-tag{color:#d3c9b9;font-size:13px;line-height:1.7}
+#page-continent .realm-selected-copy strong{font-weight:650}
+#page-continent .realm-direct-actions button{color:#f4ede0;font-size:14px;font-weight:650}
+#page-continent .realm-direct-actions button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#page-continent .realm-explore-heading{font-size:12px;color:#d9cfc0;line-height:1.6}
+#page-continent .realm-expander{gap:4px;background:#0c0e11;padding:7px;border:1px solid #8b74543b;height:clamp(480px,48vw,660px);min-height:0;box-shadow:inset 0 0 25px #0008}
+#page-continent .realm-strip:not(.is-active){background:linear-gradient(90deg,#08080b99 0%,#ffffff17 8%,transparent 15%,transparent 82%,#0007 92%,#ffffff0e 97%),linear-gradient(165deg,color-mix(in srgb,var(--strip-accent) 40%,#1b1a1c),#17191e 77%)!important;border:1px solid #bba47942;border-radius:3px 7px 7px 3px;box-shadow:inset 4px 0 6px #0007,inset -3px 0 3px #0005,2px 2px 4px #0005;filter:none;min-width:0}
+#page-continent .realm-strip.has-image:not(.is-active)::before,#page-continent .realm-strip:not(.is-active)::before{background:none!important;opacity:1!important;inset:12px 8px;border:1px solid #ccae704f;border-radius:2px 5px 5px 2px;transform:none}
+#page-continent .realm-strip.has-image:not(.is-active)::after,#page-continent .realm-strip:not(.is-active)::after{inset:49px 0 34px;background:linear-gradient(180deg,transparent 0 2%,#c9a97166 2% 2.4%,transparent 2.4% 95%,#c9a97166 95% 95.4%,transparent 95.4%);z-index:-1}
+#page-continent .realm-strip:not(.is-active) .realm-strip-shadowart{display:none}
+#page-continent .realm-strip.has-image:not(.is-active) .realm-strip-glyph,#page-continent .realm-strip:not(.is-active) .realm-strip-glyph{display:block;top:24%;font-size:clamp(23px,3.2vw,45px);color:#e6d0a2;text-shadow:0 1px 3px #0008}
+#page-continent .realm-strip:not(.is-active) .realm-strip-number{top:23px;background:transparent;color:#e1cba6;padding:0;font-size:11px;letter-spacing:.06em}
+#page-continent .realm-strip:not(.is-active) .realm-strip-vertical{bottom:58px;background:transparent;padding:0;color:#fff2dc;font-size:clamp(15px,1.5vw,20px);font-weight:650;letter-spacing:.13em;text-shadow:0 2px 4px #000}
+#page-continent .realm-strip:not(.is-active):hover{box-shadow:inset 0 0 0 1px #d6bc8b,2px 2px 5px #0008;filter:none}
+#page-continent .realm-strip.is-active{flex:6 1 0;border:1px solid #c9ad7966;border-radius:4px;filter:none}
+#page-continent .realm-strip.is-active.has-image{background:var(--uploaded-image) center 35%/cover no-repeat}
+#page-continent .realm-strip.is-active.has-image::before{background-image:var(--uploaded-image)!important;background-position:center 35%;transform:none}
+#page-continent .realm-strip.is-active.has-image::after{background:linear-gradient(0deg,#101318 0%,#101318a8 28%,transparent 60%)}
+#page-continent .realm-strip.is-active .realm-strip-glyph:not(.has-image){display:none}
+#page-continent .realm-strip.is-active .realm-strip-number{color:#fff0d5;background:#101318dc;font-size:12px;padding:6px 10px;z-index:2}
+#page-continent .realm-strip .realm-strip-info{padding:clamp(17px,2.5vw,32px);background:linear-gradient(135deg,#171a20f7,#101318f5);border-top:1px solid #d6ba7b7a;box-shadow:0 -10px 30px #0003;text-shadow:none}
+#page-continent .realm-strip-info .realm-strip-small{color:#e0c79c;font-size:11px;letter-spacing:.12em;margin-bottom:9px;white-space:normal}
+#page-continent .realm-strip-info h2{font:650 clamp(24px,3vw,43px)/1.25 var(--ed-serif);color:#fff6e8;text-shadow:none;letter-spacing:-.035em;margin:0 0 11px;word-break:keep-all;overflow-wrap:anywhere}
+#page-continent .realm-strip-info .realm-strip-tag{font-size:14px;color:#f1d4a4;line-height:1.5;margin-bottom:9px}
+#page-continent .realm-strip-info .realm-strip-intro{font-size:15px;line-height:1.75;color:#f1eee9;display:block;max-width:none;overflow:visible;-webkit-line-clamp:unset;word-break:keep-all;overflow-wrap:anywhere}
+#page-continent .realm-strip-info .realm-strip-cta{font-size:11px;color:#d6c9b1;letter-spacing:0;line-height:1.5;margin-top:12px;padding-top:8px}
+@media(max-width:850px){
+ #page-continent .realm-expander{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:auto;height:auto;min-height:0;overflow:visible;gap:5px}
+ #page-continent .realm-strip:not(.is-active){min-height:185px;width:100%;min-width:0}
+ #page-continent .realm-strip:not(.is-active) .realm-strip-vertical{writing-mode:vertical-rl;bottom:23px;font-size:14px!important;letter-spacing:.06em}
+ #page-continent .realm-strip:not(.is-active) .realm-strip-number{top:15px;font-size:10px}
+ #page-continent .realm-strip:not(.is-active) .realm-strip-glyph{top:24%;font-size:24px}
+ #page-continent .realm-strip:not(.is-active)::before{inset:7px 5px!important}
+ #page-continent .realm-strip.is-active{grid-column:1/-1;order:-1;min-height:530px;width:100%;min-width:0}
+ #page-continent .realm-strip .realm-strip-info{padding:19px}
+ #page-continent .realm-strip-info h2{font-size:29px}
+ #page-continent .realm-strip-info .realm-strip-intro{font-size:14px}
+ #page-continent .realm-pick{font-size:13px}
+}
+@media(max-width:420px){#page-continent .realm-strip.is-active{min-height:490px}#page-continent .realm-strip:not(.is-active){min-height:175px}#page-continent .realm-direct-actions button{font-size:12px;gap:5px;padding-inline:9px}}
+@media(prefers-reduced-motion:reduce){#page-continent .atlas-lift,#page-continent .atlas-marker-float,#page-continent .realm-strip{transition:none!important}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1224,7 +1284,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
     <button id="realmReadFaction" type="button"><span>02</span> 세력 분석 보기 <b aria-hidden="true">↗</b></button>
   </div>
 </div>
-        <div class="realm-explore-heading"><span><i></i> EXPLORE THE EIGHT REALMS <b>08</b></span><span>국가 선택 · 모바일은 좌우로 밀어보세요 <strong>↔</strong></span></div>
+        <div class="realm-explore-heading"><span><i></i> EXPLORE THE EIGHT REALMS <b>08</b></span><span>국가 기록집을 선택하여 펼쳐보세요 <strong>✦</strong></span></div>
         <div class="realm-expander" id="realmExpander" aria-label="동부대륙 여덟 국가의 선택형 펼침 패널"></div>
         </section>
       <section class="page" id="page-nations">
@@ -2462,7 +2522,7 @@ function applyImageSlots(root=document){root.querySelectorAll('[data-image-slot]
   el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image');
 });}
 
-let currentPage='command',selectedIndex=1;
+let currentPage='command',selectedIndex=1,atlasHasSelection=false;
 const $=id=>document.getElementById(id);
 const ESCAPE=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Uploaded atlas: coordinates are in the original 1216 × 832 pixel artwork.
@@ -2476,8 +2536,8 @@ const ATLAS_REGIONS = [
  {x:613,y:116,d:'M360 153 L411 111 L526 75 L576 24 L624 48 L665 18 L713 83 L819 93 L897 67 L912 187 L818 215 L710 244 L535 244 L446 219Z'},
  {x:263,y:112,d:'M61 49 L124 17 L236 7 L320 28 L332 88 L386 125 L360 153 L155 190 L133 126 L76 96Z'}
 ];
-function mapRegion(n,i){const a=ATLAS_REGIONS[i];const labelWidth=n.short.length*20+28;return `<g class="realm atlas-region" role="button" tabindex="0" data-nation="${i}" aria-label="${ESCAPE(n.name)} 선택" aria-pressed="false"><path class="atlas-hit" d="${a.d}"/><g class="atlas-marker" transform="translate(${a.x} ${a.y})"><circle class="atlas-ring" r="19"/><text class="atlas-symbol" text-anchor="middle" y="7">${ESCAPE(n.icon)}</text><rect class="atlas-label-bg" x="${-labelWidth/2}" y="24" width="${labelWidth}" height="30" rx="5"/><text class="atlas-name" text-anchor="middle" y="45">${ESCAPE(n.short)}</text></g></g>`}
-const SVG_MAP=`<svg class="map-svg strategic-atlas uploaded-atlas" viewBox="0 0 1216 832" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="동부대륙 8개 국가 선택 지도"><image href="${ESCAPE(IMAGE_URLS.continentMapBackground)}" width="1216" height="832" preserveAspectRatio="xMidYMid meet"/>${NATIONS.map(mapRegion).join('')}<g class="atlas-portal" transform="translate(118 326)" pointer-events="none"><circle r="22" fill="none" stroke="#dfc49b" stroke-width="2" stroke-dasharray="4 4"/><rect x="-78" y="30" width="156" height="28" rx="4" fill="#151820e8"/><text x="0" y="50" fill="#f0d7b0" font-size="16" text-anchor="middle" font-weight="600">일식의 차원문</text></g></svg>`;
+function mapRegion(n,i){const a=ATLAS_REGIONS[i];const labelWidth=n.short.length*22+32;return `<g class="realm atlas-region" role="button" tabindex="0" data-nation="${i}" aria-label="${ESCAPE(n.name)} 선택" aria-pressed="false"><defs><clipPath id="atlas-land-${i}"><path d="${a.d}"/></clipPath></defs><path class="atlas-hit" d="${a.d}"/><g class="atlas-lift" aria-hidden="true"><g transform="translate(${a.x} ${a.y}) scale(1.025) translate(${-a.x} ${-a.y})"><path d="${a.d}" transform="translate(0 13)" fill="#26332e" stroke="#313c34" stroke-width="5" stroke-linejoin="round" filter="url(#atlas-lift-shadow)"/><image href="${ESCAPE(IMAGE_URLS.continentMapBackground)}" width="1216" height="832" clip-path="url(#atlas-land-${i})"/><path d="${a.d}" fill="#ffe5a01a" stroke="#f9dc9d" stroke-width="3" stroke-linejoin="round"/></g></g><g class="atlas-marker" transform="translate(${a.x} ${a.y})"><g class="atlas-marker-float"><circle class="atlas-ring" r="19"/><text class="atlas-symbol" text-anchor="middle" y="7">${ESCAPE(n.icon)}</text><rect class="atlas-label-bg" x="${-labelWidth/2}" y="24" width="${labelWidth}" height="32" rx="5"/><text class="atlas-name" text-anchor="middle" y="46">${ESCAPE(n.short)}</text></g></g></g>`}
+const SVG_MAP=`<svg class="map-svg strategic-atlas uploaded-atlas" viewBox="0 0 1216 832" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="동부대륙 8개 국가 선택 지도"><defs><filter id="atlas-lift-shadow" x="-35%" y="-35%" width="170%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#18201c" flood-opacity=".7"/></filter></defs><image href="${ESCAPE(IMAGE_URLS.continentMapBackground)}" width="1216" height="832" preserveAspectRatio="xMidYMid meet"/>${NATIONS.map(mapRegion).join('')}<g class="atlas-portal" transform="translate(118 326)" pointer-events="none"><circle r="22" fill="none" stroke="#dfc49b" stroke-width="2" stroke-dasharray="4 4"/><rect x="-78" y="30" width="156" height="28" rx="4" fill="#151820e8"/><text x="0" y="50" fill="#f0d7b0" font-size="16" text-anchor="middle" font-weight="600">일식의 차원문</text></g></svg>`;
 function makeMap(hostId){const host=$(hostId);host.innerHTML=`<div class="map-panel"><div class="map-head"><div><strong>중간계 / 동부대륙 8개 국가</strong><small>WAR COUNCIL · EASTERN CONTINENT · TACTICAL CHART</small></div><div class="map-tools"><span class="tool-chip on">동부대륙 군략도</span><span class="tool-chip">영토 선택</span></div></div><div class="map-wrap actual-atlas">${SVG_MAP}</div><div class="map-scroll-tip">↔ 지도를 좌우로 밀어 다른 국가를 찾으세요. 아래 국가명 버튼으로 바로 선택할 수도 있습니다.</div><div class="map-foot"><span><em>✦</em> 지도에서 국가의 영토를 선택하십시오</span><span>영토 선택 · 정찰 지도</span></div></div><div class="realm-quick-pick" aria-label="국가 빠른 선택">${NATIONS.map((n,i)=>`<button type="button" data-nation-pick="${i}" class="realm-pick" aria-pressed="false"><span class="pick-dot" style="--pick:${n.tone}"></span>${ESCAPE(n.short)}</button>`).join('')}</div>`;
   host.querySelectorAll('[data-nation]').forEach(g=>{g.addEventListener('click',()=>selectSector(Number(g.dataset.nation)));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectSector(Number(g.dataset.nation))}})});
   host.querySelectorAll('[data-nation-pick]').forEach(b=>b.addEventListener('click',()=>selectSector(Number(b.dataset.nationPick))));
@@ -2487,40 +2547,41 @@ function renderRealmExpander(){
  const host=$('realmExpander');if(!host)return;
  const symbols=['✠','♛','✧','✥','☾','❧','ϟ','✦'];
  const skies=[['#6c777b','#866a52','#e8d4ad78'],['#6b5f64','#90674f','#f2b97e77'],['#3b466c','#605b88','#b4b9ff80'],['#44646a','#647d70','#cbe5d17d'],['#35465d','#637899','#c8dcff70'],['#3c5d4c','#57775f','#b0f6bb70'],['#2d4d68','#416f8c','#8cc8f58a'],['#7c90a0','#8794a3','#eef6ff90']];
- const strips=NATIONS.map((n,i)=>{const on=i===selectedIndex;const num=String(i+1).padStart(2,'0');
+ const strips=NATIONS.map((n,i)=>{const on=atlasHasSelection&&i===selectedIndex;const num=String(i+1).padStart(2,'0');
   return `<button type="button" class="realm-strip${on?' is-active':''}" data-realm-strip="${i}" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--strip-accent:${n.tone};--strip-sky:${skies[i][0]};--strip-mid:${skies[i][1]};--strip-sun:${skies[i][2]}" aria-pressed="${on}" aria-label="${ESCAPE(n.name)} 선택하여 펼쳐보기">
  <span class="realm-strip-shadowart" aria-hidden="true"></span><span class="realm-strip-number">${num} / 08</span><span class="realm-strip-glyph asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${symbols[i]}</span>
- <span class="realm-strip-vertical" aria-hidden="true">${ESCAPE(n.short)}</span>
- <span class="realm-strip-info"><span class="realm-strip-small">REALM ${num} / EASTERN CONTINENT</span><h2>${ESCAPE(n.name)}</h2><span class="realm-strip-tag">${ESCAPE(n.tag)}</span><span class="realm-strip-intro">${ESCAPE(n.intro)}</span><span class="realm-strip-cta">SELECTED REALM · 아래에서 기록 및 분석 열기 ↘</span></span>
+ <span class="realm-strip-vertical" aria-hidden="true"><span class="spine-full">${ESCAPE(n.name)}</span><span class="spine-short">${ESCAPE(n.short)}</span></span>
+ <span class="realm-strip-info"><span class="realm-strip-small">REALM ${num} / EASTERN CONTINENT</span><h2>${ESCAPE(n.name)}</h2><span class="realm-strip-tag">${ESCAPE(n.tag)}</span><span class="realm-strip-intro">${ESCAPE(n.intro)}</span><span class="realm-strip-cta">위의 국가 기록 및 세력 분석에서 자세히 열람할 수 있습니다.</span></span>
  </button>`}).join('');
  host.innerHTML=strips;
  applyImageSlots(host);
  host.querySelectorAll('[data-realm-strip]').forEach(b=>b.addEventListener('click',()=>{
-  const i=Number(b.dataset.realmStrip);if(i!==selectedIndex)selectSector(i);
+  const i=Number(b.dataset.realmStrip);if(!atlasHasSelection||i!==selectedIndex)selectSector(i);
  }));
  renderRealmExpanderSelection();
 }
 function renderRealmExpanderSelection(){
  const host=$('realmExpander');if(!host)return;
- host.querySelectorAll('[data-realm-strip]').forEach(b=>{const on=Number(b.dataset.realmStrip)===selectedIndex;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});
- const label=$('realmSelectedLabel');if(label)label.textContent=NATIONS[selectedIndex].name;
+ host.querySelectorAll('[data-realm-strip]').forEach(b=>{const on=atlasHasSelection&&Number(b.dataset.realmStrip)===selectedIndex;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',String(on))});
+ const label=$('realmSelectedLabel');if(label)label.textContent=atlasHasSelection?NATIONS[selectedIndex].name:'국가를 선택하십시오';
 }
 
-function renderMaps(){for(const id of ['continentMap']){const host=$(id);host.querySelectorAll('[data-nation]').forEach(g=>{const on=Number(g.dataset.nation)===selectedIndex;g.classList.toggle('selected',on);g.setAttribute('aria-pressed',String(on))});host.querySelectorAll('[data-nation-pick]').forEach(b=>{const on=Number(b.dataset.nationPick)===selectedIndex;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))})}}
+function renderMaps(){const host=$('continentMap');if(!host)return;let selected=null;host.querySelectorAll('[data-nation]').forEach(g=>{const on=atlasHasSelection&&Number(g.dataset.nation)===selectedIndex;g.classList.toggle('selected',on);g.setAttribute('aria-pressed',String(on));if(on)selected=g});if(selected){const portal=host.querySelector('.atlas-portal');if(portal&&selected.nextElementSibling!==portal){const focused=document.activeElement===selected;portal.before(selected);if(focused)selected.focus({preventScroll:true})}}host.querySelectorAll('[data-nation-pick]').forEach(b=>{const on=atlasHasSelection&&Number(b.dataset.nationPick)===selectedIndex;b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))})}
 // 동부대륙에는 별도 전략·문화 브리핑을 중복 게재하지 않고, 선택 국가와 이동 링크만 노출합니다.
 function renderIntel(){
  renderRealmExpanderSelection();
  const n=NATIONS[selectedIndex];
- const label=$('realmSelectedLabel');if(label)label.textContent=n.name;
- const tag=$('realmSelectedTag');if(tag)tag.textContent=n.tag;
+ const label=$('realmSelectedLabel');if(label)label.textContent=atlasHasSelection?n.name:'국가를 선택하십시오';
+ const tag=$('realmSelectedTag');if(tag)tag.textContent=atlasHasSelection?n.tag:'지도 또는 아래의 국가 기록집을 선택하면 영토와 대표 풍경이 펼쳐집니다.';
+ for(const id of ['realmReadNation','realmReadFaction']){const b=$(id);if(b)b.disabled=!atlasHasSelection;}
 }
-function selectSector(i){if(!NATIONS[i])return;selectedIndex=i;renderMaps();renderIntel();}
+function selectSector(i){if(!NATIONS[i])return;selectedIndex=i;atlasHasSelection=true;renderMaps();renderIntel();}
 let activeChronicle=0;
 function renderNationSlots(){renderChroniclePicker();renderChronicleDetail();}
 function renderChroniclePicker(){const root=$('chroniclePicker');if(!root)return;
 root.innerHTML=NATIONS.map((n,i)=>`<button type="button" class="chrono-pick" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" aria-pressed="${i===activeChronicle}" data-chrono="${i}"><b>${String(i+1).padStart(2,'0')}</b><span>${ESCAPE(n.short)}<small>${ESCAPE(n.zone)}</small></span></button>`).join('');
 applyImageSlots(root);root.querySelectorAll('[data-chrono]').forEach(b=>b.onclick=()=>{activeChronicle=Number(b.dataset.chrono);root.querySelectorAll('[data-chrono]').forEach(item=>item.setAttribute('aria-pressed',String(Number(item.dataset.chrono)===activeChronicle)));renderChronicleDetail();});
-$('chronicleMapBtn').onclick=()=>{selectedIndex=activeChronicle;showPage('continent');renderMaps();renderIntel()};
+$('chronicleMapBtn').onclick=()=>{selectedIndex=activeChronicle;atlasHasSelection=true;showPage('continent');renderMaps();renderIntel()};
 }
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
@@ -2636,7 +2697,7 @@ function renderFactionDetail(){
  sec.querySelectorAll('[data-faction-person]').forEach(b=>b.onclick=()=>openFigurePoster(activeFaction,Number(b.dataset.factionPerson)));
  const power=$('fac2Power'), conquest=$('fac2Conquest');
  const explore=$('fac2Explore'),outlook=$('fac2Outlook');if(explore)explore.onclick=()=>openFactionReport(power,'권력 구조',n,color);if(outlook)outlook.onclick=()=>openFactionReport(conquest.closest('.fac2-chapter'),'정복 이후 전망',n,color);
- const mapBtn=$('facToMap');if(mapBtn)mapBtn.onclick=()=>{selectedIndex=activeFaction;showPage('continent');renderMaps();renderIntel()};
+ const mapBtn=$('facToMap');if(mapBtn)mapBtn.onclick=()=>{selectedIndex=activeFaction;atlasHasSelection=true;showPage('continent');renderMaps();renderIntel()};
  document.querySelectorAll('#factionCards [data-faction]').forEach(b=>{const on=Number(b.dataset.faction)===activeFaction;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});
 }
 
