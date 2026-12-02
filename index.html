@@ -1328,6 +1328,17 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-selenia .lr-landmarks{background:#1e2037}
 @media(max-width:700px){#page-nations .lr-selenia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #ececf4}#page-nations .lr-selenia .lr-land.has-image::before{background:linear-gradient(0deg,#ececf4,transparent 30%)}}
 
+/* Verdia — forest archive in emerald and warm parchment. */
+#page-nations .lr-verdia{--lr-gold:#cce9b1;--lr-paper:#e9eddf}
+#page-nations .lr-verdia .lr-tag,#page-nations .lr-verdia .lr-subhead,#page-nations .lr-verdia .lr-place .lr-kicker{color:#cce9b1}
+#page-nations .lr-verdia .lr-meta{background:#24382c;border-bottom-color:#9aba8299}
+#page-nations .lr-verdia .lr-meta small{color:#c5dfb7}
+#page-nations .lr-verdia .lr-culture{background:#25382b}
+#page-nations .lr-verdia .lr-land.has-image{background:linear-gradient(90deg,#e9eddffc 0%,#e9eddff5 25%,#e9eddfe8 42%,#e9eddf10 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-verdia .lr-facts{background:#78966c66}#page-nations .lr-verdia .lr-facts>div{background:#f3f6eaf5}#page-nations .lr-verdia .lr-facts b,#page-nations .lr-verdia .lr-paper .lr-kicker,#page-nations .lr-verdia .lr-land .lr-kicker,#page-nations .lr-verdia .lr-city-grid small{color:#385c3c}
+#page-nations .lr-verdia .lr-landmarks{background:#1d3024}
+@media(max-width:700px){#page-nations .lr-verdia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e9eddf}#page-nations .lr-verdia .lr-land.has-image::before{background:linear-gradient(0deg,#e9eddf,transparent 30%)}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1577,16 +1588,16 @@ const IMAGE_URLS = {
     },
     "verdia": {
       "card": "images/continent/verdia.webp",
-      "culture": "",
+      "culture": "images/nations/verdia/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/verdia/heart.webp", "2":"images/nations/verdia/palace.webp", "3":"images/nations/verdia/spring.webp", "4":"images/nations/verdia/druid.webp"},
+      "hero": "images/nations/verdia/hero.webp",
+      "capital": "images/nations/verdia/capital.webp",
+      "landscape": "images/nations/verdia/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
@@ -2760,12 +2771,27 @@ function renderSeleniaRecord(root){root.innerHTML=`<div class="lr lr-selenia">
 <article class="lr-place" data-image-slot="countries.selenia.landmarks.4"><span class="lr-kicker">04 / MONASTERY OF SILENCE</span><h4>침묵의 수도원</h4><p>월광 엘프들이 기도와 명상으로 신앙을 수련하는 고요한 성역.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
+function renderVerdiaRecord(root){root.innerHTML=`<div class="lr lr-verdia">
+<article class="lr-hero" data-image-slot="countries.verdia.hero" data-image-fallback="countries.verdia.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 06 / THE WOOD ELVEN KINGDOM</span><h2 id="chronoTitle">베르디아 우드엘프 왕국</h2><div class="lr-tag">우드엘프국 · 세계수와 태고 원시림의 쇄국 왕국</div><p>동부대륙 최남단의 거대한 태고 원시림과 세계수를 품은 우드엘프들의 왕국입니다. 외부 문명과의 접촉을 꺼리며 자연의 섭리와 세계수의 질서를 수호하는 데 힘써 온 순수하고 야성적인 숲의 공동체입니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 최남단</b></div><div><small>주요 종족</small><b>우드엘프</b></div><div><small>수도</small><b>수해성 베르디아</b></div><div><small>국가 체제</small><b>숲의 여왕 중심 쇄국 왕정</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.verdia.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>태고의 숲과 세계수 분지</h3><p>끝없이 이어지는 원시림과 거대한 세계수 분지, 덩굴 협곡과 맹독 늪지대가 영토를 이룹니다. 따뜻하고 습윤한 삼림 기후 덕분에 사계절 푸르름이 유지되며 세계수 수액과 희귀 약초, 맹독 초목과 과실주가 풍부합니다.</p><p>울창한 수목과 천연 늪지대가 외부 세계와의 경계를 이루며, 외곽 수렵 감시 초소와 희귀 약초 분지, 맹독 늪지대가 지방을 구성합니다. 왕국은 외부 교류를 제한한 채 숲의 자원에 의존하여 살아갑니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>태고 원시림 · 세계수 분지 · 덩굴 협곡 · 맹독 늪지대</p></div><div><b>기후와 특산물</b><p>온난 습윤 · 세계수 수액 · 희귀 약초 · 맹독 초목 · 과실주</p></div><div><b>지방 구조</b><p>수렵 감시 초소 · 약초 분지 · 맹독 늪지대</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.verdia.culture"><span aria-hidden="true">❧</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>자연과 정령이 함께하는 문명</h3><b class="lr-subhead">자연 마법과 수렵의 전통</b><p>식물을 다루는 드루이드 마법과 원시 정령과의 교감, 뛰어난 궁술과 약초·독술을 발전시켜 왔습니다. 숲에 대한 깊은 이해와 자연의 질서를 존중하는 전통이 문명의 토대입니다.</p><b class="lr-subhead">세계수를 중심으로 이루어진 공동체</b><p>숲의 여왕 실피아는 세계수와 직접 교감하며, 대드루이드 리아나는 드루이드 성소와 약초·식물 마법을 총괄합니다. 원시 정령사 세레나와 정찰대 여궁수장, 수렵단, 세계수 무녀단은 각자의 역할로 숲의 질서를 지킵니다.</p><b class="lr-subhead">살아 있는 수목 인프라</b><p>거대한 고목의 줄기와 가지를 엮어 만든 주거지와 덩굴 현수교가 일상의 공간을 이룹니다. 천연 이끼 온천과 약초 정원은 자연과 하나 된 생활 문화를 보여 줍니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.verdia.capital"><div class="lr-lead"><span class="lr-kicker">03 / WORLD TREE CAPITAL</span><h3>수해성 베르디아</h3><p>왕국 정중앙의 거대 세계수 줄기와 가지 전체를 감싸며 형성된 입체 수목 도시입니다. 세계수의 심장부와 여왕의 수목전, 천연 이끼 온천 단지를 상징으로 삼으며 하층·중층·최상층으로 나뉩니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>세계수 도시의 세 구역</h3><div class="lr-city-grid"><article><small>01 / LOWER DISTRICT</small><h4>하층</h4><p>정찰대 초소와 약초 시장이 위치한 세계수 도시의 입구입니다.</p></article><article><small>02 / MIDDLE DISTRICT</small><h4>중층</h4><p>우드엘프 주거지와 정찰대 수련장, 드루이드 성소가 자리합니다.</p></article><article><small>03 / UPPER SANCTUM</small><h4>최상층</h4><p>여왕의 수목전과 세계수 성역이 위치한 왕국의 중심부입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>수해성을 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.verdia.landmarks.1"><span class="lr-kicker">01 / HEART OF THE WORLD TREE</span><h4>세계수의 심장부</h4><p>세계수의 생명력과 자연의 질서를 상징하는 왕국의 성역.</p></article>
+<article class="lr-place" data-image-slot="countries.verdia.landmarks.2"><span class="lr-kicker">02 / QUEEN'S TREE PALACE</span><h4>여왕의 수목전</h4><p>세계수 최상층에 자리한 숲의 여왕의 궁전.</p></article>
+<article class="lr-place" data-image-slot="countries.verdia.landmarks.3"><span class="lr-kicker">03 / NATURAL MOSS SPRINGS</span><h4>천연 이끼 온천 단지</h4><p>고목과 이끼, 자연의 물길이 어우러진 우드엘프의 휴양 시설.</p></article>
+<article class="lr-place" data-image-slot="countries.verdia.landmarks.4"><span class="lr-kicker">04 / DRUID SANCTUARY</span><h4>드루이드 성소</h4><p>약초와 식물 마법을 연구하고 자연과 정령의 교감을 수련하는 성소.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
 if(n.id==='astria'){renderAstriaRecord(root);return;}
 if(n.id==='etheria'){renderEtheriaRecord(root);return;}
 if(n.id==='silvarion'){renderSilvarionRecord(root);return;}
 if(n.id==='selenia'){renderSeleniaRecord(root);return;}
+if(n.id==='verdia'){renderVerdiaRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
