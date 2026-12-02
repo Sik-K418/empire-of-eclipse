@@ -1097,6 +1097,13 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 @media(max-width:900px){#page-command .command-opening{min-height:620px}#page-command .council-destinations{grid-template-columns:1fr 1fr}#page-factions .fac2-detail .fac-hero-layout{padding:clamp(25px,5vw,45px)}#page-factions .fac2-detail .fac-hero:has(.fac-representative.has-image) .fac-hero-layout{padding-top:220px}#page-nations .chrono-section-heading{grid-template-columns:1fr;gap:10px}}
 @media(max-width:600px){:root{--ed-gutter:16px}.sidebar.eclipse-topnav{padding:8px 10px 5px;min-height:0}.eclipse-topnav .nav button{font-size:11px;padding:9px 1px}.eclipse-topnav .emblem strong{font-size:15px}.page-footer{margin-top:30px}.section-head{align-items:start;gap:8px}.section-head small{font-size:8px;max-width:100px;text-align:right}#page-command .command-opening{min-height:560px;padding-top:35px}#page-command .command-opening.has-image{background:linear-gradient(0deg,#111417 0%,#111417b5 36%,#1114174d 100%),var(--uploaded-image) center/cover no-repeat}#page-command .council-hero-text{padding:15px 0 35px}#page-command .council-hero-text h2{font-size:40px}#page-command .council-hero-text p{font-size:13px}#page-command .council-stats .stat{padding:14px 7px}#page-command .stat-main{font-size:21px}#page-command .stat-foot{font-size:9px}#page-command .command-realms{grid-template-columns:1fr}#page-command .command-realm{min-height:260px}#page-command .council-destination{min-height:235px;padding:15px}#page-command .council-destination h3{font-size:23px}#page-continent .realm-cover-header{padding:24px 0 16px}#page-continent .realm-cover-title h1{font-size:42px}#page-continent .realm-expander{min-height:330px}#page-nations .chronicle-intro.has-image,#page-factions .fac2-introduction.has-image,#page-figures .cin-figures-head.has-image{padding:26px 16px;min-height:180px}#page-nations .chrono-hero{min-height:340px}#page-nations .chrono-hero-copy{padding:20px}#page-nations .chrono-hero-copy h2{font-size:35px}#page-nations .chrono-section{padding:22px 16px;min-height:0;gap:20px}#page-nations .chrono-section.has-image{min-height:340px}#page-nations .chrono-feature-points{grid-template-columns:1fr}#page-nations .chrono-feature-points>div{padding:16px}#page-nations .ed-landmark{min-height:90px}#page-nations .chrono-feature-points>.ed-landmark.has-image{min-height:160px}#page-factions .fac2-detail .fac-hero-layout{padding:25px 15px}#page-factions .fac2-detail .fac-hero{min-height:0}#page-factions .fac2-detail .fac-hero:has(.fac-representative.has-image) .fac-hero-layout{padding-top:170px}#page-factions .fac2-detail .fac2-pillar{padding:17px}#page-factions .fac2-detail .ed-power{padding:20px 15px}#page-factions .fac2-detail .fac2-person:not(:has(.has-image)){min-height:115px}#page-figures .figure-group{padding:18px 12px}#page-figures .figure-group .figure-person{min-height:190px;padding:10px 7px}#page-figures .figure-group .figure-person:not(:has(.has-image)){min-height:105px}#page-figures .figure-group .figure-person b{font-size:16px}}
 
+
+/* Uploaded full gate artwork: two synchronized halves, no duplicate doors. */
+#intro .door.has-image{top:0;height:100%;width:50%;border:0;background-size:max(100vw,146.154vh) max(68.421vw,100vh);box-shadow:none}
+#intro .door.left.has-image{background-position:calc(50% + 25vw) center}
+#intro .door.right.has-image{background-position:calc(50% - 25vw) center}
+#intro:has(.door.has-image) .door-crest{width:84px;height:84px;top:25%;filter:drop-shadow(0 2px 8px #000)}
+#intro:has(.door.has-image) .intro-content{top:auto;bottom:12%;background:linear-gradient(0deg,#080b10c9,transparent);padding:16px 8px;border-radius:4px}
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1245,23 +1252,23 @@ const NATIONS=[{"id":"luminus","name":"루미나스 신성제국","short":"루�
 // ================================================================
 const IMAGE_URLS = {
   // 공통 이미지 (빈 칸은 기존 CSS 디자인 유지)
-  "siteBackground": "/mnt/data/ghostwriter_images/context/67eeb4e1-f7fd-5444-87e6-60a482b30786.webp",
-  "siteLogo": "/mnt/data/ghostwriter_images/context/0ab3b86f-4f04-5ad3-a597-794013c189dc.webp",
-  "sidebarBackground": "/mnt/data/ghostwriter_images/context/67eeb4e1-f7fd-5444-87e6-60a482b30786.webp",
-  "introGateLeft": "/mnt/data/ghostwriter_images/context/ebcdc59b-9d4a-5a64-b83c-a47e34a71375.webp",
-  "introGateRight": "/mnt/data/ghostwriter_images/context/ebcdc59b-9d4a-5a64-b83c-a47e34a71375.webp",
-  "introBackdrop": "/mnt/data/ghostwriter_images/context/67eeb4e1-f7fd-5444-87e6-60a482b30786.webp",
-  "councilMenu": {"continent":"/mnt/data/ghostwriter_images/context/4c203b09-c3db-5826-8027-b4abd9bc7cb4.webp", "nations":"/mnt/data/ghostwriter_images/context/4c203b09-c3db-5826-8027-b4abd9bc7cb4.webp", "factions":"/mnt/data/ghostwriter_images/context/7d839c19-00b0-5dca-a031-e85ec25db808.webp", "figures":"/mnt/data/ghostwriter_images/context/67eeb4e1-f7fd-5444-87e6-60a482b30786.webp"},
-  "posterBrand": "/mnt/data/ghostwriter_images/context/0ab3b86f-4f04-5ad3-a597-794013c189dc.webp",
-  "councilHero": "/mnt/data/ghostwriter_images/context/8f1a5df8-c577-54a5-bb57-806ed779f757.webp",
-  "councilOrders": "/mnt/data/ghostwriter_images/context/825afe36-28d8-5636-a386-3fc52c1d9f68.webp",
-  "councilDemonRealm": "/mnt/data/ghostwriter_images/context/67eeb4e1-f7fd-5444-87e6-60a482b30786.webp", // 마계 제국 영토 전경 (가로 16:9)
-  "councilMiddleWorld": "/mnt/data/ghostwriter_images/context/4c203b09-c3db-5826-8027-b4abd9bc7cb4.webp", // 중간계 전선 전경 (가로 16:9)
-  "continentHeader": "/mnt/data/ghostwriter_images/context/4c203b09-c3db-5826-8027-b4abd9bc7cb4.webp",
+  "siteBackground": "",
+  "siteLogo": "images/council/imperial-emblem.webp",
+  "sidebarBackground": "",
+  "introGateLeft": "images/council/castle-gate.webp",
+  "introGateRight": "images/council/castle-gate.webp",
+  "introBackdrop": "images/council/war-council.webp",
+  "councilMenu": {"continent":"images/council/middle-world.webp", "nations":"images/council/middle-world.webp", "factions":"images/council/demon-army.webp", "figures":"images/council/demon-realm.webp"},
+  "posterBrand": "images/council/imperial-emblem.webp",
+  "councilHero": "images/council/war-council.webp",
+  "councilOrders": "images/council/war-documents.webp",
+  "councilDemonRealm": "images/council/demon-realm.webp", // 마계 제국 영토 전경 (가로 16:9)
+  "councilMiddleWorld": "images/council/middle-world.webp", // 중간계 전선 전경 (가로 16:9)
+  "continentHeader": "images/council/middle-world.webp",
   "continentMapBackground": "",
-  "nationsHeader": "/mnt/data/ghostwriter_images/context/4c203b09-c3db-5826-8027-b4abd9bc7cb4.webp",
-  "factionsHeader": "/mnt/data/ghostwriter_images/context/7d839c19-00b0-5dca-a031-e85ec25db808.webp",
-  "figuresHeader": "/mnt/data/ghostwriter_images/context/67eeb4e1-f7fd-5444-87e6-60a482b30786.webp",
+  "nationsHeader": "images/council/middle-world.webp",
+  "factionsHeader": "images/council/demon-army.webp",
+  "figuresHeader": "images/council/demon-realm.webp",
   "archiveHeader": "",
   "countries": {
     "luminus": {
