@@ -1317,6 +1317,17 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-silvarion .lr-landmarks{background:#202b29}
 @media(max-width:700px){#page-nations .lr-silvarion .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #f0eee5}#page-nations .lr-silvarion .lr-land.has-image::before{background:linear-gradient(0deg,#f0eee5,transparent 30%)}}
 
+/* Selenia — moonlit archive in silver and indigo. */
+#page-nations .lr-selenia{--lr-gold:#d7d9ff;--lr-paper:#e9e8f0}
+#page-nations .lr-selenia .lr-tag,#page-nations .lr-selenia .lr-subhead,#page-nations .lr-selenia .lr-place .lr-kicker{color:#d7d9ff}
+#page-nations .lr-selenia .lr-meta{background:#27283f;border-bottom-color:#a9a6d699}
+#page-nations .lr-selenia .lr-meta small{color:#c7c9ed}
+#page-nations .lr-selenia .lr-culture{background:#24253c}
+#page-nations .lr-selenia .lr-land.has-image{background:linear-gradient(90deg,#ececf4fc 0%,#ececf4f5 25%,#ececf4e8 42%,#ececf410 69%,transparent 85%),var(--uploaded-image) center/cover no-repeat}
+#page-nations .lr-selenia .lr-facts{background:#9694b966}#page-nations .lr-selenia .lr-facts>div{background:#f3f2faf5}#page-nations .lr-selenia .lr-facts b,#page-nations .lr-selenia .lr-paper .lr-kicker,#page-nations .lr-selenia .lr-land .lr-kicker,#page-nations .lr-selenia .lr-city-grid small{color:#4a496e}
+#page-nations .lr-selenia .lr-landmarks{background:#1e2037}
+@media(max-width:700px){#page-nations .lr-selenia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #ececf4}#page-nations .lr-selenia .lr-land.has-image::before{background:linear-gradient(0deg,#ececf4,transparent 30%)}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1550,16 +1561,16 @@ const IMAGE_URLS = {
     },
     "selenia": {
       "card": "images/continent/selenia.webp",
-      "culture": "",
+      "culture": "images/nations/selenia/culture.webp",
       "factionHero": "",
       "factionPortrait": "", // 선택: 투명 배경 대표 인물 (미입력 시 전신 재사용)
       "organizationArt": {}, // 선택: 조직별 이미지 {"1":"images/...webp"}
       "posterBackground": "",
       "posterOrnament": "",
-      "landmarks": {"1":"", "2":"", "3":""},
-      "hero": "",
-      "capital": "",
-      "landscape": "",
+      "landmarks": {"1":"images/nations/selenia/sanctuary.webp", "2":"images/nations/selenia/spire.webp", "3":"images/nations/selenia/bath.webp", "4":"images/nations/selenia/monastery.webp"},
+      "hero": "images/nations/selenia/hero.webp",
+      "capital": "images/nations/selenia/capital.webp",
+      "landscape": "images/nations/selenia/landscape.webp",
       "emblem": "",
       "factionArmy": "",
       "factionAfter": ""
@@ -2735,11 +2746,26 @@ function renderSilvarionRecord(root){root.innerHTML=`<div class="lr lr-silvarion
 <article class="lr-place" data-image-slot="countries.silvarion.landmarks.4"><span class="lr-kicker">04 / ETERNAL SPRING GARDEN</span><h4>영원의 온천 정원</h4><p>마법 공학과 우아한 정원 문화가 어우러진 하이엘프의 휴양 시설.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
+function renderSeleniaRecord(root){root.innerHTML=`<div class="lr lr-selenia">
+<article class="lr-hero" data-image-slot="countries.selenia.hero" data-image-fallback="countries.selenia.card"><div class="lr-hero-copy"><span class="lr-kicker">RECORD 05 / THE MOONLIGHT THEOCRACY</span><h2 id="chronoTitle">셀레니아 월광 신국</h2><div class="lr-tag">월광 엘프국 · 별의 신탁과 절대 결계의 엘프 종교국</div><p>동부대륙 북동부의 안개 고원과 거울 호수에 자리한 월광 엘프들의 신성한 종교국가입니다. 세속과 단절된 여성 엘프 중심의 성역에서 달과 별의 여신을 섬기며, 점성 신탁과 월광 결계를 중심으로 신비주의 신정 문명을 이어 왔습니다.</p></div></article>
+<div class="lr-meta"><div><small>영토</small><b>동부대륙 북동부</b></div><div><small>주요 종족</small><b>월광 엘프</b></div><div><small>수도</small><b>월광성 셀레니아</b></div><div><small>국가 체제</small><b>대여사제 중심 신정국</b></div></div>
+<section class="lr-section lr-land" data-image-slot="countries.selenia.landscape"><div class="lr-lead"><span class="lr-kicker">01 / LAND & CLIMATE</span><h3>달빛이 머무는 안개 고원</h3><p>고요한 안개 고원과 달빛을 선명히 비추는 거울 호수, 은빛 자작나무 숲이 영토를 이룹니다. 연중 서늘하고 밤하늘이 맑으며, 호수 주변과 국토 곳곳의 월광 첨탑은 다중 결계로 성역을 보호합니다.</p><p>좁은 경작지를 기반으로 자급자족하는 폐쇄적인 생활 구조를 유지하며, 지방에는 월광 첨탑 요새와 점성 신전, 달빛 약초 성지가 자리합니다.</p></div><div class="lr-facts"><div><b>자연환경</b><p>안개 고원 · 거울 호수 · 은빛 자작나무 숲</p></div><div><b>기후와 특산물</b><p>서늘한 기후 · 월광주 · 몽환초 · 성향(향유)</p></div><div><b>지방 구조</b><p>월광 첨탑 요새 · 지방 점성 신전 · 달빛 약초 성지</p></div></div></section>
+<section class="lr-culture"><div class="lr-culture-art" data-image-slot="countries.selenia.culture"><span aria-hidden="true">☾</span></div><div class="lr-culture-copy"><span class="lr-kicker">02 / CIVILIZATION & SOCIETY</span><h3>별의 신탁과 월광의 신앙</h3><b class="lr-subhead">월광 신성력</b><p>인간의 빛의 신성력과는 다른 엘프 고유의 월광 신성력이 발달했습니다. 별자리를 읽는 점성 신탁, 감각을 교란하는 몽환 환술, 달빛을 응축하여 물리·마법 공격을 흘려보내는 절대 방어 결계술은 신국을 대표하는 마법입니다.</p><b class="lr-subhead">여성 엘프 중심의 신전 사회</b><p>대여사제 아르테미아를 정신적 지주로 삼고, 고위 신탁관과 별의 사제단이 신탁과 첨탑 결계를 관장합니다. 수석 무녀 미리엘과 월광 무녀단은 제례와 결계 유지에 힘쓰며, 은월 수호대장 카엘라와 수호대는 성역을 지킵니다.</p><b class="lr-subhead">종교와 휴양 문화</b><p>은빛 대신전과 천문대, 월광 첨탑군이 신앙생활의 중심을 이룹니다. 성향 목욕탕에서 제례 전 몸을 정결히 하고, 침묵의 수도원에서 기도와 명상을 이어가는 고요한 성역 문화가 발달했습니다.</p></div></section>
+<section class="lr-section lr-capital" data-image-slot="countries.selenia.capital"><div class="lr-lead"><span class="lr-kicker">03 / MOONLIGHT CAPITAL</span><h3>월광성 셀레니아</h3><p>거울 호수 중앙의 섬과 호반 절벽을 은빛 다리로 연결한 몽환적인 신전 도시입니다. 달빛 대성소와 성월의 대첨탑, 거울 호수 성향 목욕탕을 상징으로 삼으며 외곽·중층·내성으로 나뉩니다.</p></div></section>
+<section class="lr-section lr-paper"><span class="lr-kicker">THE THREE DISTRICTS</span><h3>월광성의 세 구역</h3><div class="lr-city-grid"><article><small>01 / OUTER DISTRICT</small><h4>외곽</h4><p>순례자 숙소와 성향 공방이 자리한 구역입니다.</p></article><article><small>02 / MIDDLE DISTRICT</small><h4>중층</h4><p>월광 무녀 수련원과 침묵의 수도원, 은월 수호대 본부가 위치합니다.</p></article><article><small>03 / INNER SANCTUM</small><h4>내성</h4><p>대여사제와 고위 신탁관의 성역이 자리하는 신앙과 신탁의 중심부입니다.</p></article></div></section>
+<section class="lr-section lr-landmarks"><span class="lr-kicker">04 / LANDMARKS</span><h3>월광성을 상징하는 주요 장소</h3><div class="lr-place-grid">
+<article class="lr-place" data-image-slot="countries.selenia.landmarks.1"><span class="lr-kicker">01 / MOONLIGHT SANCTUARY</span><h4>달빛 대성소</h4><p>달과 별의 여신을 섬기는 신국의 대표적인 제례와 신앙의 중심지.</p></article>
+<article class="lr-place" data-image-slot="countries.selenia.landmarks.2"><span class="lr-kicker">02 / SACRED LUNAR SPIRE</span><h4>성월의 대첨탑</h4><p>별의 신탁과 월광 결계술을 상징하는 천체 관측 및 마법 시설.</p></article>
+<article class="lr-place" data-image-slot="countries.selenia.landmarks.3"><span class="lr-kicker">03 / MIRROR LAKE BATHS</span><h4>거울 호수 성향 목욕탕</h4><p>거울 호수와 연결된 제례 전 정결 의식 및 휴양 시설.</p></article>
+<article class="lr-place" data-image-slot="countries.selenia.landmarks.4"><span class="lr-kicker">04 / MONASTERY OF SILENCE</span><h4>침묵의 수도원</h4><p>월광 엘프들이 기도와 명상으로 신앙을 수련하는 고요한 성역.</p></article>
+</div></section></div>`;applyImageSlots(root);}
+
 function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
 if(n.id==='astria'){renderAstriaRecord(root);return;}
 if(n.id==='etheria'){renderEtheriaRecord(root);return;}
 if(n.id==='silvarion'){renderSilvarionRecord(root);return;}
+if(n.id==='selenia'){renderSeleniaRecord(root);return;}
 const serial=String(activeChronicle+1).padStart(2,'0');const cityPlaces=n.places.split(' · ').filter(Boolean).slice(0,6);const res=n.resources.split('·').map(x=>x.trim()).filter(Boolean).slice(0,5);
 root.innerHTML=`
 <article class="chrono-hero" aria-labelledby="chronoTitle">
