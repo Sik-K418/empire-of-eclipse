@@ -1822,9 +1822,9 @@ const IMAGE_URLS = {
     "실피아": "images/people/verdia/silpia-portrait.webp",
     "리아나": "images/people/verdia/riana-portrait.webp",
     "세레나": "images/people/verdia/serena-portrait.webp",
-    "아줄리아": "",
-    "밀레아": "",
-    "울리카": "",
+    "아줄리아": "images/people/azulon/azulia-portrait.webp",
+    "밀레아": "images/people/azulon/milea-portrait.webp",
+    "울리카": "images/people/azulon/ulrika-portrait.webp",
     "프리지아": "",
     "설화": "",
     "미엘": ""
@@ -2381,7 +2381,7 @@ const FIGURE_DETAILS = {
     "weakness": "정령들의 안전"
   },
   "아줄리아": {
-    "image": "",
+    "image": "images/people/azulon/azulia-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2411,7 +2411,7 @@ const FIGURE_DETAILS = {
     "weakness": "정면 승부의 패배, 강자에 대한 동경"
   },
   "밀레아": {
-    "image": "",
+    "image": "images/people/azulon/milea-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2441,7 +2441,7 @@ const FIGURE_DETAILS = {
     "weakness": "무녀들을 향한 헌신과 모성애"
   },
   "울리카": {
-    "image": "",
+    "image": "images/people/azulon/ulrika-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2707,21 +2707,21 @@ const SUPPORTING_FIGURES = {
       "name": "옥타비아",
       "age": "310세",
       "role": "청옥 신궁 수석 용혈 귀족·청룡",
-      "image": "",
+      "image": "images/people/azulon/octavia-portrait.webp",
       "summary": ""
     },
     {
       "name": "네라",
       "age": "24세",
       "role": "수인 정찰대장·흑표범 수인",
-      "image": "",
+      "image": "images/people/azulon/nera-portrait.webp",
       "summary": ""
     },
     {
       "name": "에이라",
       "age": "23세",
       "role": "창공 전령장·흰매 수인",
-      "image": "",
+      "image": "images/people/azulon/eira-portrait.webp",
       "summary": ""
     }
   ],
@@ -3185,6 +3185,9 @@ AFTER_PERSONNEL.selenia["아르테미아"].image = "images/people/selenia/artemi
 AFTER_PERSONNEL.verdia["실피아"].image = "images/people/verdia/silpia-after.webp";
 AFTER_PERSONNEL.verdia["리아나"].image = "images/people/verdia/riana-after.webp";
 AFTER_PERSONNEL.verdia["세레나"].image = "images/people/verdia/serena-after.webp";
+AFTER_PERSONNEL.azulon["아줄리아"].image = "images/people/azulon/azulia-after.webp";
+AFTER_PERSONNEL.azulon["밀레아"].image = "images/people/azulon/milea-after.webp";
+AFTER_PERSONNEL.azulon["울리카"].image = "images/people/azulon/ulrika-after.webp";
 function renderAfterPersonnel(n){
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
