@@ -1376,6 +1376,11 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-figures .figure-group .figure-secondary-photo:not(.has-image){display:none}
 @media(max-width:600px){#page-figures .figure-group .figure-portraits{gap:6px}#page-figures .figure-group .figure-person b,#page-figures .figure-group .figure-person small{margin-left:5px;margin-right:5px}}
 
+
+#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-figures .demon-command-group .figure-person .figure-portrait{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:832/1216;background-size:contain!important;background-repeat:no-repeat;background-position:center!important}
+@media(max-width:900px){#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 
 <style id="faction-dossier-v3">
@@ -1649,7 +1654,7 @@ const IMAGE_URLS = {
   "figuresHeader": "images/people/archive-background.webp",
   "archiveHeader": "",
   "demonFiguresHeader": "images/people/demon/command-background.webp",
-  "demonFigureBackgrounds": {"세라피나": "images/people/demon/seraphina-background.webp", "베아트리스": "images/people/demon/beatrice-background.webp", "스칼렛": "images/people/demon/scarlet-background.webp", "릴리스": "images/people/demon/lilith-background.webp", "백련": "images/people/demon/baekryeon-background.webp", "네메시스": "images/people/demon/nemesis-background.webp", "모르가나": "images/people/demon/morgana-background.webp"},
+  "demonFigureBackgrounds": {},
   "countries": {
     "luminus": {
       "figureBackground": "images/people/luminus/luminus-background.webp",
@@ -1855,6 +1860,14 @@ const IMAGE_URLS = {
 // scene=포스터 아래 추가 장면 / english, quote, description=선택 입력
 // 개인 background/ornament 미등록 시 국가 공통 posterBackground/posterOrnament 사용.
 const FIGURE_DETAILS = {
+  "세라피나": {"image": "images/people/demon/seraphina-portrait.webp", "age": "267세", "gender": "여성", "race": "타락천사", "height": "168cm", "affiliation": "황성 이클립스", "title": "비서", "personality": "냉담하고 사무적인 완벽주의자. 조용하고 정중한 비서형 화법.", "history": "마왕이 사라진 뒤 100년간 황성 이클립스를 홀로 지켰다."},
+  "베아트리스": {"image": "images/people/demon/beatrice-portrait.webp", "age": "350세", "gender": "여성", "race": "고위 순혈 마족", "height": "163cm", "affiliation": "중앙 영지 생텀", "title": "섭정 여제·전속 메이드장", "personality": "권위적이고 자존심 강한 완벽주의자. 우아한 존댓말과 비꼼.", "history": "마왕의 귀환을 기다리다 생텀을 보존하기 위해 스스로 여제에 올랐다."},
+  "스칼렛": {"image": "images/people/demon/scarlet-portrait.webp", "age": "250세", "gender": "여성", "race": "적룡", "height": "184cm", "affiliation": "서부 영지 발할라", "title": "서부의 전쟁신", "personality": "호전적이고 직선적이며 힘과 정면승부를 숭배한다.", "history": "과거 직속 기사이자 광전사. 마왕이 사라진 뒤 서부로 떠났다."},
+  "네메시스": {"image": "images/people/demon/nemesis-portrait.webp", "age": "650세", "gender": "여성", "race": "흑룡", "height": "", "affiliation": "마왕군 직속 간부", "title": "파멸의 고룡", "personality": "", "history": ""},
+  "릴리스": {"image": "images/people/demon/lilith-portrait.webp", "age": "350세", "gender": "여성", "race": "서큐버스", "height": "168cm", "affiliation": "남부 영지 엘리시움", "title": "남부의 여왕·총희", "personality": "자존심 높고 여유로우며 장난을 즐긴다. 나른한 말투.", "history": "마왕을 잃은 뒤 남부로 떠나 여왕으로 군림한다."},
+  "모르가나": {"image": "images/people/demon/morgana-portrait.webp", "age": "400세", "gender": "여성", "race": "하이 다크엘프", "height": "167cm", "affiliation": "동부 영지", "title": "동부의 대마도사", "personality": "논리와 연구를 중시하는 까칠한 천재 연구자. 당황하면 말이 꼬인다.", "history": "과거 궁정 마법사. 생존과 마력 보존을 위해 동부 영맥을 장악했다."},
+  "백련": {"image": "images/people/demon/baekryeon-portrait.webp", "age": "400대 초반", "gender": "여성", "race": "설원 구미호", "height": "152cm", "affiliation": "북부 영지", "title": "북부의 대상인·재무관", "personality": "돈과 보물, 안락함을 좋아하는 현실적인 대상인. 느릿하고 무심한 존댓말.", "history": "과거 수석 재무관. 마왕에게 보물을 바치기 위해 재화를 모으다 대상인이 되었다."},
+
   "셀레스티아": {
     "image": "images/people/luminus/celestia-before.webp",
     "background": "",
@@ -2770,49 +2783,49 @@ const SUPPORTING_FIGURES = {
       "name": "세라피나",
       "age": "267세",
       "role": "타락천사·비서",
-      "image": "",
+      "image": "images/people/demon/seraphina-portrait.webp",
       "summary": ""
     },
     {
       "name": "베아트리스",
       "age": "350세",
       "role": "마족·메이드장",
-      "image": "",
+      "image": "images/people/demon/beatrice-portrait.webp",
       "summary": ""
     },
     {
       "name": "스칼렛",
       "age": "250세",
       "role": "적룡·광전사",
-      "image": "",
+      "image": "images/people/demon/scarlet-portrait.webp",
       "summary": ""
     },
     {
       "name": "네메시스",
       "age": "650세",
       "role": "흑룡·파멸의 고룡",
-      "image": "",
+      "image": "images/people/demon/nemesis-portrait.webp",
       "summary": ""
     },
     {
       "name": "릴리스",
       "age": "350세",
       "role": "서큐버스·총희",
-      "image": "",
+      "image": "images/people/demon/lilith-portrait.webp",
       "summary": ""
     },
     {
       "name": "모르가나",
       "age": "400세",
       "role": "다크엘프·대마도사",
-      "image": "",
+      "image": "images/people/demon/morgana-portrait.webp",
       "summary": ""
     },
     {
       "name": "백련",
       "age": "400세",
       "role": "구미호·재무관",
-      "image": "",
+      "image": "images/people/demon/baekryeon-portrait.webp",
       "summary": ""
     }
   ]
@@ -3160,6 +3173,58 @@ function openFigurePoster(i,j){
  img.onload=()=>{img.hidden=false;empty.hidden=true;art.classList.toggle('has-full-art',valid(full)&&img.getAttribute('src')===full)};img.onerror=()=>{art.classList.remove('has-full-art');loadArt()};if(urls.length)loadArt();
  if(!dialog.open){document.body.classList.add('figure-dialog-open');dialog.showModal()}
 }
+function openDemonPoster(index){
+ const roster=SUPPORTING_FIGURES.demon||[];
+ const entry=roster[index];if(!entry)return;
+ const name=entry.name||'',role=entry.role||'직속 간부';
+ const profile=FIGURE_DETAILS[name]||{},dialog=$('figureDialog'),img=$('figurePosterImage'),empty=$('figurePosterEmpty');
+ dialog.style.setProperty('--poster-accent','#6c5d86');
+ $('figurePosterName').textContent=profile.displayName||name;$('figurePosterRole').textContent=role;
+ $('figurePosterCountry').textContent='마왕군 직속 간부';$('figurePosterIcon').textContent='♛';$('figurePosterEmblem').textContent='♛';
+ $('figurePosterMeta').textContent='마왕군 최고 사령부 · DIRECT COMMAND';
+ $('figurePosterSerial').textContent='COMMAND / '+String(index+1).padStart(2,'0');
+ for(const [id,key] of [['figurePosterEnglish','english'],['figurePosterQuote','quote'],['figurePosterDescription','description']]){
+  const el=$(id),value=String(profile[key]||'').trim();el.textContent=value;el.hidden=!value;
+ }
+ $('figurePosterName').classList.toggle('has-english',!$('figurePosterEnglish').hidden);
+ $('figureProfileName').textContent=(profile.displayName||name)+(profile.english?' / '+profile.english:'');
+ $('figureProfileRole').textContent=role;
+ $('figureProfileCountry').textContent='마왕군 직속 간부 · 최고 사령부';
+ const basic=[['realName','본명'],['age','나이'],['gender','성별'],['race','종족'],['height','신장'],['weight','체중'],['birthday','생일'],['affiliation','소속'],['title','칭호']];
+ const sections=[['appearance','외형 및 특징'],['clothing','공식·일상 복장'],['personality','성격 및 말투'],['abilities','능력 및 특기'],['history','배경 및 개인 서사'],['relationships','인물 관계'],['likes','선호하는 것'],['dislikes','싫어하는 것'],['weakness','취약점'],['extra','기타 설정']];
+ const filled=([key])=>String(profile[key]??'').trim()!=='';
+ const basics=basic.filter(filled),details=sections.filter(filled);
+ $('figureProfileData').innerHTML=basics.map(([key,label])=>`<div><dt>${label}</dt><dd>${ESCAPE(profile[key])}</dd></div>`).join('');
+ $('figureProfileData').hidden=!basics.length;
+ $('figureProfileSections').innerHTML=details.map(([key,label])=>`<section class="figure-profile-section"><h3>${label}</h3><p>${ESCAPE(profile[key])}</p></section>`).join('');
+ $('figureProfilePending').hidden=!!(basics.length||details.length||String(profile.description||'').trim());
+ $('figureProfilePosition').textContent=String(index+1).padStart(2,'0')+' / '+String(roster.length).padStart(2,'0');
+ $('figurePrev').onclick=()=>openDemonPoster((index-1+roster.length)%roster.length);
+ $('figureNext').onclick=()=>openDemonPoster((index+1)%roster.length);
+
+ const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
+ const art=$('figureDialog').querySelector('.figure-poster');
+ function layer(id, candidates, cls){
+   const el=$(id);el.onload=null;el.onerror=null;el.hidden=true;el.removeAttribute('src');if(cls)art.classList.remove(cls);
+   const list=[...new Set(candidates.filter(valid).map(u=>u.trim()))];let next=0;
+   el.onload=()=>{el.hidden=false;if(cls)art.classList.add(cls)};
+   el.onerror=()=>{if(next<list.length)el.src=list[next++];else{el.hidden=true;if(cls)art.classList.remove(cls)}};
+   if(list.length)el.src=list[next++];
+ }
+ layer('posterBackgroundLayer',[],'custom-background');
+ layer('posterOrnamentLayer',[profile.ornament],'custom-ornament');
+ layer('posterForegroundLayer',[profile.foreground]);
+ layer('posterTitleLayer',[profile.titleArt],'custom-title');
+ layer('posterCompleteLayer',[profile.completePoster],'custom-complete');
+ layer('posterBrandLayer',[lookupImageSlot('posterBrand'),lookupImageSlot('siteLogo')],'custom-brand');
+ layer('posterEmblemLayer',[],'custom-emblem');
+ layer('posterSceneLayer',[profile.scene]);
+ const full=String(profile.image||'').trim(),thumb=lookupImageSlot('people.'+name),urls=[...new Set([full,thumb].filter(valid))];
+ img.hidden=true;empty.hidden=false;img.onload=null;img.onerror=null;img.removeAttribute('src');img.alt=name+' 일러스트';art.classList.remove('has-full-art');
+ let pos=0;function loadArt(){if(pos>=urls.length){img.hidden=true;empty.hidden=false;return}img.src=urls[pos++]}
+ img.onload=()=>{img.hidden=false;empty.hidden=true;art.classList.toggle('has-full-art',valid(full)&&img.getAttribute('src')===full)};img.onerror=()=>{art.classList.remove('has-full-art');loadArt()};if(urls.length)loadArt();
+ if(!dialog.open){document.body.classList.add('figure-dialog-open');dialog.showModal()}
+}
 $('figurePosterClose').onclick=$('figureMobileClose').onclick=()=>$('figureDialog').close();
 $('figureDialog').addEventListener('click',e=>{if(e.target===$('figureDialog'))$('figureDialog').close()});
 $('figureDialog').addEventListener('close',()=>document.body.classList.remove('figure-dialog-open'));
@@ -3169,9 +3234,14 @@ function renderSupporting(n){
  if(!people.length)return '';
  return `<section class="figure-secondary"><header class="figure-secondary-head"><strong>${n.id==='demon'?'직속 간부':'기타 주요 인물'}</strong><small>${n.id==='demon'?'DIRECT COMMAND':'SUPPORTING CAST'} · ${String(people.length).padStart(2,'0')}</small></header><div class="figure-secondary-grid">${people.map((p,j)=>`<article class="figure-secondary-card${p.name?'':' is-empty'}">${n.id==='demon'?`<div class="demon-personal-background" data-image-slot="demonFigureBackgrounds.${ESCAPE(p.name)}" aria-hidden="true"></div>`:''}<div class="figure-secondary-photo media-slot" data-support-image="${n.id}:${j}"><span class="slot-await">SUB ${String(j+1).padStart(2,'0')}</span></div><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small>${p.summary?`<p>${ESCAPE(p.summary)}</p>`:''}</article>`).join('')}</div></section>`;
 }
+function renderDemonCommandPortraits(){
+ const people=SUPPORTING_FIGURES.demon||[];
+ if(!people.length)return '';
+ return `<div class="figure-portraits demon-command-portraits">${people.map((p,j)=>`<button class="figure-person" type="button" data-demon-person="${j}" aria-haspopup="dialog" aria-label="${ESCAPE(p.name||'직속 간부')} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(p.name||'')}"><span class="slot-await">DIRECT ${String(j+1).padStart(2,'0')}</span></span><b>${ESCAPE(FIGURE_DETAILS[p.name]?.displayName||p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
+}
 function applySupportingImages(root){root.querySelectorAll('[data-support-image]').forEach(el=>{const [country,index]=el.dataset.supportImage.split(':');const url=String(SUPPORTING_FIGURES[country]?.[Number(index)]?.image||'').trim();if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(url)){el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image')}})}
 function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail()});renderFactionDetail()}
-const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="demonFiguresHeader" data-image-fallback="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderSupporting({id:'demon'})}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.figureBackground" data-image-fallback="countries.${n.id}.card|countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)})}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
+const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="demonFiguresHeader" data-image-fallback="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderDemonCommandPortraits()}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.figureBackground" data-image-fallback="countries.${n.id}.card|countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)});figures.querySelectorAll('[data-demon-person]').forEach(b=>b.onclick=()=>openDemonPoster(Number(b.dataset.demonPerson)))}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
 const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'인물 열람'};
 function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];updateConquestUI();if(conquestMode){if(page==='nations')renderNationSlots();if(page==='factions')renderFactionDetail();}}
 
