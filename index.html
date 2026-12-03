@@ -1363,6 +1363,19 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 @media(max-width:700px){#page-nations .lr-frijia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e9f0f6}#page-nations .lr-frijia .lr-land.has-image::before{background:linear-gradient(0deg,#e9f0f6,transparent 30%)}}
 
 
+
+/* V2 · 인물 열람: 모든 초상화의 원본 세로 비율 보존 */
+#page-figures .figure-group .figure-portraits{align-items:start;gap:12px}
+#page-figures .figure-group .figure-person{display:block;min-height:0;padding:0 0 12px;overflow:hidden;text-align:left}
+#page-figures .figure-group .figure-person:not(:has(.has-image)){min-height:0}
+#page-figures .figure-group .figure-person::after{display:none}
+#page-figures .figure-group .figure-portrait{display:grid;place-items:center;position:relative;inset:auto;z-index:auto;width:100%;height:auto;aspect-ratio:832/1216;margin:0 0 10px;background-color:#1b2028}
+#page-figures .figure-group .figure-portrait.has-image,#page-figures .figure-secondary-photo.has-image{background-size:contain;background-repeat:no-repeat;background-position:center}
+#page-figures .figure-group .figure-person b,#page-figures .figure-group .figure-person small{display:block;margin-left:10px;margin-right:10px}
+#page-figures .figure-group .figure-secondary-photo,#page-figures .demon-command-group .figure-secondary-photo{aspect-ratio:832/1216}
+#page-figures .figure-group .figure-secondary-photo:not(.has-image){display:none}
+@media(max-width:600px){#page-figures .figure-group .figure-portraits{gap:6px}#page-figures .figure-group .figure-person b,#page-figures .figure-group .figure-person small{margin-left:5px;margin-right:5px}}
+
 </style>
 
 <style id="faction-dossier-v3">
@@ -1481,7 +1494,7 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
       <button type="button" data-page="continent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15m6-12v15"/></svg>동부대륙</button>
       <button type="button" data-page="nations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14ZM9 21v-7h6v7M3 21h18M8 9h1m6 0h1"/></svg>8대 제국</button>
       <button type="button" data-page="factions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M3 21v-3a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3M12 10v11M6 21h12"/></svg>세력 기밀록</button>
-      <button type="button" data-page="figures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 11h6M9 15h6"/></svg>핵심 인물</button>
+      <button type="button" data-page="figures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 11h6M9 15h6"/></svg>인물 열람</button>
     </nav>
     <div class="topnav-status"><span class="top-status"><i class="led"></i> 왕성 문서 열람</span><button type="button" id="afterToggle" class="command-seal" aria-pressed="false" aria-controls="page-nations page-factions">정복 이후</button><span id="topTitle" class="topnav-current" aria-live="polite">마왕군 최고 전략회의실</span></div>
   </header>
@@ -1501,7 +1514,7 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
           <button type="button" class="council-destination" data-image-slot="councilMenu.continent" data-image-fallback="continentHeader|councilMiddleWorld" data-council-nav="continent"><small>01 / TERRITORIAL ATLAS</small><span class="dest-glyph">✥</span><h3>동부대륙 지도</h3><p>영토와 지형을 확인하고 진군 경로를 검토합니다.</p><strong>전략 지도 열람 ↗</strong></button>
           <button type="button" class="council-destination" data-image-slot="councilMenu.nations" data-image-fallback="nationsHeader" data-council-nav="nations"><small>02 / COUNTRY CHRONICLES</small><span class="dest-glyph">♜</span><h3>8대 제국</h3><p>수도와 지형, 문명 및 주요 거점의 정찰 기록을 열람합니다.</p><strong>8대 제국 ↗</strong></button>
           <button type="button" class="council-destination" data-image-slot="councilMenu.factions" data-image-fallback="factionsHeader" data-council-nav="factions"><small>03 / MILITARY DOSSIER</small><span class="dest-glyph">⚔</span><h3>세력 기밀록</h3><p>군사력, 내부 균열과 세력 관계를 분석합니다.</p><strong>세력 기밀록 열람 ↗</strong></button>
-          <button type="button" class="council-destination" data-image-slot="councilMenu.figures" data-image-fallback="figuresHeader" data-council-nav="figures"><small>04 / PERSONNEL ARCHIVE</small><span class="dest-glyph">♛</span><h3>핵심 인물</h3><p>직속 간부와 동부대륙 주요 인물의 신상 기록을 열람합니다.</p><strong>핵심 인물 열람 ↗</strong></button>
+          <button type="button" class="council-destination" data-image-slot="councilMenu.figures" data-image-fallback="figuresHeader" data-council-nav="figures"><small>04 / PERSONNEL ARCHIVE</small><span class="dest-glyph">♛</span><h3>인물 열람</h3><p>직속 간부와 동부대륙 주요 인물의 신상 기록을 열람합니다.</p><strong>핵심 인물 열람 ↗</strong></button>
         </div>
         <div class="council-bottom" data-image-slot="councilOrders" data-image-fallback="councilHero"><div class="council-notice"><small>WAR DESK / 작전 검토</small><h3>동부대륙 침공 준비</h3><p>용사의 탄생과 8개국의 결집 조짐이 관측되자, 마왕은 선수를 쳐 동부대륙 서쪽 끝에 일식의 차원문과 전진 기지를 구축했다. 각국의 군사력과 권력 구조, 전략적 취약점을 검토하여 진군 순서를 결정한다.</p><button type="button" data-council-nav="factions">세력별 작전 보고서 열람 ↗</button></div></div>
       </section>
@@ -1558,7 +1571,7 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
   <dialog id="factionQuickDialog" aria-labelledby="factionQuickTitle"><div class="faction-quick-shell"><header class="faction-quick-header"><div><small id="factionQuickCountry"></small><h2 id="factionQuickTitle"></h2></div><button type="button" id="factionQuickClose" aria-label="전략 보고서 닫기" autofocus>×</button></header><div id="factionQuickBody" class="fac2-detail"></div></div></dialog>
   <p class="fac-bottom-note" id="factionSeasonText">동부대륙 8개 국가의 제도, 군사, 권력 구조에 대한 전략적 분석.</p>
 </section>
-      <section class="page" id="page-figures"><div class="page-head cin-figures-head" data-image-slot="figuresHeader" data-image-fallback="councilDemonRealm"><div class="eyebrow">HIGH-VALUE PERSONNEL</div><h1 class="hero-title">핵심 <span>인물</span></h1><p class="hero-desc">동부대륙 8개국의 핵심 인물 24명과 서브 조연 24명, 마왕군 직속 간부 7인을 소개합니다. 핵심 인물을 선택하면 전신 포스터와 상세 기록을 열람할 수 있습니다.</p></div><div class="archive-grid" id="figureCards"></div><p class="section-explain" id="figureSeasonText">핵심 인물은 상세 열람이 가능하며, 기타 주요 인물은 목록에서 확인할 수 있습니다.</p></section>
+      <section class="page" id="page-figures"><div class="page-head cin-figures-head" data-image-slot="figuresHeader" data-image-fallback="councilDemonRealm"><div class="eyebrow">HIGH-VALUE PERSONNEL</div><h1 class="hero-title">인물 <span>열람</span></h1><p class="hero-desc">동부대륙 8개국의 핵심 인물 24명과 서브 조연 24명, 마왕군 직속 간부 7인을 소개합니다. 핵심 인물을 선택하면 전신 포스터와 상세 기록을 열람할 수 있습니다.</p></div><div class="archive-grid" id="figureCards"></div><p class="section-explain" id="figureSeasonText">핵심 인물은 상세 열람이 가능하며, 기타 주요 인물은 목록에서 확인할 수 있습니다.</p></section>
 <footer class="page-footer"><span>EMPIRE OF ECLIPSE · EASTERN WAR COUNCIL</span><span><b>마왕군 최고 사령부</b> / 인가된 지휘관 전용</span></footer>
     </main>
   </div>
@@ -1806,9 +1819,9 @@ const IMAGE_URLS = {
     "아르테미아": "images/people/selenia/artemia-portrait.webp",
     "카엘라": "images/people/selenia/kaela-portrait.webp",
     "미리엘": "images/people/selenia/miriel-portrait.webp",
-    "실피아": "",
-    "리아나": "",
-    "세레나": "",
+    "실피아": "images/people/verdia/silpia-portrait.webp",
+    "리아나": "images/people/verdia/riana-portrait.webp",
+    "세레나": "images/people/verdia/serena-portrait.webp",
     "아줄리아": "",
     "밀레아": "",
     "울리카": "",
@@ -2278,7 +2291,7 @@ const FIGURE_DETAILS = {
     "weakness": "대원들의 안전, 패배"
   },
   "실피아": {
-    "image": "",
+    "image": "images/people/verdia/silpia-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2308,7 +2321,7 @@ const FIGURE_DETAILS = {
     "weakness": "숲의 파괴 위협, 오랜 고독"
   },
   "리아나": {
-    "image": "",
+    "image": "images/people/verdia/riana-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2338,7 +2351,7 @@ const FIGURE_DETAILS = {
     "weakness": "쇄국 원칙에 대한 집착"
   },
   "세레나": {
-    "image": "",
+    "image": "images/people/verdia/serena-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2671,21 +2684,21 @@ const SUPPORTING_FIGURES = {
       "name": "아리엘",
       "age": "130세",
       "role": "정찰대 여궁수장",
-      "image": "",
+      "image": "images/people/verdia/ariel-portrait.webp",
       "summary": ""
     },
     {
       "name": "엘린",
       "age": "100세",
       "role": "세계수 수석 무녀",
-      "image": "",
+      "image": "images/people/verdia/elin-portrait.webp",
       "summary": ""
     },
     {
       "name": "티아나",
       "age": "115세",
       "role": "천연 이끼 온천 관리관",
-      "image": "",
+      "image": "images/people/verdia/tiana-portrait.webp",
       "summary": ""
     }
   ],
@@ -3142,7 +3155,7 @@ function renderSupporting(n){
 function applySupportingImages(root){root.querySelectorAll('[data-support-image]').forEach(el=>{const [country,index]=el.dataset.supportImage.split(':');const url=String(SUPPORTING_FIGURES[country]?.[Number(index)]?.image||'').trim();if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(url)){el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image')}})}
 function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail()});renderFactionDetail()}
 const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderSupporting({id:'demon'})}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)})}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
-const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'핵심 인물'};
+const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'인물 열람'};
 function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];updateConquestUI();if(conquestMode){if(page==='nations')renderNationSlots();if(page==='factions')renderFactionDetail();}}
 
 
@@ -3169,6 +3182,9 @@ AFTER_PERSONNEL.silvarion["엘리시아"].image = "images/people/silvarion/elysi
 AFTER_PERSONNEL.selenia["미리엘"].image = "images/people/selenia/miriel-after.webp";
 AFTER_PERSONNEL.selenia["카엘라"].image = "images/people/selenia/kaela-after.webp";
 AFTER_PERSONNEL.selenia["아르테미아"].image = "images/people/selenia/artemia-after.webp";
+AFTER_PERSONNEL.verdia["실피아"].image = "images/people/verdia/silpia-after.webp";
+AFTER_PERSONNEL.verdia["리아나"].image = "images/people/verdia/riana-after.webp";
+AFTER_PERSONNEL.verdia["세레나"].image = "images/people/verdia/serena-after.webp";
 function renderAfterPersonnel(n){
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
