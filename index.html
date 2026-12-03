@@ -1803,9 +1803,9 @@ const IMAGE_URLS = {
     "아우렐리아": "images/people/silvarion/aurelia-portrait.webp",
     "루시엘": "images/people/silvarion/luciel-portrait.webp",
     "엘리시아": "images/people/silvarion/elysia-portrait.webp",
-    "아르테미아": "",
-    "카엘라": "",
-    "미리엘": "",
+    "아르테미아": "images/people/selenia/artemia-portrait.webp",
+    "카엘라": "images/people/selenia/kaela-portrait.webp",
+    "미리엘": "images/people/selenia/miriel-portrait.webp",
     "실피아": "",
     "리아나": "",
     "세레나": "",
@@ -2188,7 +2188,7 @@ const FIGURE_DETAILS = {
     "weakness": "순진함, 세속 경험 부족"
   },
   "아르테미아": {
-    "image": "",
+    "image": "images/people/selenia/artemia-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2218,7 +2218,7 @@ const FIGURE_DETAILS = {
     "weakness": "신도를 향한 책임감, 영적 감응망"
   },
   "미리엘": {
-    "image": "",
+    "image": "images/people/selenia/miriel-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2248,7 +2248,7 @@ const FIGURE_DETAILS = {
     "weakness": "세속에 대한 무지, 높은 영적 감응도"
   },
   "카엘라": {
-    "image": "",
+    "image": "images/people/selenia/kaela-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2648,21 +2648,21 @@ const SUPPORTING_FIGURES = {
       "name": "린네아",
       "age": "125세",
       "role": "대여사제 전속 수석 시녀",
-      "image": "",
+      "image": "images/people/selenia/linnea-portrait.webp",
       "summary": ""
     },
     {
       "name": "아스트라",
       "age": "175세",
       "role": "고위 점성 신탁관",
-      "image": "",
+      "image": "images/people/selenia/astra-portrait.webp",
       "summary": ""
     },
     {
       "name": "이리스",
       "age": "115세",
       "role": "성향 목욕탕 수석 조향사",
-      "image": "",
+      "image": "images/people/selenia/iris-portrait.webp",
       "summary": ""
     }
   ],
@@ -3166,6 +3166,9 @@ AFTER_PERSONNEL.etheria["클로에"].image = "images/people/etheria/chloe-after.
 AFTER_PERSONNEL.silvarion["아우렐리아"].image = "images/people/silvarion/aurelia-after.webp";
 AFTER_PERSONNEL.silvarion["루시엘"].image = "images/people/silvarion/luciel-after.webp";
 AFTER_PERSONNEL.silvarion["엘리시아"].image = "images/people/silvarion/elysia-after.webp";
+AFTER_PERSONNEL.selenia["미리엘"].image = "images/people/selenia/miriel-after.webp";
+AFTER_PERSONNEL.selenia["카엘라"].image = "images/people/selenia/kaela-after.webp";
+AFTER_PERSONNEL.selenia["아르테미아"].image = "images/people/selenia/artemia-after.webp";
 function renderAfterPersonnel(n){
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
