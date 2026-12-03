@@ -1797,9 +1797,9 @@ const IMAGE_URLS = {
     "이리나": "images/people/astria/irina-portrait.webp",
     "레오나": "images/people/astria/leona-portrait.webp",
     "세실리아": "images/people/astria/cecilia-portrait.webp",
-    "에밀리아": "",
-    "이졸데": "",
-    "클로에": "",
+    "에밀리아": "images/people/etheria/emilia-portrait.webp",
+    "이졸데": "images/people/etheria/isolde-portrait.webp",
+    "클로에": "images/people/etheria/chloe-portrait.webp",
     "아우렐리아": "",
     "루시엘": "",
     "엘리시아": "",
@@ -2008,7 +2008,7 @@ const FIGURE_DETAILS = {
     "weakness": "현실 감각 부족, 허술한 자존심"
   },
   "에밀리아": {
-    "image": "",
+    "image": "images/people/etheria/emilia-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2038,7 +2038,7 @@ const FIGURE_DETAILS = {
     "weakness": "마력 봉인, 마기 역류"
   },
   "이졸데": {
-    "image": "",
+    "image": "images/people/etheria/isolde-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2068,7 +2068,7 @@ const FIGURE_DETAILS = {
     "weakness": "완벽한 통제에 대한 집착, 통제 상실"
   },
   "클로에": {
-    "image": "",
+    "image": "images/people/etheria/chloe-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2602,21 +2602,21 @@ const SUPPORTING_FIGURES = {
       "name": "베로니카",
       "age": "27세",
       "role": "왕립 수석 연금술사",
-      "image": "",
+      "image": "images/people/etheria/veronica-portrait.webp",
       "summary": ""
     },
     {
       "name": "클라우디아",
       "age": "38세",
       "role": "왕립 대마법학원장",
-      "image": "",
+      "image": "images/people/etheria/claudia-portrait.webp",
       "summary": ""
     },
     {
       "name": "리디아",
       "age": "26세",
       "role": "왕실 근위 마법사단장",
-      "image": "",
+      "image": "images/people/etheria/lydia-portrait.webp",
       "summary": ""
     }
   ],
@@ -3160,6 +3160,9 @@ AFTER_PERSONNEL.luminus["엘레오노라"].image = "images/people/luminus/eleono
 AFTER_PERSONNEL.astria["이리나"].image = "images/people/astria/irina-after.webp";
 AFTER_PERSONNEL.astria["레오나"].image = "images/people/astria/leona-after.webp";
 AFTER_PERSONNEL.astria["세실리아"].image = "images/people/astria/cecilia-after.webp";
+AFTER_PERSONNEL.etheria["에밀리아"].image = "images/people/etheria/emilia-after.webp";
+AFTER_PERSONNEL.etheria["이졸데"].image = "images/people/etheria/isolde-after.webp";
+AFTER_PERSONNEL.etheria["클로에"].image = "images/people/etheria/chloe-after.webp";
 function renderAfterPersonnel(n){
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
