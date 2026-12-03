@@ -1825,9 +1825,9 @@ const IMAGE_URLS = {
     "아줄리아": "images/people/azulon/azulia-portrait.webp",
     "밀레아": "images/people/azulon/milea-portrait.webp",
     "울리카": "images/people/azulon/ulrika-portrait.webp",
-    "프리지아": "",
-    "설화": "",
-    "미엘": ""
+    "프리지아": "images/people/frijia/frijia-portrait.webp",
+    "설화": "images/people/frijia/seolhwa-portrait.webp",
+    "미엘": "images/people/frijia/miel-portrait.webp"
   }
 };
 // ================================================================
@@ -2471,7 +2471,7 @@ const FIGURE_DETAILS = {
     "weakness": "부하와 마을의 안전"
   },
   "프리지아": {
-    "image": "",
+    "image": "images/people/frijia/frijia-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2501,7 +2501,7 @@ const FIGURE_DETAILS = {
     "weakness": "백성에 대한 모성애, 신앙의 붕괴"
   },
   "설화": {
-    "image": "",
+    "image": "images/people/frijia/seolhwa-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2531,7 +2531,7 @@ const FIGURE_DETAILS = {
     "weakness": "여왕과 무녀들에 대한 책임감, 신앙의 변화"
   },
   "미엘": {
-    "image": "",
+    "image": "images/people/frijia/miel-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2730,21 +2730,21 @@ const SUPPORTING_FIGURES = {
       "name": "오필리아",
       "age": "340세",
       "role": "성룡 대성전 고룡 여사제·백룡",
-      "image": "",
+      "image": "images/people/frijia/ophelia-portrait.webp",
       "summary": ""
     },
     {
       "name": "메리벨",
       "age": "21세",
       "role": "순백의 무녀 수도원 수습 무녀·양 수인",
-      "image": "",
+      "image": "images/people/frijia/maribel-portrait.webp",
       "summary": ""
     },
     {
       "name": "로제타",
       "age": "26세",
       "role": "성전 기사단장·백랑 수인",
-      "image": "",
+      "image": "images/people/frijia/rosetta-portrait.webp",
       "summary": ""
     }
   ],
@@ -3188,6 +3188,9 @@ AFTER_PERSONNEL.verdia["세레나"].image = "images/people/verdia/serena-after.w
 AFTER_PERSONNEL.azulon["아줄리아"].image = "images/people/azulon/azulia-after.webp";
 AFTER_PERSONNEL.azulon["밀레아"].image = "images/people/azulon/milea-after.webp";
 AFTER_PERSONNEL.azulon["울리카"].image = "images/people/azulon/ulrika-after.webp";
+AFTER_PERSONNEL.frijia["프리지아"].image = "images/people/frijia/frijia-after.webp";
+AFTER_PERSONNEL.frijia["설화"].image = "images/people/frijia/seolhwa-after.webp";
+AFTER_PERSONNEL.frijia["미엘"].image = "images/people/frijia/miel-after.webp";
 function renderAfterPersonnel(n){
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
