@@ -1362,6 +1362,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-nations .lr-frijia .lr-landmarks{background:#172b3d}
 @media(max-width:700px){#page-nations .lr-frijia .lr-land.has-image{background:var(--uploaded-image) center top/100% auto no-repeat #e9f0f6}#page-nations .lr-frijia .lr-land.has-image::before{background:linear-gradient(0deg,#e9f0f6,transparent 30%)}}
 
+
 </style>
 
 <style id="faction-dossier-v3">
@@ -1442,6 +1443,25 @@ body.after-archive :is(#chronicleDetail,#factionDetail){background:transparent;m
 body.after-archive :is(.chronicle-topline,.chronicle-picker-head,.fac2-section-head,.fac2-index-head){color:#d19a97!important;border-color:#81505a!important}
 body.after-archive .embedded-conquest{width:100%;min-width:0;overflow-wrap:anywhere}
 body.after-archive .embedded-conquest .ac-card{min-width:0}
+/* V2 · 인물 전신 원본 비율 832 × 1216 (13:19) */
+#figureDialog .figure-dialog-shell{grid-template-columns:minmax(0,min( calc(94dvh * 13 / 19), 52%)) minmax(0,1fr);align-items:start}
+#figureDialog .figure-poster{width:100%;height:auto;aspect-ratio:832/1216;min-height:0;align-self:start}
+#figureDialog .figure-profile-pane{height:100%}
+#figureDialog .figure-poster-art{inset:0}
+#figureDialog .figure-poster-art img{object-fit:contain;object-position:center;filter:none}
+/* 전신 등록 시 포스터 장식이 원본을 덮지 않도록 하고 상세 정보는 우측에 유지 */
+#figureDialog .figure-poster.has-full-art:not(.custom-complete) :is(.figure-poster-shade,.figure-poster-header,.figure-poster-caption,.figure-poster-footer,.poster-foreground-layer){visibility:hidden}
+.ac-personnel-pair figure{aspect-ratio:832/1216}
+.ac-personnel-pair{align-items:start}
+.ac-personnel-pair figure figcaption{position:relative;inset:auto;align-self:end;margin-bottom:0;transform:translateY(100%);width:100%}
+.ac-personnel-pair figure{overflow:visible;margin-bottom:28px}
+@media(max-width:780px){
+ #figureDialog .figure-dialog-shell{display:block;height:auto}
+ #figureDialog .figure-dialog-shell .figure-poster{width:100%;height:auto!important;aspect-ratio:832/1216!important;min-height:0!important}
+ #figureDialog .figure-profile-pane{height:auto}
+}
+@media(max-width:650px){.ac-personnel-pair figure{aspect-ratio:832/1216}}
+
 </style>
 </head>
 <body data-image-slot="siteBackground">
@@ -1774,9 +1794,9 @@ const IMAGE_URLS = {
     "셀레스티아": "images/people/luminus/celestia-portrait.webp",
     "발레리아": "images/people/luminus/valeria-portrait.webp",
     "엘레오노라": "images/people/luminus/eleonora-portrait.webp",
-    "이리나": "",
-    "레오나": "",
-    "세실리아": "",
+    "이리나": "images/people/astria/irina-portrait.webp",
+    "레오나": "images/people/astria/leona-portrait.webp",
+    "세실리아": "images/people/astria/cecilia-portrait.webp",
     "에밀리아": "",
     "이졸데": "",
     "클로에": "",
@@ -1897,7 +1917,7 @@ const FIGURE_DETAILS = {
     "weakness": "자존심, 혈통의 명예"
   },
   "이리나": {
-    "image": "",
+    "image": "images/people/astria/irina-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -1928,7 +1948,7 @@ const FIGURE_DETAILS = {
     "displayName": "이리나 폰 아스트리아"
   },
   "레오나": {
-    "image": "",
+    "image": "images/people/astria/leona-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -1958,7 +1978,7 @@ const FIGURE_DETAILS = {
     "weakness": "정면 승부의 패배"
   },
   "세실리아": {
-    "image": "",
+    "image": "images/people/astria/cecilia-before.webp",
     "background": "",
     "ornament": "",
     "foreground": "",
@@ -2559,21 +2579,21 @@ const SUPPORTING_FIGURES = {
       "name": "아델라이드",
       "age": "41세",
       "role": "제국 황후",
-      "image": "",
+      "image": "images/people/astria/adelaide-portrait.webp",
       "summary": ""
     },
     {
       "name": "카밀라",
       "age": "28세",
       "role": "제1황녀 전속 시녀장",
-      "image": "",
+      "image": "images/people/astria/camilla-portrait.webp",
       "summary": ""
     },
     {
       "name": "로잘린",
       "age": "20세",
       "role": "후작가 영애",
-      "image": "",
+      "image": "images/people/astria/rosalyn-portrait.webp",
       "summary": ""
     }
   ],
@@ -3105,9 +3125,9 @@ function openFigurePoster(i,j){
  layer('posterEmblemLayer',[lookupImageSlot(nationKey+'emblem')],'custom-emblem');
  layer('posterSceneLayer',[profile.scene]);
  const full=String(profile.image||'').trim(),thumb=lookupImageSlot('people.'+name),urls=[...new Set([full,thumb].filter(valid))];
- img.hidden=true;empty.hidden=false;img.onload=null;img.onerror=null;img.removeAttribute('src');img.alt=name+' 일러스트';
+ img.hidden=true;empty.hidden=false;img.onload=null;img.onerror=null;img.removeAttribute('src');img.alt=name+' 일러스트';art.classList.remove('has-full-art');
  let pos=0;function loadArt(){if(pos>=urls.length){img.hidden=true;empty.hidden=false;return}img.src=urls[pos++]}
- img.onload=()=>{img.hidden=false;empty.hidden=true};img.onerror=loadArt;if(urls.length)loadArt();
+ img.onload=()=>{img.hidden=false;empty.hidden=true;art.classList.toggle('has-full-art',valid(full)&&img.getAttribute('src')===full)};img.onerror=()=>{art.classList.remove('has-full-art');loadArt()};if(urls.length)loadArt();
  if(!dialog.open){document.body.classList.add('figure-dialog-open');dialog.showModal()}
 }
 $('figurePosterClose').onclick=$('figureMobileClose').onclick=()=>$('figureDialog').close();
@@ -3136,6 +3156,10 @@ const AFTER_PERSONNEL=Object.fromEntries(NATIONS.map(n=>[n.id,Object.fromEntries
 AFTER_PERSONNEL.luminus["셀레스티아"].image = "images/people/luminus/celestia-after.webp";
 AFTER_PERSONNEL.luminus["발레리아"].image = "images/people/luminus/valeria-after.webp";
 AFTER_PERSONNEL.luminus["엘레오노라"].image = "images/people/luminus/eleonora-after.webp";
+// 아스트리아 핵심 인물 비교 이미지 등록
+AFTER_PERSONNEL.astria["이리나"].image = "images/people/astria/irina-after.webp";
+AFTER_PERSONNEL.astria["레오나"].image = "images/people/astria/leona-after.webp";
+AFTER_PERSONNEL.astria["세실리아"].image = "images/people/astria/cecilia-after.webp";
 function renderAfterPersonnel(n){
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
