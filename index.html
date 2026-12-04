@@ -1381,6 +1381,17 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-figures .demon-command-group .figure-person .figure-portrait{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:832/1216;background-size:contain!important;background-repeat:no-repeat;background-position:center!important}
 @media(max-width:900px){#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Character introductions: existing portraits and state controls remain unchanged. */
+#page-figures .figure-group .figure-portraits{align-items:stretch}
+#page-figures .figure-group .figure-person{height:100%}
+#page-figures .figure-card-intro{display:block;position:relative;color:#d4d0c8;font-size:clamp(11px,1.05vw,14px);line-height:1.65;margin:9px 10px 2px;padding-top:8px;border-top:1px solid #bda67b38;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+#page-figures .figure-secondary-card p{font-size:clamp(11px,1vw,13px);line-height:1.65;color:#d4d0c8;word-break:keep-all}
+#figureDialog .figure-profile-content .figure-poster-description{margin:0 0 22px;padding:14px 16px;background:#bda67b0b;border-left:2px solid var(--poster-accent,#bda67b);color:#e2ddd4;font-size:14px;line-height:1.85;word-break:keep-all}
+@media(max-width:600px){#page-figures .figure-card-intro{margin:7px 5px 0;font-size:11px;word-break:normal}#page-figures .figure-secondary-card p{word-break:normal}}
+
+
+#page-figures .figure-secondary-card .support-appearance{border-top:1px solid #bda67b38;padding-top:7px;margin-top:8px;color:#bcb7ae}#page-figures .figure-secondary-card .support-appearance strong{font-weight:600;color:#d6c6a6}#page-figures .demon-display-card{cursor:default;pointer-events:none}
 </style>
 
 <style id="faction-dossier-v3">
@@ -1461,6 +1472,10 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-figures .demon-personal-background{display:none}
 #page-figures .demon-personal-background.has-image{display:block;width:100%;aspect-ratio:1216/832;background:var(--uploaded-image) center/contain no-repeat;margin:0 0 6px;opacity:1;visibility:visible}
 </style>
+<style id="awakened-page-v3">
+.awakened-heading{padding:clamp(22px,4vw,48px);border:1px solid #76545b;background:radial-gradient(ellipse at 85% 20%,#4b2635 0,transparent 55%),linear-gradient(125deg,#211921,#121419);margin-bottom:28px}.awakened-heading .hero-title{margin:8px 0}.awakened-heading .hero-title span{color:#d4a1a5}.awakened-heading .hero-desc{max-width:900px}.awakened-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 34px}.awakened-resource{min-width:0;border:1px solid #6e5158;background:#1c191f;padding:18px;display:flex;flex-direction:column;gap:10px}.awakened-resource-visual{height:156px;display:grid;place-items:center;background:radial-gradient(ellipse,#482b3b,#15151b 72%);border:1px solid #6e515866}.awakened-resource-visual svg{width:90px;height:110px}.awakened-resource small{font-size:11px;letter-spacing:.09em;color:#d1a3a8}.awakened-resource h3{margin:0;color:#e6d2b8;font-size:23px}.awakened-resource p{font-size:13px;color:#c8c2c5;line-height:1.75;margin:0}.awakened-resource dl{margin:auto 0 0;padding-top:12px;border-top:1px solid #72565b70}.awakened-resource dt{font-size:12px;color:#c99da1}.awakened-resource dd{margin:5px 0 0;font-size:13px;color:#e0d3ce;line-height:1.7}.awakened-portrait{display:block;width:100%;aspect-ratio:832/1216;object-fit:contain;background:#131318}.corruption-card .corruption-record{padding-top:10px}.corruption-card header h3{font-size:clamp(19px,2vw,25px)}
+@media(max-width:900px){.eclipse-topnav .nav{grid-template-columns:repeat(6,minmax(0,1fr))}.eclipse-topnav .nav button{letter-spacing:-.035em;padding-inline:1px;font-size:11px}.awakened-resources{gap:8px}.awakened-resource{padding:12px}}@media(max-width:620px){.awakened-resources{grid-template-columns:1fr}.awakened-resource-visual{height:120px}.awakened-resource-visual svg{height:90px}.eclipse-topnav .nav button{font-size:10px;white-space:normal;word-break:keep-all}}
+</style>
 </head>
 <body data-image-slot="siteBackground">
 <!-- 첫 진입: 마왕성의 흑철 관문 -->
@@ -1480,6 +1495,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
       <button type="button" data-page="nations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14ZM9 21v-7h6v7M3 21h18M8 9h1m6 0h1"/></svg>8대 제국</button>
       <button type="button" data-page="factions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M3 21v-3a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3M12 10v11M6 21h12"/></svg>세력 기밀록</button>
       <button type="button" data-page="figures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 11h6M9 15h6"/></svg>인물 열람</button>
+      <button type="button" data-page="corruption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/><path d="m17 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg>타락 기록</button>
     </nav>
     <div class="topnav-status"><span class="top-status"><i class="led"></i> 왕성 문서 열람</span><span id="topTitle" class="topnav-current" aria-live="polite">마왕군 최고 전략회의실</span></div>
   </header>
@@ -1556,7 +1572,12 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
   <dialog id="factionQuickDialog" aria-labelledby="factionQuickTitle"><div class="faction-quick-shell"><header class="faction-quick-header"><div><small id="factionQuickCountry"></small><h2 id="factionQuickTitle"></h2></div><button type="button" id="factionQuickClose" aria-label="전략 보고서 닫기" autofocus>×</button></header><div id="factionQuickBody" class="fac2-detail"></div></div></dialog>
   <p class="fac-bottom-note" id="factionSeasonText">동부대륙 8개 국가의 제도, 군사, 권력 구조에 대한 전략적 분석.</p>
 </section>
-      <section class="page" id="page-figures"><div class="page-head cin-figures-head" data-image-slot="figuresHeader" data-image-fallback="councilDemonRealm"><div class="eyebrow">HIGH-VALUE PERSONNEL</div><h1 class="hero-title">인물 <span>열람</span></h1><p class="hero-desc">동부대륙 8개국의 핵심 인물 24명과 서브 조연 24명, 마왕군 직속 간부 7인을 소개합니다. 핵심 인물을 선택하면 전신 포스터와 상세 기록을 열람할 수 있습니다. 타락 기록에서는 24인의 변화 형태를 비교할 수 있습니다.</p></div><div class="figure-view-tabs" role="tablist" aria-label="인물 열람 유형"><button id="figureNormalTab" role="tab" type="button" aria-selected="true" aria-controls="figureCards">인물 도감 · 정상</button><button id="figureAfterTab" role="tab" type="button" aria-selected="false" aria-controls="corruptionArchive">타락 기록 · 24인</button></div><div class="archive-grid" id="figureCards"></div><section id="corruptionArchive" hidden><header class="corruption-intro"><small>AWAKENED PERSONNEL / 24</small><h2>핵심 인물 타락 기록</h2><p>동부대륙 핵심 인물 24인의 정상과 타락 형태를 비교합니다. 변화는 가능한 모습이며, 소속·직책과 이후 행보는 플레이어의 선택에 따릅니다.</p></header><div class="corruption-picker" id="corruptionPicker" aria-label="국가 선택"></div><div class="corruption-grid" id="corruptionGrid"></div><p class="corruption-note">기존 국가·세력 설정과 독립된 인물 외형 및 특성 참고 기록입니다.</p></section><p class="section-explain" id="figureSeasonText">핵심 인물은 상세 열람이 가능하며, 기타 주요 인물은 목록에서 확인할 수 있습니다.</p></section>
+      <section class="page" id="page-figures"><div class="page-head cin-figures-head" data-image-slot="figuresHeader" data-image-fallback="councilDemonRealm"><div class="eyebrow">HIGH-VALUE PERSONNEL</div><h1 class="hero-title">인물 <span>열람</span></h1><p class="hero-desc">동부대륙 8개국의 핵심 인물 24명과 서브 조연 24명, 마왕군 직속 간부 7인을 소개합니다. 핵심 인물을 선택하면 전신 포스터와 상세 기록을 열람할 수 있습니다.</p></div><div class="archive-grid" id="figureCards"></div><p class="section-explain" id="figureSeasonText">핵심 인물은 상세 열람이 가능하며, 기타 주요 인물은 목록에서 확인할 수 있습니다.</p></section>
+<section class="page" id="page-corruption">
+<header class="awakened-heading"><div class="eyebrow">ECLIPSE · AWAKENED ARCHIVE</div><h1 class="hero-title">타락 <span>기록</span></h1><p class="hero-desc">종족별 특수 자원과 핵심 인물의 변화 형태를 열람합니다. 이후 통치와 활용 방식은 지휘관의 선택에 따릅니다.</p></header>
+<section aria-labelledby="resourceTitle"><div class="section-head"><strong id="resourceTitle">01 · 특수 자원 및 활용</strong><small>ARCANE RESOURCES</small></div><div id="awakenedResources" class="awakened-resources"></div></section>
+<section aria-labelledby="awakenedTitle"><div class="section-head"><strong id="awakenedTitle">02 · 핵심 인물 타락 기록</strong><small>AWAKENED PERSONNEL / 24</small></div><div class="corruption-picker" id="corruptionPicker" aria-label="국가 선택"></div><div class="corruption-grid" id="corruptionGrid"></div></section>
+</section>
 <footer class="page-footer"><span>EMPIRE OF ECLIPSE · EASTERN WAR COUNCIL</span><span><b>마왕군 최고 사령부</b> / 인가된 지휘관 전용</span></footer>
     </main>
   </div>
@@ -1582,9 +1603,9 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
     <div class="figure-profile-content">
       <div class="figure-profile-kicker">HIGH-VALUE PERSONNEL · IMPERIAL INTELLIGENCE</div>
       <h2 id="figureProfileName"></h2><p id="figureProfileRole"></p><p id="figureProfileCountry"></p>
+      <div class="figure-poster-description" id="figurePosterDescription" hidden></div>
       <div id="figureStateTabs" hidden aria-label="인물 형태 선택"><button type="button" id="figureStateNormal" aria-pressed="true">정상</button><button type="button" id="figureStateAfter" aria-pressed="false">타락</button></div><section id="figureChangeRecord" hidden><h3>타락 형태 · 변화 참고</h3><p id="figureChangeText"></p><small>기존 상세 기록은 정상 상태 기준입니다. 이후 소속과 직책은 미확정입니다.</small></section><dl class="figure-profile-data" id="figureProfileData" hidden></dl>
       <div id="figureProfileSections"></div>
-      <div class="figure-poster-description" id="figurePosterDescription" hidden></div>
       <div id="figureProfilePending">상세 인물 기록 등록 예정</div>
       <img id="posterSceneLayer" class="poster-scene-layer" alt="캐릭터 추가 일러스트" hidden>
       <div class="figure-profile-nav"><button type="button" id="figurePrev">← 이전 인물</button><span id="figureProfilePosition" class="tiny muted"></span><button type="button" id="figureNext">다음 인물 →</button></div>
@@ -1833,14 +1854,83 @@ const IMAGE_URLS = {
 // scene=포스터 아래 추가 장면 / english, quote, description=선택 입력
 // 개인 background/ornament 미등록 시 국가 공통 posterBackground/posterOrnament 사용.
 const FIGURE_DETAILS = {
-  "세라피나": {"image": "images/people/demon/seraphina-portrait.webp", "age": "267세", "gender": "여성", "race": "타락천사", "height": "168cm", "affiliation": "황성 이클립스", "title": "비서", "personality": "냉담하고 사무적인 완벽주의자. 조용하고 정중한 비서형 화법.", "history": "마왕이 사라진 뒤 100년간 황성 이클립스를 홀로 지켰다."},
-  "베아트리스": {"image": "images/people/demon/beatrice-portrait.webp", "age": "350세", "gender": "여성", "race": "고위 순혈 마족", "height": "163cm", "affiliation": "중앙 영지 생텀", "title": "섭정 여제·전속 메이드장", "personality": "권위적이고 자존심 강한 완벽주의자. 우아한 존댓말과 비꼼.", "history": "마왕의 귀환을 기다리다 생텀을 보존하기 위해 스스로 여제에 올랐다."},
-  "스칼렛": {"image": "images/people/demon/scarlet-portrait.webp", "age": "250세", "gender": "여성", "race": "적룡", "height": "184cm", "affiliation": "서부 영지 발할라", "title": "서부의 전쟁신", "personality": "호전적이고 직선적이며 힘과 정면승부를 숭배한다.", "history": "과거 직속 기사이자 광전사. 마왕이 사라진 뒤 서부로 떠났다."},
-  "네메시스": {"image": "images/people/demon/nemesis-portrait.webp", "age": "650세", "gender": "여성", "race": "흑룡", "height": "", "affiliation": "마왕군 직속 간부", "title": "파멸의 고룡", "personality": "", "history": ""},
-  "릴리스": {"image": "images/people/demon/lilith-portrait.webp", "age": "350세", "gender": "여성", "race": "서큐버스", "height": "168cm", "affiliation": "남부 영지 엘리시움", "title": "남부의 여왕·총희", "personality": "자존심 높고 여유로우며 장난을 즐긴다. 나른한 말투.", "history": "마왕을 잃은 뒤 남부로 떠나 여왕으로 군림한다."},
-  "모르가나": {"image": "images/people/demon/morgana-portrait.webp", "age": "400세", "gender": "여성", "race": "하이 다크엘프", "height": "167cm", "affiliation": "동부 영지", "title": "동부의 대마도사", "personality": "논리와 연구를 중시하는 까칠한 천재 연구자. 당황하면 말이 꼬인다.", "history": "과거 궁정 마법사. 생존과 마력 보존을 위해 동부 영맥을 장악했다."},
-  "백련": {"image": "images/people/demon/baekryeon-portrait.webp", "age": "400대 초반", "gender": "여성", "race": "설원 구미호", "height": "152cm", "affiliation": "북부 영지", "title": "북부의 대상인·재무관", "personality": "돈과 보물, 안락함을 좋아하는 현실적인 대상인. 느릿하고 무심한 존댓말.", "history": "과거 수석 재무관. 마왕에게 보물을 바치기 위해 재화를 모으다 대상인이 되었다."},
-
+  "세라피나": {
+    "image": "images/people/demon/seraphina-portrait.webp",
+    "age": "267세",
+    "gender": "여성",
+    "race": "타락천사",
+    "height": "168cm",
+    "affiliation": "황성 이클립스",
+    "title": "비서",
+    "personality": "냉담하고 사무적인 완벽주의자. 조용하고 정중한 비서형 화법.",
+    "history": "마왕이 사라진 뒤 100년간 황성 이클립스를 홀로 지켰다."
+  },
+  "베아트리스": {
+    "image": "images/people/demon/beatrice-portrait.webp",
+    "age": "350세",
+    "gender": "여성",
+    "race": "고위 순혈 마족",
+    "height": "163cm",
+    "affiliation": "중앙 영지 생텀",
+    "title": "섭정 여제·전속 메이드장",
+    "personality": "권위적이고 자존심 강한 완벽주의자. 우아한 존댓말과 비꼼.",
+    "history": "마왕의 귀환을 기다리다 생텀을 보존하기 위해 스스로 여제에 올랐다."
+  },
+  "스칼렛": {
+    "image": "images/people/demon/scarlet-portrait.webp",
+    "age": "250세",
+    "gender": "여성",
+    "race": "적룡",
+    "height": "184cm",
+    "affiliation": "서부 영지 발할라",
+    "title": "서부의 전쟁신",
+    "personality": "호전적이고 직선적이며 힘과 정면승부를 숭배한다.",
+    "history": "과거 직속 기사이자 광전사. 마왕이 사라진 뒤 서부로 떠났다."
+  },
+  "네메시스": {
+    "image": "images/people/demon/nemesis-portrait.webp",
+    "age": "650세",
+    "gender": "여성",
+    "race": "흑룡",
+    "height": "",
+    "affiliation": "마왕군 직속 간부",
+    "title": "파멸의 고룡",
+    "personality": "",
+    "history": ""
+  },
+  "릴리스": {
+    "image": "images/people/demon/lilith-portrait.webp",
+    "age": "350세",
+    "gender": "여성",
+    "race": "서큐버스",
+    "height": "168cm",
+    "affiliation": "남부 영지 엘리시움",
+    "title": "남부의 여왕·총희",
+    "personality": "자존심 높고 여유로우며 장난을 즐긴다. 나른한 말투.",
+    "history": "마왕을 잃은 뒤 남부로 떠나 여왕으로 군림한다."
+  },
+  "모르가나": {
+    "image": "images/people/demon/morgana-portrait.webp",
+    "age": "400세",
+    "gender": "여성",
+    "race": "하이 다크엘프",
+    "height": "167cm",
+    "affiliation": "동부 영지",
+    "title": "동부의 대마도사",
+    "personality": "논리와 연구를 중시하는 까칠한 천재 연구자. 당황하면 말이 꼬인다.",
+    "history": "과거 궁정 마법사. 생존과 마력 보존을 위해 동부 영맥을 장악했다."
+  },
+  "백련": {
+    "image": "images/people/demon/baekryeon-portrait.webp",
+    "age": "400대 초반",
+    "gender": "여성",
+    "race": "설원 구미호",
+    "height": "152cm",
+    "affiliation": "북부 영지",
+    "title": "북부의 대상인·재무관",
+    "personality": "돈과 보물, 안락함을 좋아하는 현실적인 대상인. 느릿하고 무심한 존댓말.",
+    "history": "과거 수석 재무관. 마왕에게 보물을 바치기 위해 재화를 모으다 대상인이 되었다."
+  },
   "셀레스티아": {
     "image": "images/people/luminus/celestia-before.webp",
     "background": "",
@@ -1851,7 +1941,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "루미나스 신앙의 정점에 선 명문가 출신 대성녀. 자애로운 성직자의 모습을 지키지만, 고결한 평판 뒤에는 남들에게 드러내지 않는 내면의 번뇌가 있다.",
     "age": "24세",
     "gender": "여성",
     "race": "인간",
@@ -1870,7 +1960,8 @@ const FIGURE_DETAILS = {
     "extra": "",
     "clothing": "공식: 순백 금실 하이넥 제복·금관\n일상: 오프숄더 드레스",
     "weakness": "본명과 번뇌의 폭로, 평판",
-    "realName": "세레나"
+    "realName": "세레나",
+    "summary": "루미나스 신앙의 정점에 선 명문가 출신 대성녀."
   },
   "발레리아": {
     "image": "images/people/luminus/valeria-before.webp",
@@ -1882,7 +1973,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "조국과 부하를 위해 헌신하는 루미나스 성기사단장. 절도 있는 군인의 언행과 강한 책임감을 지녔으며, 뛰어난 상대와의 승부를 동경한다.",
     "age": "27세",
     "gender": "여성",
     "race": "인간",
@@ -1900,7 +1991,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 백금 판금 성갑·검은 보디슈트·베일\n일상: 제복 셔츠",
-    "weakness": "맹목적인 희생정신"
+    "weakness": "맹목적인 희생정신",
+    "summary": "조국과 부하를 위해 헌신하는 루미나스 성기사단장."
   },
   "엘레오노라": {
     "image": "images/people/luminus/eleonora-before.webp",
@@ -1912,7 +2004,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "천 년 역사를 지닌 모계 대귀족의 당주이자 귀족원 의장. 혈통과 가문의 명예를 중시하며, 강한 선민의식과 고압적인 귀족의 태도를 드러낸다.",
     "age": "30세",
     "gender": "여성",
     "race": "인간",
@@ -1930,7 +2022,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 흑진홍 벨벳 드레스·오페라 장갑·부채\n일상: 실크 로브",
-    "weakness": "자존심, 혈통의 명예"
+    "weakness": "자존심, 혈통의 명예",
+    "summary": "천 년 역사를 지닌 모계 대귀족의 당주이자 귀족원 의장."
   },
   "이리나": {
     "image": "images/people/astria/irina-before.webp",
@@ -1942,7 +2035,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "냉철한 야심과 품위를 겸비한 아스트리아 제1황녀. 정교한 계산과 날카로운 언변이 특징이지만, 사적인 감정과 예측하지 못한 상황에는 서툰 면이 있다.",
     "age": "22세",
     "gender": "여성",
     "race": "인간",
@@ -1961,7 +2054,8 @@ const FIGURE_DETAILS = {
     "extra": "",
     "clothing": "공식: 순백 황금 드레스·티아라\n일상: 버건디 실크 드레스",
     "weakness": "완벽한 평판, 주도권 상실, 계산 밖의 상황",
-    "displayName": "이리나 폰 아스트리아"
+    "displayName": "이리나 폰 아스트리아",
+    "summary": "냉철한 야심과 품위를 겸비한 아스트리아 제1황녀."
   },
   "레오나": {
     "image": "images/people/astria/leona-before.webp",
@@ -1973,7 +2067,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "가문의 후광이 아닌 자신의 실력으로 정점에 오른 성휘기사단장. 담백한 무인의 태도를 지니며 강자와의 정면 승부, 실력에 대한 인정을 갈망한다.",
     "age": "25세",
     "gender": "여성",
     "race": "인간",
@@ -1991,7 +2085,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 은빛 판금 경갑·별빛 망토\n일상: 감색 군복",
-    "weakness": "정면 승부의 패배"
+    "weakness": "정면 승부의 패배",
+    "summary": "가문의 후광이 아닌 자신의 실력으로 정점에 오른 성휘기사단장."
   },
   "세실리아": {
     "image": "images/people/astria/cecilia-before.webp",
@@ -2003,7 +2098,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "사치와 권위를 당연하게 여기는 아스트리아 대귀족 영애. 나긋하지만 앙칼진 말투를 사용하며, 온실에서 자란 탓에 세상 물정에는 어둡다.",
     "age": "20세",
     "gender": "여성",
     "race": "인간",
@@ -2021,7 +2116,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 진분홍 공주 드레스·양산\n일상: 연분홍 라운지 드레스",
-    "weakness": "현실 감각 부족, 허술한 자존심"
+    "weakness": "현실 감각 부족, 허술한 자존심",
+    "summary": "사치와 권위를 당연하게 여기는 아스트리아 대귀족 영애."
   },
   "에밀리아": {
     "image": "images/people/etheria/emilia-before.webp",
@@ -2033,7 +2129,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "마력의 우위를 신봉하는 에테리아의 대마법사 군주. 품위 있는 언행 속에 오만함을 드러내며, 마법 능력을 기준으로 세상을 바라본다.",
     "age": "35세",
     "gender": "여성",
     "race": "인간",
@@ -2051,7 +2147,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 군청 오프숄더 예복·왕관\n일상: 라벤더 실크 로브",
-    "weakness": "마력 봉인, 마기 역류"
+    "weakness": "마력 봉인, 마기 역류",
+    "summary": "마력의 우위를 신봉하는 에테리아의 대마법사 군주."
   },
   "이졸데": {
     "image": "images/people/etheria/isolde-before.webp",
@@ -2063,7 +2160,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "지성과 완벽한 통제를 중시하는 성운의 대마탑주. 절제된 언행과 냉정한 논리로 상대를 평가하며, 마법과 지식을 무엇보다 중시한다.",
     "age": "29세",
     "gender": "여성",
     "race": "인간",
@@ -2081,7 +2178,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 청록 마법 예복·롱 로브\n일상: 실크 셔츠·마도구 벨트",
-    "weakness": "완벽한 통제에 대한 집착, 통제 상실"
+    "weakness": "완벽한 통제에 대한 집착, 통제 상실",
+    "summary": "지성과 완벽한 통제를 중시하는 성운의 대마탑주."
   },
   "클로에": {
     "image": "images/people/etheria/chloe-before.webp",
@@ -2093,7 +2191,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "뛰어난 재능을 자랑하는 왕립 대마법학원의 수석 생도. 발랄하고 맹랑한 태도로 어른들에게도 거리낌 없이 도발하지만 실전 경험은 부족하다.",
     "age": "20세",
     "gender": "여성",
     "race": "인간",
@@ -2111,7 +2209,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 학원 제복·케이프·니삭스\n일상: 원피스 로브",
-    "weakness": "실전 경험 부족, 허세"
+    "weakness": "실전 경험 부족, 허세",
+    "summary": "뛰어난 재능을 자랑하는 왕립 대마법학원의 수석 생도."
   },
   "아우렐리아": {
     "image": "images/people/silvarion/aurelia-before.webp",
@@ -2123,7 +2222,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "실바리온 천공 제국을 다스리는 하이엘프 여제. 자애롭고 우아한 언행 뒤에 장명종의 우월의식과 단명종에 대한 냉혹한 시선을 감추고 있다.",
     "age": "175세",
     "gender": "여성",
     "race": "하이엘프",
@@ -2141,7 +2240,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백 황금 예복·월계관\n일상: 여신풍 드레스",
-    "weakness": "위선적 평판"
+    "weakness": "위선적 평판",
+    "summary": "실바리온 천공 제국을 다스리는 하이엘프 여제."
   },
   "루시엘": {
     "image": "images/people/silvarion/luciel-before.webp",
@@ -2153,7 +2253,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "비전 마법에 뛰어난 실바리온 궁정 대마법사. 냉소적이고 지적인 성격으로, 자신의 비순혈 출신을 숨기며 제국의 순혈주의에 환멸을 느낀다.",
     "age": "145세",
     "gender": "여성",
     "race": "하이엘프 계열",
@@ -2171,7 +2271,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 궁정 마도 예복·팔찌\n일상: 셔츠·옆트임 스커트",
-    "weakness": "짧은 귀 콤플렉스, 비순혈에 대한 편견"
+    "weakness": "짧은 귀 콤플렉스, 비순혈에 대한 편견",
+    "summary": "비전 마법에 뛰어난 실바리온 궁정 대마법사."
   },
   "엘리시아": {
     "image": "images/people/silvarion/elysia-before.webp",
@@ -2183,7 +2284,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "엄격한 귀족 교육을 받고 자란 원로원의 순혈 영애. 고풍스러운 귀족 말투와 높은 자존심을 지녔지만 악의가 없고 세속의 경험이 부족하다.",
     "age": "105세",
     "gender": "여성",
     "race": "하이엘프",
@@ -2201,7 +2302,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 화려한 궁정 드레스\n일상: 연보라 랩 드레스",
-    "weakness": "순진함, 세속 경험 부족"
+    "weakness": "순진함, 세속 경험 부족",
+    "summary": "엄격한 귀족 교육을 받고 자란 원로원의 순혈 영애."
   },
   "아르테미아": {
     "image": "images/people/selenia/artemia-before.webp",
@@ -2213,7 +2315,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "월광 신앙과 신도들을 지키는 셀레니아의 대여사제. 따뜻하고 자애로운 말투를 쓰며, 무녀와 신도에 대한 책임감이 깊다.",
     "age": "165세",
     "gender": "여성",
     "race": "엘프",
@@ -2231,7 +2333,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백·은빛 대성복·초승달 성관·면사포\n일상: 실크 정결복",
-    "weakness": "신도를 향한 책임감, 영적 감응망"
+    "weakness": "신도를 향한 책임감, 영적 감응망",
+    "summary": "월광 신앙과 신도들을 지키는 셀레니아의 대여사제."
   },
   "미리엘": {
     "image": "images/people/selenia/miriel-before.webp",
@@ -2243,7 +2346,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "월광의 가르침을 따르는 순수한 수석 무녀. 공손하고 배움에 열심이며 영적 감응도가 높지만, 성역 바깥의 세속에는 익숙하지 않다.",
     "age": "95세",
     "gender": "여성",
     "race": "엘프",
@@ -2261,7 +2364,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 홀터넥 무녀복·흰 스타킹\n일상: 실크 원피스",
-    "weakness": "세속에 대한 무지, 높은 영적 감응도"
+    "weakness": "세속에 대한 무지, 높은 영적 감응도",
+    "summary": "월광의 가르침을 따르는 순수한 수석 무녀."
   },
   "카엘라": {
     "image": "images/people/selenia/kaela-before.webp",
@@ -2273,7 +2377,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "무패의 자부심을 지닌 셀레니아 은월 수호대장. 냉철한 현실주의자로 신국의 안일함을 경계하며, 휘하 대원들의 안전을 중요하게 여긴다.",
     "age": "130세",
     "gender": "여성",
     "race": "엘프",
@@ -2291,7 +2395,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 칠흑·은빛 홀터넥 전투복·롱부츠\n일상: 남색 실크 로브",
-    "weakness": "대원들의 안전, 패배"
+    "weakness": "대원들의 안전, 패배",
+    "summary": "무패의 자부심을 지닌 셀레니아 은월 수호대장."
   },
   "실피아": {
     "image": "images/people/verdia/silpia-before.webp",
@@ -2303,7 +2408,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "세계수와 숲을 지키는 베르디아 우드엘프의 여왕. 고풍스럽고 단호한 언행을 지녔으며, 숲에 대한 깊은 책임감과 오랜 고독을 안고 있다.",
     "age": "135세",
     "gender": "여성",
     "race": "우드엘프",
@@ -2321,7 +2426,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백·녹빛 오프숄더 예복·화관\n일상: 연두 실크 원피스",
-    "weakness": "숲의 파괴 위협, 오랜 고독"
+    "weakness": "숲의 파괴 위협, 오랜 고독",
+    "summary": "세계수와 숲을 지키는 베르디아 우드엘프의 여왕."
   },
   "리아나": {
     "image": "images/people/verdia/riana-before.webp",
@@ -2333,7 +2439,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "자연과 드루이드 전통을 수호하는 베르디아의 대드루이드. 제자들을 지도하는 엄격한 원칙주의자로, 외부 세력과의 교류에 강경한 입장을 지닌다.",
     "age": "125세",
     "gender": "여성",
     "race": "우드엘프",
@@ -2351,7 +2457,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 이끼색 옆트임 로브\n일상: 린넨 원피스",
-    "weakness": "쇄국 원칙에 대한 집착"
+    "weakness": "쇄국 원칙에 대한 집착",
+    "summary": "자연과 드루이드 전통을 수호하는 베르디아의 대드루이드."
   },
   "세레나": {
     "image": "images/people/verdia/serena-before.webp",
@@ -2363,7 +2470,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "원시 정령과 함께하는 베르디아의 정령사. 꾸밈없는 직설적인 말투와 강한 의리를 지녔으며, 정령들의 안전을 무엇보다 중요하게 여긴다.",
     "age": "110세",
     "gender": "여성",
     "race": "우드엘프",
@@ -2381,7 +2488,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 가죽·잎사귀 원시복\n일상: 연녹색 판초",
-    "weakness": "정령들의 안전"
+    "weakness": "정령들의 안전",
+    "summary": "원시 정령과 함께하는 베르디아의 정령사."
   },
   "아줄리아": {
     "image": "images/people/azulon/azulia-before.webp",
@@ -2393,7 +2501,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "압도적인 힘을 중시하는 아줄론의 청룡 여황제. 나른하면서도 위엄 있는 언행을 지니며, 강자와의 정면 승부와 힘에 높은 가치를 둔다.",
     "age": "420세",
     "gender": "여성",
     "race": "청룡 용인",
@@ -2411,7 +2519,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 트임 용포·용 비녀\n일상: 연청 가운",
-    "weakness": "정면 승부의 패배, 강자에 대한 동경"
+    "weakness": "정면 승부의 패배, 강자에 대한 동경",
+    "summary": "압도적인 힘을 중시하는 아줄론의 청룡 여황제."
   },
   "밀레아": {
     "image": "images/people/azulon/milea-before.webp",
@@ -2423,7 +2532,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "수인 신전을 이끄는 온화한 대무녀장. 느릿하고 포근한 말투를 지닌 대모 같은 인물로, 어린 무녀들의 안위를 중요하게 여긴다.",
     "age": "32세",
     "gender": "여성",
     "race": "젖소 수인",
@@ -2441,7 +2550,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 대무녀 예복·황금 방울\n일상: 면 원피스",
-    "weakness": "무녀들을 향한 헌신과 모성애"
+    "weakness": "무녀들을 향한 헌신과 모성애",
+    "summary": "수인 신전을 이끄는 온화한 대무녀장."
   },
   "울리카": {
     "image": "images/people/azulon/ulrika-before.webp",
@@ -2453,7 +2563,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "부하와 마을을 지키는 아줄론 수인 지상 전사단장. 시원시원하고 단호한 말투를 사용하는 의리파로, 공동체를 향한 책임감이 강하다.",
     "age": "28세",
     "gender": "여성",
     "race": "늑대 수인",
@@ -2471,7 +2581,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 가죽 경갑·회색 모피 망토\n일상: 무명 셔츠",
-    "weakness": "부하와 마을의 안전"
+    "weakness": "부하와 마을의 안전",
+    "summary": "부하와 마을을 지키는 아줄론 수인 지상 전사단장."
   },
   "프리지아": {
     "image": "images/people/frijia/frijia-before.webp",
@@ -2483,7 +2594,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "백룡 왕국의 여왕이자 백성들의 신앙적 구심점. 묵직하고 자애로운 고풍스러운 언행을 지녔으며, 백성을 친자식처럼 품는다.",
     "age": "670세",
     "gender": "여성",
     "race": "백룡 용인",
@@ -2501,7 +2612,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백 황금 성의·성관\n일상: 실크 가운",
-    "weakness": "백성에 대한 모성애, 신앙의 붕괴"
+    "weakness": "백성에 대한 모성애, 신앙의 붕괴",
+    "summary": "백룡 왕국의 여왕이자 백성들의 신앙적 구심점."
   },
   "설화": {
     "image": "images/people/frijia/seolhwa-before.webp",
@@ -2513,7 +2625,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "백룡 여왕을 보좌하는 수석 백여우 무녀이자 총무 비서. 우아한 언행과 완벽주의적 성향을 지녔으며, 여왕과 무녀들에 대한 책임감이 깊다.",
     "age": "45세",
     "gender": "여성",
     "race": "백여우 수인",
@@ -2531,7 +2643,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 무녀 비서복·장갑\n일상: 비단 가운",
-    "weakness": "여왕과 무녀들에 대한 책임감, 신앙의 변화"
+    "weakness": "여왕과 무녀들에 대한 책임감, 신앙의 변화",
+    "summary": "백룡 여왕을 보좌하는 수석 백여우 무녀이자 총무 비서."
   },
   "미엘": {
     "image": "images/people/frijia/miel-before.webp",
@@ -2543,7 +2656,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "성룡 대성전의 명랑한 토끼 수인 수석 시녀. 겁이 많고 허술한 면도 있지만, 동료 시녀들을 지키기 위해 직접 나설 만큼 책임감이 있다.",
     "age": "20세",
     "gender": "여성",
     "race": "토끼 수인",
@@ -2561,7 +2674,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 레이스 시녀복·무릎양말\n일상: 면 원피스",
-    "weakness": "겁이 많음, 동료 시녀의 안전"
+    "weakness": "겁이 많음, 동료 시녀의 안전",
+    "summary": "성룡 대성전의 명랑한 토끼 수인 수석 시녀."
   }
 };
 // 서브 조연 24인 및 마왕군 직속 간부 7인. 배열 항목 추가·삭제 가능.
@@ -2573,21 +2687,24 @@ const SUPPORTING_FIGURES = {
       "age": "29세",
       "role": "이단심문관장",
       "image": "images/people/luminus/justina-portrait.webp",
-      "summary": ""
+      "summary": "남성을 이단 취급하는 냉혹한 광신도. 가학적인 심문을 즐기며 고압적인 하대체를 쓴다.",
+      "appearance": "짙은 백금발 올림머리와 회색 눈, 검은 레이스 베일과 흑백 심문관 제복."
     },
     {
       "name": "노엘",
       "age": "19세",
       "role": "대성녀 전속 수습 수녀",
       "image": "images/people/luminus/noel-portrait.webp",
-      "summary": ""
+      "summary": "셀레스티아를 진심으로 존경하며 보필하는 성실한 수습 수녀. 겁이 많고 마음이 여리며 공손한 존댓말을 쓴다.",
+      "appearance": "연금발 단발과 맑은 벽안, 순백 수녀복과 흰 베일."
     },
     {
       "name": "디아나",
       "age": "26세",
       "role": "성기사단 부단장",
       "image": "images/people/luminus/diana-portrait.webp",
-      "summary": ""
+      "summary": "발레리아를 동경하는 강직하고 다혈질인 전투 수녀. 여성 우위에 대한 자부심이 강하며 거친 어조로 호령한다.",
+      "appearance": "붉은빛 금발 묶음머리와 호박안, 백금 경갑과 검은 보디슈트."
     }
   ],
   "astria": [
@@ -2596,21 +2713,24 @@ const SUPPORTING_FIGURES = {
       "age": "41세",
       "role": "제국 황후",
       "image": "images/people/astria/adelaide-portrait.webp",
-      "summary": ""
+      "summary": "황제의 무관심과 파벌 암투 속에서 딸 이리나를 지켜 온 황후. 우아하고 기품 있는 존댓말을 쓴다.",
+      "appearance": "칠흑색 올림머리와 진홍빛 눈, 흑금 자수 궁정 드레스와 왕관."
     },
     {
       "name": "카밀라",
       "age": "28세",
       "role": "제1황녀 전속 시녀장",
       "image": "images/people/astria/camilla-portrait.webp",
-      "summary": ""
+      "summary": "이리나의 비밀과 허당스러운 면까지 알고 보좌하는 유능하고 엄격한 시녀장. 차분하고 빈틈없는 극존칭을 쓴다.",
+      "appearance": "은갈색 올림머리와 녹안, 흑백 메이드복과 흰 앞치마."
     },
     {
       "name": "로잘린",
       "age": "20세",
       "role": "후작가 영애",
       "image": "images/people/astria/rosalyn-portrait.webp",
-      "summary": ""
+      "summary": "세실리아의 사교계 절친이자 추종자. 함께 타인을 깎아내리며 앙칼진 귀족 하대체를 쓴다.",
+      "appearance": "금발 트윈테일 웨이브와 벽안, 하늘색 프릴 드레스와 부채."
     }
   ],
   "etheria": [
@@ -2619,21 +2739,24 @@ const SUPPORTING_FIGURES = {
       "age": "27세",
       "role": "왕립 수석 연금술사",
       "image": "images/people/etheria/veronica-portrait.webp",
-      "summary": ""
+      "summary": "비윤리적인 생체 실험에 몰두하는 왕립 연금술사. 타인을 실험체로 바라보며 능글맞은 반말과 하대체를 섞어 쓴다.",
+      "appearance": "연보라색 묶음머리와 자안, 흰 연구 가운과 검은 코르셋."
     },
     {
       "name": "클라우디아",
       "age": "38세",
       "role": "왕립 대마법학원장",
       "image": "images/people/etheria/claudia-portrait.webp",
-      "summary": ""
+      "summary": "클로에를 비롯한 영재들을 통솔하는 엄격한 학원장. 규율과 체면을 중시하며 차가운 훈계조의 존댓말을 쓴다.",
+      "appearance": "짙은 갈색 올림머리와 회안, 안경과 남색 학원장 예복."
     },
     {
       "name": "리디아",
       "age": "26세",
       "role": "왕실 근위 마법사단장",
       "image": "images/people/etheria/lydia-portrait.webp",
-      "summary": ""
+      "summary": "에밀리아를 호위하는 냉철하고 자부심 강한 전투 마법사. 마법 방벽과 원거리 화력을 중시하며 단호하게 말한다.",
+      "appearance": "은청색 긴 포니테일과 벽안, 은빛 장식의 감색 전투 제복과 망토."
     }
   ],
   "silvarion": [
@@ -2642,21 +2765,24 @@ const SUPPORTING_FIGURES = {
       "age": "190세",
       "role": "원로원 수석 의장",
       "image": "images/people/silvarion/lavinia-portrait.webp",
-      "summary": ""
+      "summary": "경직된 순혈주의의 정점에 선 원로원 의장. 비순혈인 루시엘과 단명종을 멸시하며 오만하고 날 선 하대체를 쓴다.",
+      "appearance": "은백색 올림머리와 황금안, 긴 뾰족귀와 진보라색 은실 자수 예복."
     },
     {
       "name": "엘라라",
       "age": "160세",
       "role": "천공궁 전속 시녀장",
       "image": "images/people/silvarion/elara-portrait.webp",
-      "summary": ""
+      "summary": "아우렐리아를 가까이에서 보좌하며 궁중 예절을 총괄한다. 엄격한 완벽주의자로 극존칭을 쓴다.",
+      "appearance": "연녹색 장발을 땋아 올린 머리와 비취안, 긴 뾰족귀와 순백·은빛 시녀장 제복."
     },
     {
       "name": "셀레네",
       "age": "120세",
       "role": "영원의 온천 고위 정령술사",
       "image": "images/people/silvarion/selene-portrait.webp",
-      "summary": ""
+      "summary": "영원의 온천 정원에서 정령과 교감하며 속세와 단절돼 살아온 정령술사. 호기심이 많고 나른하며 몽환적인 말투를 쓴다.",
+      "appearance": "연하늘빛 긴 머리와 은안, 긴 뾰족귀와 순백 정령사 의식복."
     }
   ],
   "selenia": [
@@ -2665,21 +2791,24 @@ const SUPPORTING_FIGURES = {
       "age": "125세",
       "role": "대여사제 전속 수석 시녀",
       "image": "images/people/selenia/linnea-portrait.webp",
-      "summary": ""
+      "summary": "아르테미아의 정결 의식과 제례를 도맡는 충직하고 단아한 시녀. 주인의 안위를 우선하며 조용한 극존칭을 쓴다.",
+      "appearance": "연은발을 땋아 내린 장발과 청보라안, 긴 뾰족귀와 순백·은빛 실크 성의."
     },
     {
       "name": "아스트라",
       "age": "175세",
       "role": "고위 점성 신탁관",
       "image": "images/people/selenia/astra-portrait.webp",
-      "summary": ""
+      "summary": "별의 신탁과 월광 첨탑 결계를 총괄하는 고위 사제. 별자리로 운명을 판단하며 고풍스럽고 나른한 경어체를 쓴다.",
+      "appearance": "깊은 남색 장발과 금안, 긴 뾰족귀와 별자리 자수 점성술사 성의."
     },
     {
       "name": "이리스",
       "age": "115세",
       "role": "성향 목욕탕 수석 조향사",
       "image": "images/people/selenia/iris-portrait.webp",
-      "summary": ""
+      "summary": "거울 호수 성향 목욕탕과 몽환초 공방을 관리하는 조향사. 나른하고 독특한 성격으로 나긋하고 느릿한 존댓말을 쓴다.",
+      "appearance": "연보라빛 은발 웨이브와 자안, 긴 뾰족귀와 연보라 실크 정결복."
     }
   ],
   "verdia": [
@@ -2688,21 +2817,24 @@ const SUPPORTING_FIGURES = {
       "age": "130세",
       "role": "정찰대 여궁수장",
       "image": "images/people/verdia/ariel-portrait.webp",
-      "summary": ""
+      "summary": "백발백중의 궁술과 숲속 게릴라전에 자부심을 품은 호탕한 여전사. 외부인을 사냥감처럼 대하며 직설적으로 말한다.",
+      "appearance": "적갈색 포니테일과 녹안, 구릿빛 피부와 긴 뾰족귀, 가죽·나뭇잎 정찰복."
     },
     {
       "name": "엘린",
       "age": "100세",
       "role": "세계수 수석 무녀",
       "image": "images/people/verdia/elin-portrait.webp",
-      "summary": ""
+      "summary": "실피아 여왕을 가까이에서 보좌하며 세계수를 돌보는 순수한 무녀. 맑고 공손한 존댓말을 쓴다.",
+      "appearance": "연금발을 땋아 내린 머리와 연녹안, 긴 뾰족귀와 순백·연두색 무녀복."
     },
     {
       "name": "티아나",
       "age": "115세",
       "role": "천연 이끼 온천 관리관",
       "image": "images/people/verdia/tiana-portrait.webp",
-      "summary": ""
+      "summary": "천연 이끼 온천과 세계수 과실주 양조를 맡는 밝고 다정한 관리관. 손님을 살갑게 챙기며 나긋한 존댓말을 쓴다.",
+      "appearance": "갈색 웨이브 묶음머리와 호박안, 긴 뾰족귀와 잎사귀·린넨 온천복."
     }
   ],
   "azulon": [
@@ -2711,21 +2843,24 @@ const SUPPORTING_FIGURES = {
       "age": "310세",
       "role": "청옥 신궁 수석 용혈 귀족·청룡",
       "image": "images/people/azulon/octavia-portrait.webp",
-      "summary": ""
+      "summary": "아줄리아를 보좌하는 청룡 귀족. 산 아래 수인을 하등 종족으로 여기는 오만한 성격이며 고압적인 하대체를 쓴다.",
+      "appearance": "남청색 올림머리와 황금 용안, 청옥 뿔과 비늘 꼬리, 은실 자수 용포."
     },
     {
       "name": "네라",
       "age": "24세",
       "role": "수인 정찰대장·흑표범 수인",
       "image": "images/people/azulon/nera-portrait.webp",
-      "summary": ""
+      "summary": "울리카와 함께 지상을 지키는 자유분방한 정찰대장. 상대를 시험하듯 도발하며 능글맞고 거침없는 반말을 쓴다.",
+      "appearance": "흑발 단발과 호박안, 구릿빛 피부와 흑표범 귀·꼬리, 검은 가죽 정찰복."
     },
     {
       "name": "에이라",
       "age": "23세",
       "role": "창공 전령장·흰매 수인",
       "image": "images/people/azulon/eira-portrait.webp",
-      "summary": ""
+      "summary": "창공 산 정상과 산기슭을 오가며 아줄리아의 명을 전한다. 자부심이 강하고 꼿꼿하며 절도 있는 존댓말을 쓴다.",
+      "appearance": "순백 깃털이 섞인 은백색 숏컷과 금안, 흰매 날개와 흰·청색 전령복."
     }
   ],
   "frijia": [
@@ -2734,21 +2869,24 @@ const SUPPORTING_FIGURES = {
       "age": "340세",
       "role": "성룡 대성전 고룡 여사제·백룡",
       "image": "images/people/frijia/ophelia-portrait.webp",
-      "summary": ""
+      "summary": "프리지아의 제례와 신탁 기록을 보좌하며 고룡의 권위를 수호한다. 엄격하고 경건하며 정중하고 서늘한 경어체를 쓴다.",
+      "appearance": "은백색 올림머리와 백금 용안, 순백 고룡 뿔과 꼬리, 금실 자수 의전복과 안경."
     },
     {
       "name": "메리벨",
       "age": "21세",
       "role": "순백의 무녀 수도원 수습 무녀·양 수인",
       "image": "images/people/frijia/maribel-portrait.webp",
-      "summary": ""
+      "summary": "느긋하고 나른한 순둥이 양 수인. 누구에게나 의심 없이 고개를 끄덕이며 느릿하고 부드러운 존댓말을 쓴다.",
+      "appearance": "순백 곱슬 단발과 연금안, 둥글게 말린 양 뿔과 양 귀, 순백 수습 무녀복."
     },
     {
       "name": "로제타",
       "age": "26세",
       "role": "성전 기사단장·백랑 수인",
       "image": "images/people/frijia/rosetta-portrait.webp",
-      "summary": ""
+      "summary": "프리지아를 살아 있는 신으로 섬기며 죽음도 두려워하지 않는 충성파. 절도 있고 단호한 기사 경어체를 쓴다.",
+      "appearance": "순백 포니테일과 은안, 흰 늑대 귀와 백랑 꼬리, 순백·은빛 성전 경갑과 망토."
     }
   ],
   "demon": [
@@ -3106,10 +3244,10 @@ function openFigurePoster(i,j,state="normal"){
  $('figurePosterName').classList.toggle('has-english',!$('figurePosterEnglish').hidden);
  activeFigure=[i,j];
  const variant=PERSONNEL_VARIANTS[n.id]?.[name],isAfter=state==='after'&&!!variant?.image;
- $('figureStateTabs').hidden=!variant?.image;
+ $('figureStateTabs').hidden=true;
  $('figureStateNormal').setAttribute('aria-pressed',String(!isAfter));$('figureStateAfter').setAttribute('aria-pressed',String(isAfter));
  $('figureStateNormal').onclick=()=>openFigurePoster(i,j,'normal');$('figureStateAfter').onclick=()=>openFigurePoster(i,j,'after');
- $('figureChangeRecord').hidden=!isAfter;$('figureChangeText').textContent=variant?variantNote(n,variant):'';
+ $('figureChangeRecord').hidden=true;$('figureChangeText').textContent='';
 
  $('figureProfileName').textContent=(profile.displayName||name)+(profile.english?' / '+profile.english:'');
  $('figureProfileRole').textContent=role;
@@ -3212,18 +3350,18 @@ $('figureDialog').addEventListener('close',()=>document.body.classList.remove('f
 function renderSupporting(n){
  const people=SUPPORTING_FIGURES[n.id]||[];
  if(!people.length)return '';
- return `<section class="figure-secondary"><header class="figure-secondary-head"><strong>${n.id==='demon'?'직속 간부':'기타 주요 인물'}</strong><small>${n.id==='demon'?'DIRECT COMMAND':'SUPPORTING CAST'} · ${String(people.length).padStart(2,'0')}</small></header><div class="figure-secondary-grid">${people.map((p,j)=>`<article class="figure-secondary-card${p.name?'':' is-empty'}">${n.id==='demon'?`<div class="demon-personal-background" data-image-slot="demonFigureBackgrounds.${ESCAPE(p.name)}" aria-hidden="true"></div>`:''}<div class="figure-secondary-photo media-slot" data-support-image="${n.id}:${j}"><span class="slot-await">SUB ${String(j+1).padStart(2,'0')}</span></div><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small>${p.summary?`<p>${ESCAPE(p.summary)}</p>`:''}</article>`).join('')}</div></section>`;
+ return `<section class="figure-secondary"><header class="figure-secondary-head"><strong>${n.id==='demon'?'직속 간부':'기타 주요 인물'}</strong><small>${n.id==='demon'?'DIRECT COMMAND':'SUPPORTING CAST'} · ${String(people.length).padStart(2,'0')}</small></header><div class="figure-secondary-grid">${people.map((p,j)=>`<article class="figure-secondary-card${p.name?'':' is-empty'}">${n.id==='demon'?`<div class="demon-personal-background" data-image-slot="demonFigureBackgrounds.${ESCAPE(p.name)}" aria-hidden="true"></div>`:''}<div class="figure-secondary-photo media-slot" data-support-image="${n.id}:${j}"><span class="slot-await">SUB ${String(j+1).padStart(2,'0')}</span></div><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small>${p.summary?`<p>${ESCAPE(p.summary)}</p>`:''}${p.appearance?`<p class="support-appearance"><strong>외형</strong> ${ESCAPE(p.appearance)}</p>`:''}</article>`).join('')}</div></section>`;
 }
 function renderDemonCommandPortraits(){
  const people=SUPPORTING_FIGURES.demon||[];
  if(!people.length)return '';
- return `<div class="figure-portraits demon-command-portraits">${people.map((p,j)=>`<button class="figure-person" type="button" data-demon-person="${j}" aria-haspopup="dialog" aria-label="${ESCAPE(p.name||'직속 간부')} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(p.name||'')}"><span class="slot-await">DIRECT ${String(j+1).padStart(2,'0')}</span></span><b>${ESCAPE(FIGURE_DETAILS[p.name]?.displayName||p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small></button>`).join('')}</div>`;
+ return `<div class="figure-portraits demon-command-portraits">${people.map((p,j)=>`<article class="figure-person demon-display-card"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(p.name||'')}"><span class="slot-await">DIRECT ${String(j+1).padStart(2,'0')}</span></span><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE(p.role||'직위 미등록')}</small></article>`).join('')}</div>`;
 }
 function applySupportingImages(root){root.querySelectorAll('[data-support-image]').forEach(el=>{const [country,index]=el.dataset.supportImage.split(':');const url=String(SUPPORTING_FIGURES[country]?.[Number(index)]?.image||'').trim();if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(url)){el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image')}})}
 function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail()});renderFactionDetail()}
-const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="demonFiguresHeader" data-image-fallback="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderDemonCommandPortraits()}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.figureBackground" data-image-fallback="countries.${n.id}.card|countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)});figures.querySelectorAll('[data-demon-person]').forEach(b=>b.onclick=()=>openDemonPoster(Number(b.dataset.demonPerson)))}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
-const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'인물 열람'};
-function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];}
+const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="demonFiguresHeader" data-image-fallback="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderDemonCommandPortraits()}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.figureBackground" data-image-fallback="countries.${n.id}.card|countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small><span class="figure-card-intro">${ESCAPE(FIGURE_DETAILS[name]?.summary||'')}</span></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)});figures.querySelectorAll('[data-demon-person]').forEach(b=>b.onclick=()=>openDemonPoster(Number(b.dataset.demonPerson)))}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
+const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'인물 열람',corruption:'타락 기록'};
+function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];if(page==='corruption')renderCorruptionArchive();}
 
 
 // 인물 변화 전용 기록. 국가 운영·소속·직책은 플레이어가 결정합니다.
@@ -3343,16 +3481,17 @@ const PERSONNEL_VARIANTS = {
 };
 const VARIANT_TRAITS={luminus:'인간의 마기 각성 · 생명력 및 신체 강화',astria:'인간의 마기 각성 · 생명력 및 신체 강화',etheria:'인간의 마기 각성 · 생명력 및 마력 변화',silvarion:'하이엘프의 마력 각성 · 비전 마법 변화',selenia:'월광 엘프의 영력 각성 · 감응 능력 변화',verdia:'우드엘프의 자연 마력 각성 · 생명력 변화'};
 const variantNote=(n,v)=>v.record||VARIANT_TRAITS[n.id]||'타락 형태의 외형 비교 기록 · 세부 능력 변화 미등록';
+const AWAKENED_RESOURCES=[{"race": "인간", "name": "타락 성수", "en": "CORRUPTED HOLY WATER", "desc": "마기가 농축된 특수 마력액.", "uses": "마족의 상처 및 피로 회복 · 고급 연금술 재료", "shape": "potion"}, {"race": "엘프", "name": "음마정석", "en": "CRIMSON MANA CRYSTAL", "desc": "고순도 마력이 응축된 투명한 진홍빛 결정.", "uses": "마정석 화폐 · 차원문 및 결계 유지 · 마법 증폭 · 마도구 제작", "shape": "crystal"}, {"race": "용인·수인", "name": "마력 성유", "en": "MANA ELIXIR", "desc": "고농도 마력을 함유한 유백색 특수 영약.", "uses": "영양 공급 · 마력 회복 · 등급에 따른 치명상 치유", "shape": "elixir"}];
+function awakenedGraphic(shape){return shape==='crystal'?`<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M45 4 79 31 70 80 45 105 17 80 10 31Z" fill="#a93351" stroke="#f4b5c4" stroke-width="2"/><path d="M45 4 45 105 10 31 79 31 17 80 70 80Z" fill="none" stroke="#f6b6cc" opacity=".65"/><path d="m45 4 16 27-16 45-15-45Z" fill="#f1a0aa" opacity=".6"/></svg>`:`<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M32 8h26v10H32z" fill="#bda180"/><path d="M35 18h20v24c0 9 25 16 25 36 0 21-16 27-35 27S10 99 10 78c0-20 25-27 25-36Z" fill="${shape==='elixir'?'#e6ded3':'#a53651'}" stroke="#f3d6c8" stroke-width="2"/><path d="M18 73Q45 62 72 73M30 23h30" fill="none" stroke="#f3d6c8" stroke-width="2"/><path d="M25 77v8q0 8 11 11" fill="none" stroke="#fff" opacity=".6" stroke-width="3"/></svg>`}
 let variantCountry=0;
 function renderCorruptionArchive(){
  const n=NATIONS[variantCountry];
+ $('awakenedResources').innerHTML=AWAKENED_RESOURCES.map(r=>`<article class="awakened-resource"><div class="awakened-resource-visual">${awakenedGraphic(r.shape)}</div><small>${ESCAPE(r.race)} / ${ESCAPE(r.en)}</small><h3>${ESCAPE(r.name)}</h3><p>${ESCAPE(r.desc)}</p><dl><dt>활용처</dt><dd>${ESCAPE(r.uses)}</dd></dl></article>`).join('');
  $('corruptionPicker').innerHTML=NATIONS.map((nation,i)=>`<button type="button" data-variant-country="${i}" aria-pressed="${i===variantCountry}">${ESCAPE(nation.short)}</button>`).join('');
  $('corruptionPicker').querySelectorAll('button').forEach(b=>b.onclick=()=>{variantCountry=Number(b.dataset.variantCountry);renderCorruptionArchive()});
- $('corruptionGrid').innerHTML=n.leaders.split(' · ').map((entry,j)=>{const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim(),p=FIGURE_DETAILS[name]||{},v=PERSONNEL_VARIANTS[n.id][name],before=p.image||lookupImageSlot('people.'+name);return `<article class="corruption-card"><header><small>${ESCAPE(n.short)} / PERSONNEL ${String(j+1).padStart(2,'0')}</small><h3>${ESCAPE(p.displayName||name)}</h3><p>${ESCAPE(role)} · 기존 직책</p></header><div class="corruption-pair"><figure><img src="${ESCAPE(before)}" alt="${ESCAPE(name)} 정상" loading="lazy"><figcaption>정상 · ORIGINAL</figcaption></figure><figure><img src="${ESCAPE(v.image)}" alt="${ESCAPE(name)} 타락 형태" loading="lazy"><figcaption>타락 · AWAKENED</figcaption></figure></div><div class="corruption-record"><small>CHANGE RECORD / 변화 참고</small><p>${ESCAPE(variantNote(n,v))}</p><button type="button" data-variant-person="${j}">상세 비교 열람 ↗</button></div></article>`}).join('');
+ $('corruptionGrid').innerHTML=n.leaders.split(' · ').map((entry,j)=>{const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim(),p=FIGURE_DETAILS[name]||{},v=PERSONNEL_VARIANTS[n.id]?.[name];return `<article class="corruption-card"><header><small>${ESCAPE(n.short)} / ${String(j+1).padStart(2,'0')}</small><h3>${ESCAPE(p.displayName||name)}</h3><p>${ESCAPE(role)} · 기존 직책</p></header>${v?.image?`<img class="awakened-portrait" src="${ESCAPE(v.image)}" alt="${ESCAPE(name)} 타락 형태" loading="lazy">`:''}<div class="corruption-record"><button type="button" data-variant-person="${j}">상세 열람 ↗</button></div></article>`}).join('');
  $('corruptionGrid').querySelectorAll('[data-variant-person]').forEach(b=>b.onclick=()=>openFigurePoster(variantCountry,Number(b.dataset.variantPerson),'after'));
 }
-function setFigureView(after){$('figureCards').hidden=after;$('corruptionArchive').hidden=!after;$('figureNormalTab').setAttribute('aria-selected',String(!after));$('figureAfterTab').setAttribute('aria-selected',String(after));$('figureSeasonText').hidden=after;if(after)renderCorruptionArchive()}
-$('figureNormalTab').onclick=()=>setFigureView(false);$('figureAfterTab').onclick=()=>setFigureView(true);
 
 $('sideNav').querySelectorAll('button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-council-nav]').forEach(b=>b.onclick=()=>showPage(b.dataset.councilNav));
 makeMap('continentMap');applyImageSlots($('continentMap'));
