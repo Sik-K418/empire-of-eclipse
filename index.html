@@ -1376,6 +1376,22 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-figures .figure-group .figure-secondary-photo:not(.has-image){display:none}
 @media(max-width:600px){#page-figures .figure-group .figure-portraits{gap:6px}#page-figures .figure-group .figure-person b,#page-figures .figure-group .figure-person small{margin-left:5px;margin-right:5px}}
 
+
+#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(4,minmax(0,1fr))}
+#page-figures .demon-command-group .figure-person .figure-portrait{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:832/1216;background-size:contain!important;background-repeat:no-repeat;background-position:center!important}
+@media(max-width:900px){#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#page-figures .demon-command-group .figure-portraits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Character introductions: existing portraits and state controls remain unchanged. */
+#page-figures .figure-group .figure-portraits{align-items:stretch}
+#page-figures .figure-group .figure-person{height:100%}
+#page-figures .figure-card-intro{display:block;position:relative;color:#d4d0c8;font-size:clamp(11px,1.05vw,14px);line-height:1.65;margin:9px 10px 2px;padding-top:8px;border-top:1px solid #bda67b38;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+#page-figures .figure-secondary-card p{font-size:clamp(11px,1vw,13px);line-height:1.65;color:#d4d0c8;word-break:keep-all}
+#figureDialog .figure-profile-content .figure-poster-description{margin:0 0 22px;padding:14px 16px;background:#bda67b0b;border-left:2px solid var(--poster-accent,#bda67b);color:#e2ddd4;font-size:14px;line-height:1.85;word-break:keep-all}
+@media(max-width:600px){#page-figures .figure-card-intro{margin:7px 5px 0;font-size:11px;word-break:normal}#page-figures .figure-secondary-card p{word-break:normal}}
+
+
+#page-figures .figure-secondary-card .support-appearance{border-top:1px solid #bda67b38;padding-top:7px;margin-top:8px;color:#bcb7ae}#page-figures .figure-secondary-card .support-appearance strong{font-weight:600;color:#d6c6a6}#page-figures .demon-display-card{cursor:default;pointer-events:none}
 </style>
 
 <style id="faction-dossier-v3">
@@ -1425,38 +1441,7 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 @media(max-width:520px){#page-factions .fd-role-art.fd-has-portrait{aspect-ratio:auto;min-height:230px}#page-factions .fd-role-art.fd-has-portrait img{object-fit:contain;background:#15191f;object-position:center}}
 </style>
 
-<style id="after-conquest-style">
-#afterToggle{cursor:pointer;border-color:#94505a;color:#f0d1d0;background:linear-gradient(120deg,#42232b,#20151a);font-weight:700;letter-spacing:.05em}#afterToggle::before{content:"◈";color:#e09b9d}#afterToggle:hover,#afterToggle[aria-pressed=true]{border-color:#df9297;background:#532731}#afterToggle:focus-visible,:is(#page-nations,#page-factions) .embedded-conquest button:focus-visible{outline:2px solid #e9ac9e;outline-offset:3px}
-body.after-archive .sidebar.eclipse-topnav{border-bottom-color:#94505a;background:#191217}body.after-archive .main{background:radial-gradient(ellipse at top,#3b1c25 0,transparent 42%),#111016}
-:is(#page-nations,#page-factions) .embedded-conquest{--ac-line:#81505a;--ac-gold:#d4ad83;color:#f0e4df}:is(#page-nations,#page-factions) .embedded-conquest *{box-sizing:border-box;min-width:0}:is(#page-nations,#page-factions) .embedded-conquest p{line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}:is(#page-nations,#page-factions) .embedded-conquest h1,:is(#page-nations,#page-factions) .embedded-conquest h2,:is(#page-nations,#page-factions) .embedded-conquest h3,:is(#page-nations,#page-factions) .embedded-conquest p{margin:0}:is(#page-nations,#page-factions) .embedded-conquest button{font:inherit;cursor:pointer}:is(#page-nations,#page-factions) .embedded-conquest small,.ac-label{color:#d3a191;font-size:11px;letter-spacing:.13em}.ac-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:8px 0 18px}.ac-top span{font-size:11px;color:#d3a191;letter-spacing:.1em}.ac-intro{border-bottom:1px solid #81505a;padding:12px 0 25px;display:grid;gap:10px}.ac-intro h1{font-size:clamp(34px,5vw,64px);font-family:var(--ed-serif,serif);font-weight:500;color:#f1d6cb}.ac-intro p{color:#bfb0b0}.ac-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:20px 0}.ac-picker button{position:relative;isolation:isolate;overflow:hidden;min-height:82px;padding:10px 5px;color:#ddd0d0;border:1px solid #81505a65;background:#2a2027}.ac-picker button:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1d1119e8,#25131b60),var(--uploaded-image,none) center/cover;z-index:-1}.ac-picker button[aria-pressed=true]{border-color:#e3aa97;box-shadow:inset 0 -3px #cf776f;color:#fff3e9}.ac-picker b{display:block;font-size:13px}.ac-picker small{display:block;font-size:10px;margin-bottom:5px}.ac-content{display:grid;gap:26px}.ac-hero{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(390px,42vw,620px);display:flex;align-items:end;border:1px solid #81505a}.ac-hero:before{content:"";position:absolute;inset:0;background:var(--uploaded-image,none) center 45%/cover;filter:var(--ac-filter,sepia(.35) saturate(.72) brightness(.72));z-index:-2}.ac-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#21121bea,transparent 90%),linear-gradient(0deg,#170e17f5,transparent 85%);z-index:-1}.ac-hero-inner{padding:clamp(24px,5vw,64px);width:100%;display:grid;gap:16px}.ac-hero h2{font-family:var(--ed-serif,serif);font-weight:500;font-size:clamp(30px,5vw,64px);line-height:1.25;color:#f5ddd0}.ac-hero h3{font-size:clamp(17px,2.4vw,25px);font-weight:400;color:#e3ada0}.ac-hero p{max-width:720px;color:#ead7d3}.ac-hero-tag{justify-self:start;border:1px solid #c8867e;padding:5px 10px;background:#331823aa;color:#ffd3bd;font-size:11px}.ac-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#81505a66;max-width:880px}.ac-facts div{padding:12px;background:#20151de8;display:grid;gap:4px}.ac-facts b{font-size:14px;color:#f1d6cb}.ac-heading{border-bottom:1px solid #81505a80;padding-bottom:10px;display:flex;justify-content:space-between;align-items:end;gap:8px}.ac-heading h3{font-size:clamp(22px,3vw,32px);font-weight:500;color:#edcdc2}.ac-section{display:grid;gap:14px}.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ac-card{border:1px solid #81505a70;background:#211820;overflow:hidden}.ac-art{position:relative;aspect-ratio:1.85;overflow:hidden;background:#33212b}.ac-art:before{content:"";position:absolute;inset:0;background:var(--uploaded-image,none) center/cover;filter:var(--ac-filter,sepia(.32) saturate(.7) brightness(.76))}.ac-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#21121b8c,transparent 60%)}.ac-copy{display:grid;gap:8px;padding:20px}.ac-copy h3{font-size:21px;color:#f0d2c4}.ac-copy p{font-size:14px;color:#d4c3c4}.ac-resource{display:grid;grid-template-columns:minmax(120px,.42fr) 1fr;gap:0;border:1px solid #81505a;background:#221820}.ac-resource-art{display:grid;place-items:center;min-height:190px;background:radial-gradient(ellipse,#66303f,#1c141c 72%);color:#e9a5a6}.ac-resource-art svg{width:85px;height:100px;filter:drop-shadow(0 0 16px #ce7185)}.ac-resource-art.has-image{background:var(--uploaded-image) center/cover}.ac-resource-art.has-image svg{display:none}.ac-resource .ac-copy{padding:clamp(18px,3vw,34px)}.ac-grades{display:grid;gap:7px;padding-top:10px;border-top:1px solid #81505a80;font-size:13px;color:#dbc8c8}.ac-grades b{color:#e3b49e}.ac-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ac-compare button{padding:14px;border:1px solid #81505a;background:#211820;color:#e9c9c1}.ac-note{color:#bfa9ad;font-size:12px;padding:0 0 12px}.ac-assessment{padding:clamp(20px,3vw,36px);border:1px solid #81505a;background:#e7d8d3;color:#35232a;display:grid;gap:10px}.ac-assessment h3{font-size:26px}.ac-assessment small{color:#81505a}.ac-assessment p{color:#35232a}
-@media(max-width:780px){.ac-picker{grid-template-columns:repeat(4,minmax(0,1fr))}.ac-grid{grid-template-columns:1fr}.ac-top{align-items:start}.ac-top span:last-child{text-align:right}.ac-facts{grid-template-columns:1fr 1fr}.ac-hero{min-height:500px}.ac-hero:after{background:linear-gradient(0deg,#170e17fc,#24131c88 57%,transparent)}.ac-hero-inner{padding:22px}.ac-resource{grid-template-columns:1fr}.ac-resource-art{min-height:150px}.ac-heading small{font-size:9px}.ac-compare button{font-size:12px}.ac-content{gap:22px}}
-
-/* 정복 이후 인물 비교: 이미지와 기록은 추후 등록 */
-.ac-personnel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
-.ac-personnel-card{border:1px solid #81505a88;background:#1b151b;overflow:hidden}
-.ac-personnel-card header{padding:14px 15px 12px;border-bottom:1px solid #81505a55}
-.ac-personnel-card header h4{font-size:21px;margin:5px 0;color:#f3e4de}.ac-personnel-card header p{font-size:12px;color:#c5b0b0}
-.ac-personnel-pair{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#81505a55}
-.ac-personnel-pair figure{margin:0;position:relative;aspect-ratio:2/3;background:radial-gradient(ellipse at 50% 35%,#392831,#17131a 75%);overflow:hidden;display:grid;place-items:center}
-.ac-personnel-pair figure:last-child{background:radial-gradient(ellipse at 50% 35%,#542530,#21151c 75%)}
-.ac-personnel-pair figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;z-index:1}
-.ac-personnel-pair figure img[hidden]{display:none}.ac-personnel-pair figcaption{position:absolute;z-index:2;bottom:0;left:0;right:0;background:#140e15df;color:#e5d2ca;padding:7px 4px;text-align:center;font-size:11px;letter-spacing:.04em}
-.ac-personnel-empty{display:grid;justify-items:center;gap:6px;color:#af8991;font-size:10px;text-align:center;padding:7px}.ac-personnel-empty b{font-size:27px;font-weight:400;color:#b88988}
-.ac-personnel-record{padding:13px 15px;display:grid;gap:9px}.ac-personnel-record p{font-size:13px;color:#c7afb0}.ac-personnel-record button{border:1px solid #81505a;background:transparent;color:#ecd8d0;padding:8px 10px;text-align:center}.ac-personnel-record button:hover{background:#40232b}
-.ac-personnel-note{margin:10px 0 0!important;color:#bca5a5;font-size:13px}
-@media(max-width:1050px){.ac-personnel-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.ac-personnel-grid{grid-template-columns:1fr}.ac-personnel-pair figure{aspect-ratio:2/3}}
-
-body.after-archive :is(#page-nations,#page-factions){--fac-color:#d19a97;color:#e9d5d3}
-body.after-archive :is(.chronicle-intro,.fac2-introduction){border-color:#94505a!important;box-shadow:inset 0 0 0 1000px #32132350!important}
-body.after-archive :is(.chronicle-intro,.fac2-introduction) h1{color:#f2d7d1!important}
-body.after-archive :is(.chronicle-intro,.fac2-introduction) h1 em{color:#e49299!important}
-body.after-archive :is(.chrono-pick,.fac-select){--fac-color:#c98790!important;border-color:#81505a!important}
-body.after-archive :is(.chrono-pick,.fac-select)[aria-pressed=true]{border-color:#ed969d!important;box-shadow:inset 0 -3px #cf776f!important;background-color:#49232d!important}
-body.after-archive :is(#chronicleDetail,#factionDetail){background:transparent;max-width:100%;min-width:0}
-body.after-archive :is(.chronicle-topline,.chronicle-picker-head,.fac2-section-head,.fac2-index-head){color:#d19a97!important;border-color:#81505a!important}
-body.after-archive .embedded-conquest{width:100%;min-width:0;overflow-wrap:anywhere}
-body.after-archive .embedded-conquest .ac-card{min-width:0}
-/* V2 · 인물 전신 원본 비율 832 × 1216 (13:19) */
+<style id="personnel-change-style">/* V2 · 인물 전신 원본 비율 832 × 1216 (13:19) */
 #figureDialog .figure-dialog-shell{grid-template-columns:minmax(0,min( calc(94dvh * 13 / 19), 52%)) minmax(0,1fr);align-items:start}
 #figureDialog .figure-poster{width:100%;height:auto;aspect-ratio:832/1216;min-height:0;align-self:start}
 #figureDialog .figure-profile-pane{height:100%}
@@ -1464,51 +1449,47 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
 #figureDialog .figure-poster-art img{object-fit:contain;object-position:center;filter:none}
 /* 전신 등록 시 포스터 장식이 원본을 덮지 않도록 하고 상세 정보는 우측에 유지 */
 #figureDialog .figure-poster.has-full-art:not(.custom-complete) :is(.figure-poster-shade,.figure-poster-header,.figure-poster-caption,.figure-poster-footer,.poster-foreground-layer){visibility:hidden}
-.ac-personnel-pair figure{aspect-ratio:832/1216}
-.ac-personnel-pair{align-items:start}
-.ac-personnel-pair figure figcaption{position:relative;inset:auto;align-self:end;margin-bottom:0;transform:translateY(100%);width:100%}
-.ac-personnel-pair figure{overflow:visible;margin-bottom:28px}
 @media(max-width:780px){
  #figureDialog .figure-dialog-shell{display:block;height:auto}
  #figureDialog .figure-dialog-shell .figure-poster{width:100%;height:auto!important;aspect-ratio:832/1216!important;min-height:0!important}
  #figureDialog .figure-profile-pane{height:auto}
 }
-@media(max-width:650px){.ac-personnel-pair figure{aspect-ratio:832/1216}}
 
+#page-figures .figure-view-tabs{display:flex;gap:8px;margin:18px 0;border-bottom:1px solid #76654b;padding-bottom:12px}
+.figure-view-tabs button,.corruption-picker button,#figureStateTabs button{font:inherit;cursor:pointer;color:#d9c9ac;border:1px solid #77634b;background:#211f24;padding:10px 16px;border-radius:4px}
+.figure-view-tabs button[aria-selected=true],.corruption-picker button[aria-pressed=true],#figureStateTabs button[aria-pressed=true]{background:#49232d;border-color:#d5a18a;color:#fff0df}
+#corruptionArchive[hidden],#figureCards[hidden],#figureStateTabs[hidden],#figureChangeRecord[hidden]{display:none!important}
+.corruption-intro{border-left:3px solid #b8797f;background:linear-gradient(120deg,#36202a,#1a181d);padding:22px;margin:10px 0 18px;color:#e4d1ca}.corruption-intro h2{font-size:clamp(24px,3vw,38px);margin:5px 0 9px}.corruption-intro p{font-size:13px;line-height:1.8;margin:0;color:#c9b6b6}
+.corruption-picker{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:0 0 16px}.corruption-picker button{padding:10px 4px;font-size:12px;white-space:nowrap}
+.corruption-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.corruption-card{min-width:0;border:1px solid #80565f;background:#20191f;overflow:hidden}.corruption-card header{padding:15px}.corruption-card header h3{font-size:23px;margin:5px 0;color:#efdfd5}.corruption-card header small,.corruption-card header p{font-size:12px;color:#c9b6b5;margin:0}.corruption-pair{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#80565f}.corruption-pair figure{margin:0;min-width:0;background:#131318}.corruption-pair img{display:block;width:100%;aspect-ratio:832/1216;object-fit:contain;background:#19151b}.corruption-pair figcaption{text-align:center;padding:9px 4px;color:#dbc9bd;font-size:12px}.corruption-pair figure:last-child figcaption{background:#47252d;color:#f1c3b9}.corruption-record{padding:15px;color:#d5c0c0;font-size:13px;line-height:1.75}.corruption-record p{margin:7px 0 12px}.corruption-record small{color:#c78b87;letter-spacing:1px}.corruption-record button{display:block;width:100%;border:1px solid #80565f;padding:10px;color:#ead4cb;background:#302129;cursor:pointer}.corruption-record button:hover{background:#49232d}.corruption-note{font-size:12px;color:#c1acaa;padding:14px 0}
+#figureStateTabs{display:flex;gap:8px;margin:12px 0}#figureStateTabs button{flex:1;padding:9px 6px;font-size:13px}#figureChangeRecord{border:1px solid #80565f;background:#36212b;padding:14px;margin:12px 0;color:#f0d5ca}#figureChangeRecord h3{margin:0 0 6px;font-size:16px}#figureChangeRecord p{font-size:13px;line-height:1.7;margin:0}#figureChangeRecord small{display:block;margin-top:7px;color:#c8acaa}
+@media(max-width:950px){.corruption-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corruption-picker{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:620px){.corruption-grid{grid-template-columns:1fr}.corruption-intro{padding:16px}.figure-view-tabs button{flex:1}.corruption-picker button{font-size:11px}}
+</style>
+<style id="figure-backgrounds-v2">
+#page-figures .figure-group[data-image-slot$=".figureBackground"].has-image{background:linear-gradient(0deg,#111417 0%,#111417ee 40%,#11141790 72%,#11141724 100%) top center/100% clamp(300px,60vw,760px) no-repeat,var(--uploaded-image) top center/100% auto no-repeat,#111417}
+#page-figures .figure-group[data-image-slot$=".figureBackground"]>h3{text-shadow:0 2px 10px #000,0 1px 3px #000}
+#page-figures .figure-group[data-image-slot$=".figureBackground"]>small{text-shadow:0 1px 5px #000}
+#page-figures .demon-personal-background{display:none}
+#page-figures .demon-personal-background.has-image{display:block;width:100%;aspect-ratio:1216/832;background:var(--uploaded-image) center/contain no-repeat;margin:0 0 6px;opacity:1;visibility:visible}
+</style>
+<style id="awakened-page-v3">
+.awakened-heading{padding:clamp(22px,4vw,48px);border:1px solid #76545b;background:radial-gradient(ellipse at 85% 20%,#4b2635 0,transparent 55%),linear-gradient(125deg,#211921,#121419);margin-bottom:28px}.awakened-heading .hero-title{margin:8px 0}.awakened-heading .hero-title span{color:#d4a1a5}.awakened-heading .hero-desc{max-width:900px}.awakened-resources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 34px}.awakened-resource{min-width:0;border:1px solid #6e5158;background:#1c191f;padding:18px;display:flex;flex-direction:column;gap:10px}.awakened-resource-visual{height:156px;display:grid;place-items:center;background:radial-gradient(ellipse,#482b3b,#15151b 72%);border:1px solid #6e515866}.awakened-resource-visual svg{width:90px;height:110px}.awakened-resource small{font-size:11px;letter-spacing:.09em;color:#d1a3a8}.awakened-resource h3{margin:0;color:#e6d2b8;font-size:23px}.awakened-resource p{font-size:13px;color:#c8c2c5;line-height:1.75;margin:0}.awakened-resource dl{margin:auto 0 0;padding-top:12px;border-top:1px solid #72565b70}.awakened-resource dt{font-size:12px;color:#c99da1}.awakened-resource dd{margin:5px 0 0;font-size:13px;color:#e0d3ce;line-height:1.7}.awakened-portrait{display:block;width:100%;aspect-ratio:832/1216;object-fit:contain;background:#131318}.corruption-card .corruption-record{padding-top:10px}.corruption-card header h3{font-size:clamp(19px,2vw,25px)}
+@media(max-width:900px){.eclipse-topnav .nav{grid-template-columns:repeat(6,minmax(0,1fr))}.eclipse-topnav .nav button{letter-spacing:-.035em;padding-inline:1px;font-size:11px}.awakened-resources{gap:8px}.awakened-resource{padding:12px}}@media(max-width:620px){.awakened-resources{grid-template-columns:1fr}.awakened-resource-visual{height:120px}.awakened-resource-visual svg{height:90px}.eclipse-topnav .nav button{font-size:10px;white-space:normal;word-break:keep-all}}
 </style>
 
-<style id="novelai-ratio-patch-v1">
-:root{--nai-landscape-ratio:1216/832;--nai-portrait-ratio:832/1216}
-/* NovelAI 기본 비율 통일: 가로 1216×832, 세로 832×1216 */
-.command-realm-art,
-.extra-landmark,
-#page-factions .fd-force figure,
-#page-factions .fd-governance figure,
-#page-factions .fd-assess figure,
-#page-factions .fd-site-report .fd-site,
-#page-factions .fd-population figure:not(.fd-has-portrait figure),
-:is(#page-nations,#page-factions) .embedded-conquest .ac-art{aspect-ratio:var(--nai-landscape-ratio)!important}
-.figure-poster,
-.figure-dialog-shell .figure-poster,
-#figureDialog .figure-poster,
-.figure-secondary-photo,
-#page-figures .figure-secondary-photo,
-#page-figures .demon-command-group .figure-secondary-photo,
-#page-figures .figure-group .figure-portrait,
-#page-factions .fd-population.fd-has-portrait figure,
-#page-factions .fd-role-art.fd-has-portrait,
-#page-nations .lr-portrait-place.has-image,
-.ac-personnel-pair figure{aspect-ratio:var(--nai-portrait-ratio)!important}
-#page-nations .lr-culture-art.has-image{aspect-ratio:var(--nai-portrait-ratio)!important}
-@media(max-width:800px){
-  #page-factions .fd-governance figure,
-  #page-factions .fd-assess figure,
-  #page-factions .fd-site-report .fd-site,
-  :is(#page-nations,#page-factions) .embedded-conquest .ac-art{aspect-ratio:var(--nai-landscape-ratio)!important}
-}
-@media(max-width:650px){.ac-personnel-pair figure{aspect-ratio:var(--nai-portrait-ratio)!important}}
+<style id="forecast-report-v4">
+#page-corruption{--fr-gold:#c8ae84;--fr-line:#72584d;--fr-panel:#201a22;color:#e5d4c5}
+#page-corruption .forecast-heading{position:relative;padding:clamp(24px,4vw,48px);text-align:center;border:1px solid var(--fr-line);background:radial-gradient(ellipse at 50% 0%,#48312f77,transparent 75%),linear-gradient(135deg,#201a22,#121318);margin-bottom:18px}
+.forecast-mast{display:flex;justify-content:space-between;gap:8px;font:10px ui-monospace,monospace;letter-spacing:1.5px;color:var(--fr-gold)}
+.forecast-sigil{font:62px/1.1 Georgia,serif;color:var(--fr-gold);margin:16px auto 10px;width:82px;height:82px;display:grid;place-items:center;border:1px dashed #8c745a;border-radius:50%}
+#page-corruption .eyebrow{justify-content:center;font-size:10px;letter-spacing:1.6px}#page-corruption .hero-title{font-size:clamp(26px,4.3vw,49px);margin:12px 0;color:#f0e4d2}#page-corruption .hero-title span{color:#d4b98e}#page-corruption .forecast-heading p{font-size:13px;color:#b9a79b;margin:0;line-height:1.7}
+.forecast-races{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:16px}.forecast-races button{background:#211d25;color:#c9b5a2;border:1px solid #5e4b4b;padding:16px 5px;cursor:pointer;min-width:0;word-break:keep-all}.forecast-races button b{font-size:clamp(12px,1.6vw,17px);display:block}.forecast-races button small{font:9px ui-monospace,monospace;letter-spacing:.5px;display:block;margin-top:7px;color:#a68e7b}.forecast-races button[aria-pressed=true]{background:linear-gradient(135deg,#513338,#31252b);border-color:#c7a47e;color:#f5e1c5;box-shadow:inset 0 -2px #c7a47e}
+.forecast-brief{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(16px,3vw,38px);padding:clamp(16px,3vw,30px);border:1px solid var(--fr-line);background:linear-gradient(135deg,#251d25,#18171d);align-items:center;margin-bottom:34px}
+.forecast-art{position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse,#49323a,#17171d 80%);border:1px solid #80634d66;aspect-ratio:832/1216;min-width:0}.forecast-art>img,.forecast-resource-art>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#15141a}.forecast-art>img[hidden],.forecast-resource-art>img[hidden]{display:none}.forecast-placeholder{display:grid;place-items:center;text-align:center;gap:12px;padding:12px;color:#bea38c;font-size:11px;line-height:1.6}.forecast-placeholder svg{width:65%;max-width:120px;opacity:.85}.forecast-copy small{font:10px ui-monospace,monospace;letter-spacing:1.4px;color:#c5a77c}.forecast-copy h2{font:500 clamp(25px,3vw,38px)/1.3 var(--display);margin:10px 0 8px;color:#eddcc3}.forecast-copy h3{font-size:15px;font-weight:500;color:#cfa9a1;margin:0 0 18px}.forecast-copy p{font-size:clamp(13px,1.5vw,16px);line-height:1.9;color:#d7c8be;margin:0;padding:18px 0 0;border-top:1px solid #76564c66;word-break:keep-all;overflow-wrap:anywhere}.forecast-chapter{margin:0 0 30px}.forecast-sectionhead{border-bottom:1px solid var(--fr-line);padding:0 0 12px;margin-bottom:14px}.forecast-sectionhead small{font:10px ui-monospace,monospace;letter-spacing:1.2px;color:#ae9273}.forecast-sectionhead h2{font:500 clamp(21px,2.6vw,30px)/1.4 var(--display);margin:6px 0 0;color:#e5ceb0}
+#page-corruption .awakened-resources{display:block;margin:0}#page-corruption .forecast-resource{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);align-items:center;gap:clamp(14px,3vw,30px);background:#211a22;border:1px solid var(--fr-line);padding:clamp(12px,2.5vw,25px)}.forecast-resource-art{aspect-ratio:1;display:grid;place-items:center;position:relative;background:radial-gradient(ellipse,#4c2c3e,#19151c 75%);border:1px solid #78535166;overflow:hidden}.forecast-resource-art svg{width:50%;height:65%}.forecast-resource-copy small{font:10px ui-monospace,monospace;color:#bca18a;letter-spacing:.9px}.forecast-resource-copy h3{font-size:clamp(21px,2.6vw,32px);color:#ead5bb;margin:7px 0 12px}.forecast-resource-copy p{color:#d8c8bd;font-size:14px;line-height:1.7;margin:0 0 15px}.forecast-uses{border-top:1px solid #72564c77;padding-top:12px;display:grid;gap:8px}.forecast-uses b{font-size:11px;color:#c2a38e}.forecast-uses div{font-size:13px;color:#e0cec1;line-height:1.5}.forecast-uses div:before{content:'◆';font-size:8px;margin-right:9px;color:#c2a47d}
+#page-corruption .corruption-picker{grid-template-columns:repeat(var(--country-count,3),minmax(0,1fr));gap:7px}#page-corruption .corruption-picker button{white-space:normal;word-break:keep-all;background:#241f27;border-color:#70534c;color:#d6bdab}#page-corruption .corruption-picker button[aria-pressed=true]{background:#56343d;border-color:#c9a17c;color:#f8e4cb}#page-corruption .corruption-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#page-corruption .corruption-card{border-color:#76534f;background:#211a23}#page-corruption .corruption-card header{padding:12px}#page-corruption .corruption-card header h3{font-size:clamp(15px,2vw,23px)}#page-corruption .corruption-card header p{font-size:11px;word-break:keep-all}#page-corruption .corruption-card header small{color:#b59a80;font-size:10px}#page-corruption .awakened-portrait{aspect-ratio:832/1216;object-fit:contain;display:block;width:100%;height:auto}#page-corruption .corruption-record{padding:10px}#page-corruption .corruption-record button{width:100%;white-space:normal;font-size:12px}.forecast-disclaimer{font-size:12px;color:#a9978a;border-top:1px solid var(--fr-line);padding-top:17px;line-height:1.8}
+@media(max-width:650px){.forecast-brief{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:12px}.forecast-copy h2{font-size:20px}.forecast-copy h3{font-size:12px;margin-bottom:10px}.forecast-copy p{font-size:12px;padding-top:10px}.forecast-copy small{font-size:8px;letter-spacing:0}.forecast-races button{padding:12px 3px}.forecast-races button small{font-size:8px;letter-spacing:0}.forecast-mast{font-size:8px;letter-spacing:.4px}#page-corruption .forecast-resource{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}.forecast-resource-copy p,.forecast-uses div{font-size:12px}.forecast-resource-copy small{font-size:8px;letter-spacing:0}#page-corruption .corruption-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#page-corruption .corruption-card header{padding:7px 5px}#page-corruption .corruption-card header p{font-size:10px}#page-corruption .corruption-card header small{font-size:8px}#page-corruption .corruption-record{padding:5px}#page-corruption .corruption-record button{font-size:10px;padding:8px 3px}}
 </style>
-
 </head>
 <body data-image-slot="siteBackground">
 <!-- 첫 진입: 마왕성의 흑철 관문 -->
@@ -1528,8 +1509,9 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
       <button type="button" data-page="nations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21V7l8-4 8 4v14ZM9 21v-7h6v7M3 21h18M8 9h1m6 0h1"/></svg>8대 제국</button>
       <button type="button" data-page="factions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="3"/><path d="M3 21v-3a5 5 0 0 1 5-5h8a5 5 0 0 1 5 5v3M12 10v11M6 21h12"/></svg>세력 기밀록</button>
       <button type="button" data-page="figures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 21h16M6 21V7l6-4 6 4v14M9 11h6M9 15h6"/></svg>인물 열람</button>
+      <button type="button" data-page="corruption"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/><path d="m17 3 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg>정복 전망</button>
     </nav>
-    <div class="topnav-status"><span class="top-status"><i class="led"></i> 왕성 문서 열람</span><button type="button" id="afterToggle" class="command-seal" aria-pressed="false" aria-controls="page-nations page-factions">정복 이후</button><span id="topTitle" class="topnav-current" aria-live="polite">마왕군 최고 전략회의실</span></div>
+    <div class="topnav-status"><span class="top-status"><i class="led"></i> 왕성 문서 열람</span><span id="topTitle" class="topnav-current" aria-live="polite">마왕군 최고 전략회의실</span></div>
   </header>
   <div class="main">
     <main class="content">
@@ -1605,6 +1587,14 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
   <p class="fac-bottom-note" id="factionSeasonText">동부대륙 8개 국가의 제도, 군사, 권력 구조에 대한 전략적 분석.</p>
 </section>
       <section class="page" id="page-figures"><div class="page-head cin-figures-head" data-image-slot="figuresHeader" data-image-fallback="councilDemonRealm"><div class="eyebrow">HIGH-VALUE PERSONNEL</div><h1 class="hero-title">인물 <span>열람</span></h1><p class="hero-desc">동부대륙 8개국의 핵심 인물 24명과 서브 조연 24명, 마왕군 직속 간부 7인을 소개합니다. 핵심 인물을 선택하면 전신 포스터와 상세 기록을 열람할 수 있습니다.</p></div><div class="archive-grid" id="figureCards"></div><p class="section-explain" id="figureSeasonText">핵심 인물은 상세 열람이 가능하며, 기타 주요 인물은 목록에서 확인할 수 있습니다.</p></section>
+<section class="page" id="page-corruption">
+<header class="forecast-heading"><div class="forecast-mast"><span>EMPIRE OF ECLIPSE</span><span>CONFIDENTIAL · 006</span></div><div class="forecast-sigil" aria-hidden="true">☾</div><div class="eyebrow">IMPERIAL WAR COUNCIL · INTELLIGENCE</div><h1 class="hero-title">마왕군 <span>정복 전망 보고서</span></h1><p>마왕 직속 간부의 사전 분석 · 동부대륙 3개 종족권</p></header>
+<div class="forecast-races" id="forecastRaces" aria-label="진영 선택"></div>
+<section class="forecast-brief" id="forecastBrief" aria-label="세라피나의 보고서"></section>
+<section class="forecast-chapter" aria-labelledby="resourceTitle"><div class="forecast-sectionhead"><small>CHAPTER 01 / STRATEGIC RESOURCE</small><h2 id="resourceTitle">확보 가능한 특수 자원</h2></div><div id="awakenedResources" class="awakened-resources"></div></section>
+<section class="forecast-chapter" aria-labelledby="awakenedTitle"><div class="forecast-sectionhead"><small>CHAPTER 02 / PERSONNEL PROJECTION</small><h2 id="awakenedTitle">핵심 인물 변화 예상도</h2></div><div class="corruption-picker" id="corruptionPicker" aria-label="국가 선택"></div><div class="corruption-grid" id="corruptionGrid"></div></section>
+<p class="forecast-disclaimer">※ 본 보고서는 정복 이전의 예상 분석입니다. 실제 변화와 활용 방향은 마왕의 결정에 따릅니다.</p>
+</section>
 <footer class="page-footer"><span>EMPIRE OF ECLIPSE · EASTERN WAR COUNCIL</span><span><b>마왕군 최고 사령부</b> / 인가된 지휘관 전용</span></footer>
     </main>
   </div>
@@ -1630,9 +1620,9 @@ body.after-archive .embedded-conquest .ac-card{min-width:0}
     <div class="figure-profile-content">
       <div class="figure-profile-kicker">HIGH-VALUE PERSONNEL · IMPERIAL INTELLIGENCE</div>
       <h2 id="figureProfileName"></h2><p id="figureProfileRole"></p><p id="figureProfileCountry"></p>
-      <dl class="figure-profile-data" id="figureProfileData" hidden></dl>
-      <div id="figureProfileSections"></div>
       <div class="figure-poster-description" id="figurePosterDescription" hidden></div>
+      <div id="figureStateTabs" hidden aria-label="인물 형태 선택"><button type="button" id="figureStateNormal" aria-pressed="true">정상</button><button type="button" id="figureStateAfter" aria-pressed="false">타락</button></div><section id="figureChangeRecord" hidden><h3>타락 형태 · 변화 참고</h3><p id="figureChangeText"></p><small>기존 상세 기록은 정상 상태 기준입니다. 이후 소속과 직책은 미확정입니다.</small></section><dl class="figure-profile-data" id="figureProfileData" hidden></dl>
+      <div id="figureProfileSections"></div>
       <div id="figureProfilePending">상세 인물 기록 등록 예정</div>
       <img id="posterSceneLayer" class="poster-scene-layer" alt="캐릭터 추가 일러스트" hidden>
       <div class="figure-profile-nav"><button type="button" id="figurePrev">← 이전 인물</button><span id="figureProfilePosition" class="tiny muted"></span><button type="button" id="figureNext">다음 인물 →</button></div>
@@ -1672,10 +1662,13 @@ const IMAGE_URLS = {
   "continentMapBackground": "images/continent/eastern-map.webp",
   "nationsHeader": "images/council/middle-world.webp",
   "factionsHeader": "images/council/demon-army.webp",
-  "figuresHeader": "images/council/demon-realm.webp",
+  "figuresHeader": "images/people/archive-background.webp",
   "archiveHeader": "",
+  "demonFiguresHeader": "images/people/demon/command-background.webp",
+  "demonFigureBackgrounds": {},
   "countries": {
     "luminus": {
+      "figureBackground": "images/people/luminus/luminus-background.webp",
       "card": "images/continent/luminus.webp",
       "culture": "images/nations/luminus/culture.webp",
       "factionHero": "images/factions/luminus/hero.webp",
@@ -1696,6 +1689,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "astria": {
+      "figureBackground": "images/people/astria/astria-background.webp",
       "card": "images/continent/astria.webp",
       "culture": "images/nations/astria/culture.webp",
       "factionHero": "images/factions/astria/hero.webp",
@@ -1716,6 +1710,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "etheria": {
+      "figureBackground": "",
       "card": "images/continent/etheria.webp",
       "culture": "images/nations/etheria/culture.webp",
       "factionHero": "images/factions/etheria/hero.webp",
@@ -1736,6 +1731,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "silvarion": {
+      "figureBackground": "images/people/silvarion/silvarion-background.webp",
       "card": "images/continent/silvarion.webp",
       "culture": "images/nations/silvarion/culture.webp",
       "factionHero": "images/factions/silvarion/hero.webp",
@@ -1756,6 +1752,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "selenia": {
+      "figureBackground": "images/people/selenia/selenia-background.webp",
       "card": "images/continent/selenia.webp",
       "culture": "images/nations/selenia/culture.webp",
       "factionHero": "images/factions/selenia/hero.webp",
@@ -1776,6 +1773,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "verdia": {
+      "figureBackground": "images/people/verdia/verdia-background.webp",
       "card": "images/continent/verdia.webp",
       "culture": "images/nations/verdia/culture.webp",
       "factionHero": "images/factions/verdia/hero.webp",
@@ -1796,6 +1794,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "azulon": {
+      "figureBackground": "images/people/azulon/azulon-background.webp",
       "card": "images/continent/azulon.webp",
       "culture": "images/nations/azulon/culture.webp",
       "factionHero": "images/factions/azulon/hero.webp",
@@ -1816,6 +1815,7 @@ const IMAGE_URLS = {
       "factionAfter": ""
     },
     "frijia": {
+      "figureBackground": "images/people/frijia/frijia-background.webp",
       "card": "images/continent/frijia.webp",
       "culture": "images/nations/frijia/culture.webp",
       "factionHero": "images/factions/frijia/hero.webp",
@@ -1871,6 +1871,83 @@ const IMAGE_URLS = {
 // scene=포스터 아래 추가 장면 / english, quote, description=선택 입력
 // 개인 background/ornament 미등록 시 국가 공통 posterBackground/posterOrnament 사용.
 const FIGURE_DETAILS = {
+  "세라피나": {
+    "image": "images/people/demon/seraphina-portrait.webp",
+    "age": "267세",
+    "gender": "여성",
+    "race": "타락천사",
+    "height": "168cm",
+    "affiliation": "황성 이클립스",
+    "title": "비서",
+    "personality": "냉담하고 사무적인 완벽주의자. 조용하고 정중한 비서형 화법.",
+    "history": "마왕이 사라진 뒤 100년간 황성 이클립스를 홀로 지켰다."
+  },
+  "베아트리스": {
+    "image": "images/people/demon/beatrice-portrait.webp",
+    "age": "350세",
+    "gender": "여성",
+    "race": "고위 순혈 마족",
+    "height": "163cm",
+    "affiliation": "중앙 영지 생텀",
+    "title": "섭정 여제·전속 메이드장",
+    "personality": "권위적이고 자존심 강한 완벽주의자. 우아한 존댓말과 비꼼.",
+    "history": "마왕의 귀환을 기다리다 생텀을 보존하기 위해 스스로 여제에 올랐다."
+  },
+  "스칼렛": {
+    "image": "images/people/demon/scarlet-portrait.webp",
+    "age": "250세",
+    "gender": "여성",
+    "race": "적룡",
+    "height": "184cm",
+    "affiliation": "서부 영지 발할라",
+    "title": "서부의 전쟁신",
+    "personality": "호전적이고 직선적이며 힘과 정면승부를 숭배한다.",
+    "history": "과거 직속 기사이자 광전사. 마왕이 사라진 뒤 서부로 떠났다."
+  },
+  "네메시스": {
+    "image": "images/people/demon/nemesis-portrait.webp",
+    "age": "650세",
+    "gender": "여성",
+    "race": "흑룡",
+    "height": "",
+    "affiliation": "마왕군 직속 간부",
+    "title": "파멸의 고룡",
+    "personality": "",
+    "history": ""
+  },
+  "릴리스": {
+    "image": "images/people/demon/lilith-portrait.webp",
+    "age": "350세",
+    "gender": "여성",
+    "race": "서큐버스",
+    "height": "168cm",
+    "affiliation": "남부 영지 엘리시움",
+    "title": "남부의 여왕·총희",
+    "personality": "자존심 높고 여유로우며 장난을 즐긴다. 나른한 말투.",
+    "history": "마왕을 잃은 뒤 남부로 떠나 여왕으로 군림한다."
+  },
+  "모르가나": {
+    "image": "images/people/demon/morgana-portrait.webp",
+    "age": "400세",
+    "gender": "여성",
+    "race": "하이 다크엘프",
+    "height": "167cm",
+    "affiliation": "동부 영지",
+    "title": "동부의 대마도사",
+    "personality": "논리와 연구를 중시하는 까칠한 천재 연구자. 당황하면 말이 꼬인다.",
+    "history": "과거 궁정 마법사. 생존과 마력 보존을 위해 동부 영맥을 장악했다."
+  },
+  "백련": {
+    "image": "images/people/demon/baekryeon-portrait.webp",
+    "age": "400대 초반",
+    "gender": "여성",
+    "race": "설원 구미호",
+    "height": "152cm",
+    "affiliation": "북부 영지",
+    "title": "북부의 대상인·재무관",
+    "personality": "돈과 보물, 안락함을 좋아하는 현실적인 대상인. 느릿하고 무심한 존댓말.",
+    "history": "과거 수석 재무관. 마왕에게 보물을 바치기 위해 재화를 모으다 대상인이 되었다."
+  },
   "셀레스티아": {
     "image": "images/people/luminus/celestia-before.webp",
     "background": "",
@@ -1881,7 +1958,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "루미나스 신앙의 정점에 선 명문가 출신 대성녀. 자애로운 성직자의 모습을 지키지만, 고결한 평판 뒤에는 남들에게 드러내지 않는 내면의 번뇌가 있다.",
     "age": "24세",
     "gender": "여성",
     "race": "인간",
@@ -1900,7 +1977,8 @@ const FIGURE_DETAILS = {
     "extra": "",
     "clothing": "공식: 순백 금실 하이넥 제복·금관\n일상: 오프숄더 드레스",
     "weakness": "본명과 번뇌의 폭로, 평판",
-    "realName": "세레나"
+    "realName": "세레나",
+    "summary": "루미나스 신앙의 정점에 선 명문가 출신 대성녀."
   },
   "발레리아": {
     "image": "images/people/luminus/valeria-before.webp",
@@ -1912,7 +1990,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "조국과 부하를 위해 헌신하는 루미나스 성기사단장. 절도 있는 군인의 언행과 강한 책임감을 지녔으며, 뛰어난 상대와의 승부를 동경한다.",
     "age": "27세",
     "gender": "여성",
     "race": "인간",
@@ -1930,7 +2008,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 백금 판금 성갑·검은 보디슈트·베일\n일상: 제복 셔츠",
-    "weakness": "맹목적인 희생정신"
+    "weakness": "맹목적인 희생정신",
+    "summary": "조국과 부하를 위해 헌신하는 루미나스 성기사단장."
   },
   "엘레오노라": {
     "image": "images/people/luminus/eleonora-before.webp",
@@ -1942,7 +2021,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "천 년 역사를 지닌 모계 대귀족의 당주이자 귀족원 의장. 혈통과 가문의 명예를 중시하며, 강한 선민의식과 고압적인 귀족의 태도를 드러낸다.",
     "age": "30세",
     "gender": "여성",
     "race": "인간",
@@ -1960,7 +2039,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 흑진홍 벨벳 드레스·오페라 장갑·부채\n일상: 실크 로브",
-    "weakness": "자존심, 혈통의 명예"
+    "weakness": "자존심, 혈통의 명예",
+    "summary": "천 년 역사를 지닌 모계 대귀족의 당주이자 귀족원 의장."
   },
   "이리나": {
     "image": "images/people/astria/irina-before.webp",
@@ -1972,7 +2052,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "냉철한 야심과 품위를 겸비한 아스트리아 제1황녀. 정교한 계산과 날카로운 언변이 특징이지만, 사적인 감정과 예측하지 못한 상황에는 서툰 면이 있다.",
     "age": "22세",
     "gender": "여성",
     "race": "인간",
@@ -1991,7 +2071,8 @@ const FIGURE_DETAILS = {
     "extra": "",
     "clothing": "공식: 순백 황금 드레스·티아라\n일상: 버건디 실크 드레스",
     "weakness": "완벽한 평판, 주도권 상실, 계산 밖의 상황",
-    "displayName": "이리나 폰 아스트리아"
+    "displayName": "이리나 폰 아스트리아",
+    "summary": "냉철한 야심과 품위를 겸비한 아스트리아 제1황녀."
   },
   "레오나": {
     "image": "images/people/astria/leona-before.webp",
@@ -2003,7 +2084,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "가문의 후광이 아닌 자신의 실력으로 정점에 오른 성휘기사단장. 담백한 무인의 태도를 지니며 강자와의 정면 승부, 실력에 대한 인정을 갈망한다.",
     "age": "25세",
     "gender": "여성",
     "race": "인간",
@@ -2021,7 +2102,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 은빛 판금 경갑·별빛 망토\n일상: 감색 군복",
-    "weakness": "정면 승부의 패배"
+    "weakness": "정면 승부의 패배",
+    "summary": "가문의 후광이 아닌 자신의 실력으로 정점에 오른 성휘기사단장."
   },
   "세실리아": {
     "image": "images/people/astria/cecilia-before.webp",
@@ -2033,7 +2115,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "사치와 권위를 당연하게 여기는 아스트리아 대귀족 영애. 나긋하지만 앙칼진 말투를 사용하며, 온실에서 자란 탓에 세상 물정에는 어둡다.",
     "age": "20세",
     "gender": "여성",
     "race": "인간",
@@ -2051,7 +2133,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 진분홍 공주 드레스·양산\n일상: 연분홍 라운지 드레스",
-    "weakness": "현실 감각 부족, 허술한 자존심"
+    "weakness": "현실 감각 부족, 허술한 자존심",
+    "summary": "사치와 권위를 당연하게 여기는 아스트리아 대귀족 영애."
   },
   "에밀리아": {
     "image": "images/people/etheria/emilia-before.webp",
@@ -2063,7 +2146,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "마력의 우위를 신봉하는 에테리아의 대마법사 군주. 품위 있는 언행 속에 오만함을 드러내며, 마법 능력을 기준으로 세상을 바라본다.",
     "age": "35세",
     "gender": "여성",
     "race": "인간",
@@ -2081,7 +2164,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 군청 오프숄더 예복·왕관\n일상: 라벤더 실크 로브",
-    "weakness": "마력 봉인, 마기 역류"
+    "weakness": "마력 봉인, 마기 역류",
+    "summary": "마력의 우위를 신봉하는 에테리아의 대마법사 군주."
   },
   "이졸데": {
     "image": "images/people/etheria/isolde-before.webp",
@@ -2093,7 +2177,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "지성과 완벽한 통제를 중시하는 성운의 대마탑주. 절제된 언행과 냉정한 논리로 상대를 평가하며, 마법과 지식을 무엇보다 중시한다.",
     "age": "29세",
     "gender": "여성",
     "race": "인간",
@@ -2111,7 +2195,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 청록 마법 예복·롱 로브\n일상: 실크 셔츠·마도구 벨트",
-    "weakness": "완벽한 통제에 대한 집착, 통제 상실"
+    "weakness": "완벽한 통제에 대한 집착, 통제 상실",
+    "summary": "지성과 완벽한 통제를 중시하는 성운의 대마탑주."
   },
   "클로에": {
     "image": "images/people/etheria/chloe-before.webp",
@@ -2123,7 +2208,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "뛰어난 재능을 자랑하는 왕립 대마법학원의 수석 생도. 발랄하고 맹랑한 태도로 어른들에게도 거리낌 없이 도발하지만 실전 경험은 부족하다.",
     "age": "20세",
     "gender": "여성",
     "race": "인간",
@@ -2141,7 +2226,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 학원 제복·케이프·니삭스\n일상: 원피스 로브",
-    "weakness": "실전 경험 부족, 허세"
+    "weakness": "실전 경험 부족, 허세",
+    "summary": "뛰어난 재능을 자랑하는 왕립 대마법학원의 수석 생도."
   },
   "아우렐리아": {
     "image": "images/people/silvarion/aurelia-before.webp",
@@ -2153,7 +2239,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "실바리온 천공 제국을 다스리는 하이엘프 여제. 자애롭고 우아한 언행 뒤에 장명종의 우월의식과 단명종에 대한 냉혹한 시선을 감추고 있다.",
     "age": "175세",
     "gender": "여성",
     "race": "하이엘프",
@@ -2171,7 +2257,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백 황금 예복·월계관\n일상: 여신풍 드레스",
-    "weakness": "위선적 평판"
+    "weakness": "위선적 평판",
+    "summary": "실바리온 천공 제국을 다스리는 하이엘프 여제."
   },
   "루시엘": {
     "image": "images/people/silvarion/luciel-before.webp",
@@ -2183,7 +2270,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "비전 마법에 뛰어난 실바리온 궁정 대마법사. 냉소적이고 지적인 성격으로, 자신의 비순혈 출신을 숨기며 제국의 순혈주의에 환멸을 느낀다.",
     "age": "145세",
     "gender": "여성",
     "race": "하이엘프 계열",
@@ -2201,7 +2288,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 궁정 마도 예복·팔찌\n일상: 셔츠·옆트임 스커트",
-    "weakness": "짧은 귀 콤플렉스, 비순혈에 대한 편견"
+    "weakness": "짧은 귀 콤플렉스, 비순혈에 대한 편견",
+    "summary": "비전 마법에 뛰어난 실바리온 궁정 대마법사."
   },
   "엘리시아": {
     "image": "images/people/silvarion/elysia-before.webp",
@@ -2213,7 +2301,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "엄격한 귀족 교육을 받고 자란 원로원의 순혈 영애. 고풍스러운 귀족 말투와 높은 자존심을 지녔지만 악의가 없고 세속의 경험이 부족하다.",
     "age": "105세",
     "gender": "여성",
     "race": "하이엘프",
@@ -2231,7 +2319,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 화려한 궁정 드레스\n일상: 연보라 랩 드레스",
-    "weakness": "순진함, 세속 경험 부족"
+    "weakness": "순진함, 세속 경험 부족",
+    "summary": "엄격한 귀족 교육을 받고 자란 원로원의 순혈 영애."
   },
   "아르테미아": {
     "image": "images/people/selenia/artemia-before.webp",
@@ -2243,7 +2332,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "월광 신앙과 신도들을 지키는 셀레니아의 대여사제. 따뜻하고 자애로운 말투를 쓰며, 무녀와 신도에 대한 책임감이 깊다.",
     "age": "165세",
     "gender": "여성",
     "race": "엘프",
@@ -2261,7 +2350,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백·은빛 대성복·초승달 성관·면사포\n일상: 실크 정결복",
-    "weakness": "신도를 향한 책임감, 영적 감응망"
+    "weakness": "신도를 향한 책임감, 영적 감응망",
+    "summary": "월광 신앙과 신도들을 지키는 셀레니아의 대여사제."
   },
   "미리엘": {
     "image": "images/people/selenia/miriel-before.webp",
@@ -2273,7 +2363,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "월광의 가르침을 따르는 순수한 수석 무녀. 공손하고 배움에 열심이며 영적 감응도가 높지만, 성역 바깥의 세속에는 익숙하지 않다.",
     "age": "95세",
     "gender": "여성",
     "race": "엘프",
@@ -2291,7 +2381,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 홀터넥 무녀복·흰 스타킹\n일상: 실크 원피스",
-    "weakness": "세속에 대한 무지, 높은 영적 감응도"
+    "weakness": "세속에 대한 무지, 높은 영적 감응도",
+    "summary": "월광의 가르침을 따르는 순수한 수석 무녀."
   },
   "카엘라": {
     "image": "images/people/selenia/kaela-before.webp",
@@ -2303,7 +2394,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "무패의 자부심을 지닌 셀레니아 은월 수호대장. 냉철한 현실주의자로 신국의 안일함을 경계하며, 휘하 대원들의 안전을 중요하게 여긴다.",
     "age": "130세",
     "gender": "여성",
     "race": "엘프",
@@ -2321,7 +2412,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 칠흑·은빛 홀터넥 전투복·롱부츠\n일상: 남색 실크 로브",
-    "weakness": "대원들의 안전, 패배"
+    "weakness": "대원들의 안전, 패배",
+    "summary": "무패의 자부심을 지닌 셀레니아 은월 수호대장."
   },
   "실피아": {
     "image": "images/people/verdia/silpia-before.webp",
@@ -2333,7 +2425,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "세계수와 숲을 지키는 베르디아 우드엘프의 여왕. 고풍스럽고 단호한 언행을 지녔으며, 숲에 대한 깊은 책임감과 오랜 고독을 안고 있다.",
     "age": "135세",
     "gender": "여성",
     "race": "우드엘프",
@@ -2351,7 +2443,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백·녹빛 오프숄더 예복·화관\n일상: 연두 실크 원피스",
-    "weakness": "숲의 파괴 위협, 오랜 고독"
+    "weakness": "숲의 파괴 위협, 오랜 고독",
+    "summary": "세계수와 숲을 지키는 베르디아 우드엘프의 여왕."
   },
   "리아나": {
     "image": "images/people/verdia/riana-before.webp",
@@ -2363,7 +2456,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "자연과 드루이드 전통을 수호하는 베르디아의 대드루이드. 제자들을 지도하는 엄격한 원칙주의자로, 외부 세력과의 교류에 강경한 입장을 지닌다.",
     "age": "125세",
     "gender": "여성",
     "race": "우드엘프",
@@ -2381,7 +2474,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 이끼색 옆트임 로브\n일상: 린넨 원피스",
-    "weakness": "쇄국 원칙에 대한 집착"
+    "weakness": "쇄국 원칙에 대한 집착",
+    "summary": "자연과 드루이드 전통을 수호하는 베르디아의 대드루이드."
   },
   "세레나": {
     "image": "images/people/verdia/serena-before.webp",
@@ -2393,7 +2487,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "원시 정령과 함께하는 베르디아의 정령사. 꾸밈없는 직설적인 말투와 강한 의리를 지녔으며, 정령들의 안전을 무엇보다 중요하게 여긴다.",
     "age": "110세",
     "gender": "여성",
     "race": "우드엘프",
@@ -2411,7 +2505,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 가죽·잎사귀 원시복\n일상: 연녹색 판초",
-    "weakness": "정령들의 안전"
+    "weakness": "정령들의 안전",
+    "summary": "원시 정령과 함께하는 베르디아의 정령사."
   },
   "아줄리아": {
     "image": "images/people/azulon/azulia-before.webp",
@@ -2423,7 +2518,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "압도적인 힘을 중시하는 아줄론의 청룡 여황제. 나른하면서도 위엄 있는 언행을 지니며, 강자와의 정면 승부와 힘에 높은 가치를 둔다.",
     "age": "420세",
     "gender": "여성",
     "race": "청룡 용인",
@@ -2441,7 +2536,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 트임 용포·용 비녀\n일상: 연청 가운",
-    "weakness": "정면 승부의 패배, 강자에 대한 동경"
+    "weakness": "정면 승부의 패배, 강자에 대한 동경",
+    "summary": "압도적인 힘을 중시하는 아줄론의 청룡 여황제."
   },
   "밀레아": {
     "image": "images/people/azulon/milea-before.webp",
@@ -2453,7 +2549,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "수인 신전을 이끄는 온화한 대무녀장. 느릿하고 포근한 말투를 지닌 대모 같은 인물로, 어린 무녀들의 안위를 중요하게 여긴다.",
     "age": "32세",
     "gender": "여성",
     "race": "젖소 수인",
@@ -2471,7 +2567,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 대무녀 예복·황금 방울\n일상: 면 원피스",
-    "weakness": "무녀들을 향한 헌신과 모성애"
+    "weakness": "무녀들을 향한 헌신과 모성애",
+    "summary": "수인 신전을 이끄는 온화한 대무녀장."
   },
   "울리카": {
     "image": "images/people/azulon/ulrika-before.webp",
@@ -2483,7 +2580,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "부하와 마을을 지키는 아줄론 수인 지상 전사단장. 시원시원하고 단호한 말투를 사용하는 의리파로, 공동체를 향한 책임감이 강하다.",
     "age": "28세",
     "gender": "여성",
     "race": "늑대 수인",
@@ -2501,7 +2598,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 가죽 경갑·회색 모피 망토\n일상: 무명 셔츠",
-    "weakness": "부하와 마을의 안전"
+    "weakness": "부하와 마을의 안전",
+    "summary": "부하와 마을을 지키는 아줄론 수인 지상 전사단장."
   },
   "프리지아": {
     "image": "images/people/frijia/frijia-before.webp",
@@ -2513,7 +2611,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "백룡 왕국의 여왕이자 백성들의 신앙적 구심점. 묵직하고 자애로운 고풍스러운 언행을 지녔으며, 백성을 친자식처럼 품는다.",
     "age": "670세",
     "gender": "여성",
     "race": "백룡 용인",
@@ -2531,7 +2629,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 순백 황금 성의·성관\n일상: 실크 가운",
-    "weakness": "백성에 대한 모성애, 신앙의 붕괴"
+    "weakness": "백성에 대한 모성애, 신앙의 붕괴",
+    "summary": "백룡 왕국의 여왕이자 백성들의 신앙적 구심점."
   },
   "설화": {
     "image": "images/people/frijia/seolhwa-before.webp",
@@ -2543,7 +2642,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "백룡 여왕을 보좌하는 수석 백여우 무녀이자 총무 비서. 우아한 언행과 완벽주의적 성향을 지녔으며, 여왕과 무녀들에 대한 책임감이 깊다.",
     "age": "45세",
     "gender": "여성",
     "race": "백여우 수인",
@@ -2561,7 +2660,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 무녀 비서복·장갑\n일상: 비단 가운",
-    "weakness": "여왕과 무녀들에 대한 책임감, 신앙의 변화"
+    "weakness": "여왕과 무녀들에 대한 책임감, 신앙의 변화",
+    "summary": "백룡 여왕을 보좌하는 수석 백여우 무녀이자 총무 비서."
   },
   "미엘": {
     "image": "images/people/frijia/miel-before.webp",
@@ -2573,7 +2673,7 @@ const FIGURE_DETAILS = {
     "scene": "",
     "english": "",
     "quote": "",
-    "description": "",
+    "description": "성룡 대성전의 명랑한 토끼 수인 수석 시녀. 겁이 많고 허술한 면도 있지만, 동료 시녀들을 지키기 위해 직접 나설 만큼 책임감이 있다.",
     "age": "20세",
     "gender": "여성",
     "race": "토끼 수인",
@@ -2591,7 +2691,8 @@ const FIGURE_DETAILS = {
     "dislikes": "",
     "extra": "",
     "clothing": "공식: 레이스 시녀복·무릎양말\n일상: 면 원피스",
-    "weakness": "겁이 많음, 동료 시녀의 안전"
+    "weakness": "겁이 많음, 동료 시녀의 안전",
+    "summary": "성룡 대성전의 명랑한 토끼 수인 수석 시녀."
   }
 };
 // 서브 조연 24인 및 마왕군 직속 간부 7인. 배열 항목 추가·삭제 가능.
@@ -2603,21 +2704,24 @@ const SUPPORTING_FIGURES = {
       "age": "29세",
       "role": "이단심문관장",
       "image": "images/people/luminus/justina-portrait.webp",
-      "summary": ""
+      "summary": "남성을 이단 취급하는 냉혹한 광신도. 가학적인 심문을 즐기며 고압적인 하대체를 쓴다.",
+      "appearance": "짙은 백금발 올림머리와 회색 눈, 검은 레이스 베일과 흑백 심문관 제복."
     },
     {
       "name": "노엘",
       "age": "19세",
       "role": "대성녀 전속 수습 수녀",
       "image": "images/people/luminus/noel-portrait.webp",
-      "summary": ""
+      "summary": "셀레스티아를 진심으로 존경하며 보필하는 성실한 수습 수녀. 겁이 많고 마음이 여리며 공손한 존댓말을 쓴다.",
+      "appearance": "연금발 단발과 맑은 벽안, 순백 수녀복과 흰 베일."
     },
     {
       "name": "디아나",
       "age": "26세",
       "role": "성기사단 부단장",
       "image": "images/people/luminus/diana-portrait.webp",
-      "summary": ""
+      "summary": "발레리아를 동경하는 강직하고 다혈질인 전투 수녀. 여성 우위에 대한 자부심이 강하며 거친 어조로 호령한다.",
+      "appearance": "붉은빛 금발 묶음머리와 호박안, 백금 경갑과 검은 보디슈트."
     }
   ],
   "astria": [
@@ -2626,21 +2730,24 @@ const SUPPORTING_FIGURES = {
       "age": "41세",
       "role": "제국 황후",
       "image": "images/people/astria/adelaide-portrait.webp",
-      "summary": ""
+      "summary": "황제의 무관심과 파벌 암투 속에서 딸 이리나를 지켜 온 황후. 우아하고 기품 있는 존댓말을 쓴다.",
+      "appearance": "칠흑색 올림머리와 진홍빛 눈, 흑금 자수 궁정 드레스와 왕관."
     },
     {
       "name": "카밀라",
       "age": "28세",
       "role": "제1황녀 전속 시녀장",
       "image": "images/people/astria/camilla-portrait.webp",
-      "summary": ""
+      "summary": "이리나의 비밀과 허당스러운 면까지 알고 보좌하는 유능하고 엄격한 시녀장. 차분하고 빈틈없는 극존칭을 쓴다.",
+      "appearance": "은갈색 올림머리와 녹안, 흑백 메이드복과 흰 앞치마."
     },
     {
       "name": "로잘린",
       "age": "20세",
       "role": "후작가 영애",
       "image": "images/people/astria/rosalyn-portrait.webp",
-      "summary": ""
+      "summary": "세실리아의 사교계 절친이자 추종자. 함께 타인을 깎아내리며 앙칼진 귀족 하대체를 쓴다.",
+      "appearance": "금발 트윈테일 웨이브와 벽안, 하늘색 프릴 드레스와 부채."
     }
   ],
   "etheria": [
@@ -2649,21 +2756,24 @@ const SUPPORTING_FIGURES = {
       "age": "27세",
       "role": "왕립 수석 연금술사",
       "image": "images/people/etheria/veronica-portrait.webp",
-      "summary": ""
+      "summary": "비윤리적인 생체 실험에 몰두하는 왕립 연금술사. 타인을 실험체로 바라보며 능글맞은 반말과 하대체를 섞어 쓴다.",
+      "appearance": "연보라색 묶음머리와 자안, 흰 연구 가운과 검은 코르셋."
     },
     {
       "name": "클라우디아",
       "age": "38세",
       "role": "왕립 대마법학원장",
       "image": "images/people/etheria/claudia-portrait.webp",
-      "summary": ""
+      "summary": "클로에를 비롯한 영재들을 통솔하는 엄격한 학원장. 규율과 체면을 중시하며 차가운 훈계조의 존댓말을 쓴다.",
+      "appearance": "짙은 갈색 올림머리와 회안, 안경과 남색 학원장 예복."
     },
     {
       "name": "리디아",
       "age": "26세",
       "role": "왕실 근위 마법사단장",
       "image": "images/people/etheria/lydia-portrait.webp",
-      "summary": ""
+      "summary": "에밀리아를 호위하는 냉철하고 자부심 강한 전투 마법사. 마법 방벽과 원거리 화력을 중시하며 단호하게 말한다.",
+      "appearance": "은청색 긴 포니테일과 벽안, 은빛 장식의 감색 전투 제복과 망토."
     }
   ],
   "silvarion": [
@@ -2672,21 +2782,24 @@ const SUPPORTING_FIGURES = {
       "age": "190세",
       "role": "원로원 수석 의장",
       "image": "images/people/silvarion/lavinia-portrait.webp",
-      "summary": ""
+      "summary": "경직된 순혈주의의 정점에 선 원로원 의장. 비순혈인 루시엘과 단명종을 멸시하며 오만하고 날 선 하대체를 쓴다.",
+      "appearance": "은백색 올림머리와 황금안, 긴 뾰족귀와 진보라색 은실 자수 예복."
     },
     {
       "name": "엘라라",
       "age": "160세",
       "role": "천공궁 전속 시녀장",
       "image": "images/people/silvarion/elara-portrait.webp",
-      "summary": ""
+      "summary": "아우렐리아를 가까이에서 보좌하며 궁중 예절을 총괄한다. 엄격한 완벽주의자로 극존칭을 쓴다.",
+      "appearance": "연녹색 장발을 땋아 올린 머리와 비취안, 긴 뾰족귀와 순백·은빛 시녀장 제복."
     },
     {
       "name": "셀레네",
       "age": "120세",
       "role": "영원의 온천 고위 정령술사",
       "image": "images/people/silvarion/selene-portrait.webp",
-      "summary": ""
+      "summary": "영원의 온천 정원에서 정령과 교감하며 속세와 단절돼 살아온 정령술사. 호기심이 많고 나른하며 몽환적인 말투를 쓴다.",
+      "appearance": "연하늘빛 긴 머리와 은안, 긴 뾰족귀와 순백 정령사 의식복."
     }
   ],
   "selenia": [
@@ -2695,21 +2808,24 @@ const SUPPORTING_FIGURES = {
       "age": "125세",
       "role": "대여사제 전속 수석 시녀",
       "image": "images/people/selenia/linnea-portrait.webp",
-      "summary": ""
+      "summary": "아르테미아의 정결 의식과 제례를 도맡는 충직하고 단아한 시녀. 주인의 안위를 우선하며 조용한 극존칭을 쓴다.",
+      "appearance": "연은발을 땋아 내린 장발과 청보라안, 긴 뾰족귀와 순백·은빛 실크 성의."
     },
     {
       "name": "아스트라",
       "age": "175세",
       "role": "고위 점성 신탁관",
       "image": "images/people/selenia/astra-portrait.webp",
-      "summary": ""
+      "summary": "별의 신탁과 월광 첨탑 결계를 총괄하는 고위 사제. 별자리로 운명을 판단하며 고풍스럽고 나른한 경어체를 쓴다.",
+      "appearance": "깊은 남색 장발과 금안, 긴 뾰족귀와 별자리 자수 점성술사 성의."
     },
     {
       "name": "이리스",
       "age": "115세",
       "role": "성향 목욕탕 수석 조향사",
       "image": "images/people/selenia/iris-portrait.webp",
-      "summary": ""
+      "summary": "거울 호수 성향 목욕탕과 몽환초 공방을 관리하는 조향사. 나른하고 독특한 성격으로 나긋하고 느릿한 존댓말을 쓴다.",
+      "appearance": "연보라빛 은발 웨이브와 자안, 긴 뾰족귀와 연보라 실크 정결복."
     }
   ],
   "verdia": [
@@ -2718,21 +2834,24 @@ const SUPPORTING_FIGURES = {
       "age": "130세",
       "role": "정찰대 여궁수장",
       "image": "images/people/verdia/ariel-portrait.webp",
-      "summary": ""
+      "summary": "백발백중의 궁술과 숲속 게릴라전에 자부심을 품은 호탕한 여전사. 외부인을 사냥감처럼 대하며 직설적으로 말한다.",
+      "appearance": "적갈색 포니테일과 녹안, 구릿빛 피부와 긴 뾰족귀, 가죽·나뭇잎 정찰복."
     },
     {
       "name": "엘린",
       "age": "100세",
       "role": "세계수 수석 무녀",
       "image": "images/people/verdia/elin-portrait.webp",
-      "summary": ""
+      "summary": "실피아 여왕을 가까이에서 보좌하며 세계수를 돌보는 순수한 무녀. 맑고 공손한 존댓말을 쓴다.",
+      "appearance": "연금발을 땋아 내린 머리와 연녹안, 긴 뾰족귀와 순백·연두색 무녀복."
     },
     {
       "name": "티아나",
       "age": "115세",
       "role": "천연 이끼 온천 관리관",
       "image": "images/people/verdia/tiana-portrait.webp",
-      "summary": ""
+      "summary": "천연 이끼 온천과 세계수 과실주 양조를 맡는 밝고 다정한 관리관. 손님을 살갑게 챙기며 나긋한 존댓말을 쓴다.",
+      "appearance": "갈색 웨이브 묶음머리와 호박안, 긴 뾰족귀와 잎사귀·린넨 온천복."
     }
   ],
   "azulon": [
@@ -2741,21 +2860,24 @@ const SUPPORTING_FIGURES = {
       "age": "310세",
       "role": "청옥 신궁 수석 용혈 귀족·청룡",
       "image": "images/people/azulon/octavia-portrait.webp",
-      "summary": ""
+      "summary": "아줄리아를 보좌하는 청룡 귀족. 산 아래 수인을 하등 종족으로 여기는 오만한 성격이며 고압적인 하대체를 쓴다.",
+      "appearance": "남청색 올림머리와 황금 용안, 청옥 뿔과 비늘 꼬리, 은실 자수 용포."
     },
     {
       "name": "네라",
       "age": "24세",
       "role": "수인 정찰대장·흑표범 수인",
       "image": "images/people/azulon/nera-portrait.webp",
-      "summary": ""
+      "summary": "울리카와 함께 지상을 지키는 자유분방한 정찰대장. 상대를 시험하듯 도발하며 능글맞고 거침없는 반말을 쓴다.",
+      "appearance": "흑발 단발과 호박안, 구릿빛 피부와 흑표범 귀·꼬리, 검은 가죽 정찰복."
     },
     {
       "name": "에이라",
       "age": "23세",
       "role": "창공 전령장·흰매 수인",
       "image": "images/people/azulon/eira-portrait.webp",
-      "summary": ""
+      "summary": "창공 산 정상과 산기슭을 오가며 아줄리아의 명을 전한다. 자부심이 강하고 꼿꼿하며 절도 있는 존댓말을 쓴다.",
+      "appearance": "순백 깃털이 섞인 은백색 숏컷과 금안, 흰매 날개와 흰·청색 전령복."
     }
   ],
   "frijia": [
@@ -2764,21 +2886,24 @@ const SUPPORTING_FIGURES = {
       "age": "340세",
       "role": "성룡 대성전 고룡 여사제·백룡",
       "image": "images/people/frijia/ophelia-portrait.webp",
-      "summary": ""
+      "summary": "프리지아의 제례와 신탁 기록을 보좌하며 고룡의 권위를 수호한다. 엄격하고 경건하며 정중하고 서늘한 경어체를 쓴다.",
+      "appearance": "은백색 올림머리와 백금 용안, 순백 고룡 뿔과 꼬리, 금실 자수 의전복과 안경."
     },
     {
       "name": "메리벨",
       "age": "21세",
       "role": "순백의 무녀 수도원 수습 무녀·양 수인",
       "image": "images/people/frijia/maribel-portrait.webp",
-      "summary": ""
+      "summary": "느긋하고 나른한 순둥이 양 수인. 누구에게나 의심 없이 고개를 끄덕이며 느릿하고 부드러운 존댓말을 쓴다.",
+      "appearance": "순백 곱슬 단발과 연금안, 둥글게 말린 양 뿔과 양 귀, 순백 수습 무녀복."
     },
     {
       "name": "로제타",
       "age": "26세",
       "role": "성전 기사단장·백랑 수인",
       "image": "images/people/frijia/rosetta-portrait.webp",
-      "summary": ""
+      "summary": "프리지아를 살아 있는 신으로 섬기며 죽음도 두려워하지 않는 충성파. 절도 있고 단호한 기사 경어체를 쓴다.",
+      "appearance": "순백 포니테일과 은안, 흰 늑대 귀와 백랑 꼬리, 순백·은빛 성전 경갑과 망토."
     }
   ],
   "demon": [
@@ -2786,49 +2911,49 @@ const SUPPORTING_FIGURES = {
       "name": "세라피나",
       "age": "267세",
       "role": "타락천사·비서",
-      "image": "",
+      "image": "images/people/demon/seraphina-portrait.webp",
       "summary": ""
     },
     {
       "name": "베아트리스",
       "age": "350세",
       "role": "마족·메이드장",
-      "image": "",
+      "image": "images/people/demon/beatrice-portrait.webp",
       "summary": ""
     },
     {
       "name": "스칼렛",
       "age": "250세",
       "role": "적룡·광전사",
-      "image": "",
+      "image": "images/people/demon/scarlet-portrait.webp",
       "summary": ""
     },
     {
       "name": "네메시스",
       "age": "650세",
       "role": "흑룡·파멸의 고룡",
-      "image": "",
+      "image": "images/people/demon/nemesis-portrait.webp",
       "summary": ""
     },
     {
       "name": "릴리스",
       "age": "350세",
       "role": "서큐버스·총희",
-      "image": "",
+      "image": "images/people/demon/lilith-portrait.webp",
       "summary": ""
     },
     {
       "name": "모르가나",
       "age": "400세",
       "role": "다크엘프·대마도사",
-      "image": "",
+      "image": "images/people/demon/morgana-portrait.webp",
       "summary": ""
     },
     {
       "name": "백련",
       "age": "400세",
       "role": "구미호·재무관",
-      "image": "",
+      "image": "images/people/demon/baekryeon-portrait.webp",
       "summary": ""
     }
   ]
@@ -3014,7 +3139,7 @@ function renderFrijiaRecord(root){root.innerHTML=`<div class="lr lr-frijia">
 <article class="lr-place" data-image-slot="countries.frijia.landmarks.4"><span class="lr-kicker">04 / WHITE MONASTERY</span><h4>순백의 무녀 수도원</h4><p>수인 무녀들이 성룡 신앙과 제례의 전통을 익히는 수도원.</p></article>
 </div></section></div>`;applyImageSlots(root);}
 
-function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return; if(conquestMode){activeFaction=activeChronicle;renderConquestDetail(root,activeChronicle,'nations');return;}
+function renderChronicleDetail(){const n=NATIONS[activeChronicle],root=$('chronicleDetail');if(!root||!n)return;
 if(n.id==='luminus'){renderLuminusRecord(root);return;}
 if(n.id==='astria'){renderAstriaRecord(root);return;}
 if(n.id==='etheria'){renderEtheriaRecord(root);return;}
@@ -3079,7 +3204,7 @@ const FACTION_ROLE_VISUAL={
  frijia:[[['landmarks.1','culture'],'백룡 여왕 궁정 · 고룡 귀족'],[['landmarks.4','culture'],'백여우 무녀단 · 순백의 무녀 수도원'],[['culture','landmarks.4'],'성룡 대성전 · 시녀단'],[['factionArmy','culture'],'수인 성전 기사단']]
 };
 function renderFactionDetail(){
- const n=NATIONS[activeFaction],sec=$('factionDetail');if(!n||!sec)return; if(conquestMode){activeChronicle=activeFaction;renderConquestDetail(sec,activeFaction,'factions');document.querySelectorAll('#factionCards [data-faction]').forEach(b=>{const on=Number(b.dataset.faction)===activeFaction;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});return;}
+ const n=NATIONS[activeFaction],sec=$('factionDetail');if(!n||!sec)return;
  const fileNo=String(activeFaction+1).padStart(2,'0'), groups=n.faction.split(' / ').map(v=>v.trim()).filter(Boolean).concat(n.id==='frijia'?['수인 시녀단']:[]), isLum=n.id==='luminus', isAstria=n.id==='astria', isEtheria=n.id==='etheria', isSilvarion=n.id==='silvarion', isSelenia=n.id==='selenia', isVerdia=n.id==='verdia', isAzulon=n.id==='azulon', isFrijia=n.id==='frijia';
  const slot=(...keys)=>keys.map(k=>lookupImageSlot('countries.'+n.id+'.'+k)).find(Boolean)||'';
  const img=(keys,alt)=>`<img class="fd-photo" src="${ESCAPE(slot(...keys))}" alt="${ESCAPE(alt)}" decoding="async">`;
@@ -3120,7 +3245,7 @@ $('factionQuickClose').onclick=()=>$('factionQuickDialog').close();
 $('factionQuickDialog').addEventListener('click',e=>{if(e.target===$('factionQuickDialog'))$('factionQuickDialog').close()});
 $('factionQuickDialog').addEventListener('close',()=>document.body.classList.remove('figure-dialog-open'));
 let activeFigure=[0,0];
-function openFigurePoster(i,j){
+function openFigurePoster(i,j,state="normal"){
  const n=NATIONS[i];if(!n)return;
  const entry=n.leaders.split(' · ')[j];if(!entry)return;
  const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim();
@@ -3135,6 +3260,12 @@ function openFigurePoster(i,j){
  }
  $('figurePosterName').classList.toggle('has-english',!$('figurePosterEnglish').hidden);
  activeFigure=[i,j];
+ const variant=PERSONNEL_VARIANTS[n.id]?.[name],isAfter=state==='after'&&!!variant?.image;
+ $('figureStateTabs').hidden=true;
+ $('figureStateNormal').setAttribute('aria-pressed',String(!isAfter));$('figureStateAfter').setAttribute('aria-pressed',String(isAfter));
+ $('figureStateNormal').onclick=()=>openFigurePoster(i,j,'normal');$('figureStateAfter').onclick=()=>openFigurePoster(i,j,'after');
+ $('figureChangeRecord').hidden=true;$('figureChangeText').textContent='';
+
  $('figureProfileName').textContent=(profile.displayName||name)+(profile.english?' / '+profile.english:'');
  $('figureProfileRole').textContent=role;
  $('figureProfileCountry').textContent=n.name+' · '+n.kind;
@@ -3149,8 +3280,8 @@ function openFigurePoster(i,j){
  const all=NATIONS.flatMap((nation,ni)=>nation.leaders.split(' · ').map((_,nj)=>[ni,nj]));
  const index=all.findIndex(([ni,nj])=>ni===i&&nj===j);
  $('figureProfilePosition').textContent=String(index+1).padStart(2,'0')+' / '+String(all.length).padStart(2,'0');
- $('figurePrev').onclick=()=>openFigurePoster(...all[(index-1+all.length)%all.length]);
- $('figureNext').onclick=()=>openFigurePoster(...all[(index+1)%all.length]);
+ $('figurePrev').onclick=()=>openFigurePoster(...all[(index-1+all.length)%all.length],state);
+ $('figureNext').onclick=()=>openFigurePoster(...all[(index+1)%all.length],state);
 
  const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
  const art=$('figureDialog').querySelector('.figure-poster');
@@ -3166,9 +3297,62 @@ function openFigurePoster(i,j){
  layer('posterOrnamentLayer',[profile.ornament,lookupImageSlot(nationKey+'posterOrnament')],'custom-ornament');
  layer('posterForegroundLayer',[profile.foreground]);
  layer('posterTitleLayer',[profile.titleArt],'custom-title');
- layer('posterCompleteLayer',[profile.completePoster],'custom-complete');
+ layer('posterCompleteLayer',isAfter?[]:[profile.completePoster],'custom-complete');
  layer('posterBrandLayer',[lookupImageSlot('posterBrand'),lookupImageSlot('siteLogo')],'custom-brand');
  layer('posterEmblemLayer',[lookupImageSlot(nationKey+'emblem')],'custom-emblem');
+ layer('posterSceneLayer',[profile.scene]);
+ const full=String(isAfter?variant.image:profile.image||'').trim(),thumb=lookupImageSlot('people.'+name),urls=[...new Set((isAfter?[full]:[full,thumb]).filter(valid))];
+ img.hidden=true;empty.hidden=false;img.onload=null;img.onerror=null;img.removeAttribute('src');img.alt=name+' 일러스트';art.classList.remove('has-full-art');
+ let pos=0;function loadArt(){if(pos>=urls.length){img.hidden=true;empty.hidden=false;return}img.src=urls[pos++]}
+ img.onload=()=>{img.hidden=false;empty.hidden=true;art.classList.toggle('has-full-art',valid(full)&&img.getAttribute('src')===full)};img.onerror=()=>{art.classList.remove('has-full-art');loadArt()};if(urls.length)loadArt();
+ if(!dialog.open){document.body.classList.add('figure-dialog-open');dialog.showModal()}
+}
+function openDemonPoster(index){
+ $('figureStateTabs').hidden=true;$('figureChangeRecord').hidden=true;
+ const roster=SUPPORTING_FIGURES.demon||[];
+ const entry=roster[index];if(!entry)return;
+ const name=entry.name||'',role=entry.role||'직속 간부';
+ const profile=FIGURE_DETAILS[name]||{},dialog=$('figureDialog'),img=$('figurePosterImage'),empty=$('figurePosterEmpty');
+ dialog.style.setProperty('--poster-accent','#6c5d86');
+ $('figurePosterName').textContent=profile.displayName||name;$('figurePosterRole').textContent=role;
+ $('figurePosterCountry').textContent='마왕군 직속 간부';$('figurePosterIcon').textContent='♛';$('figurePosterEmblem').textContent='♛';
+ $('figurePosterMeta').textContent='마왕군 최고 사령부 · DIRECT COMMAND';
+ $('figurePosterSerial').textContent='COMMAND / '+String(index+1).padStart(2,'0');
+ for(const [id,key] of [['figurePosterEnglish','english'],['figurePosterQuote','quote'],['figurePosterDescription','description']]){
+  const el=$(id),value=String(profile[key]||'').trim();el.textContent=value;el.hidden=!value;
+ }
+ $('figurePosterName').classList.toggle('has-english',!$('figurePosterEnglish').hidden);
+ $('figureProfileName').textContent=(profile.displayName||name)+(profile.english?' / '+profile.english:'');
+ $('figureProfileRole').textContent=role;
+ $('figureProfileCountry').textContent='마왕군 직속 간부 · 최고 사령부';
+ const basic=[['realName','본명'],['age','나이'],['gender','성별'],['race','종족'],['height','신장'],['weight','체중'],['birthday','생일'],['affiliation','소속'],['title','칭호']];
+ const sections=[['appearance','외형 및 특징'],['clothing','공식·일상 복장'],['personality','성격 및 말투'],['abilities','능력 및 특기'],['history','배경 및 개인 서사'],['relationships','인물 관계'],['likes','선호하는 것'],['dislikes','싫어하는 것'],['weakness','취약점'],['extra','기타 설정']];
+ const filled=([key])=>String(profile[key]??'').trim()!=='';
+ const basics=basic.filter(filled),details=sections.filter(filled);
+ $('figureProfileData').innerHTML=basics.map(([key,label])=>`<div><dt>${label}</dt><dd>${ESCAPE(profile[key])}</dd></div>`).join('');
+ $('figureProfileData').hidden=!basics.length;
+ $('figureProfileSections').innerHTML=details.map(([key,label])=>`<section class="figure-profile-section"><h3>${label}</h3><p>${ESCAPE(profile[key])}</p></section>`).join('');
+ $('figureProfilePending').hidden=!!(basics.length||details.length||String(profile.description||'').trim());
+ $('figureProfilePosition').textContent=String(index+1).padStart(2,'0')+' / '+String(roster.length).padStart(2,'0');
+ $('figurePrev').onclick=()=>openDemonPoster((index-1+roster.length)%roster.length);
+ $('figureNext').onclick=()=>openDemonPoster((index+1)%roster.length);
+
+ const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
+ const art=$('figureDialog').querySelector('.figure-poster');
+ function layer(id, candidates, cls){
+   const el=$(id);el.onload=null;el.onerror=null;el.hidden=true;el.removeAttribute('src');if(cls)art.classList.remove(cls);
+   const list=[...new Set(candidates.filter(valid).map(u=>u.trim()))];let next=0;
+   el.onload=()=>{el.hidden=false;if(cls)art.classList.add(cls)};
+   el.onerror=()=>{if(next<list.length)el.src=list[next++];else{el.hidden=true;if(cls)art.classList.remove(cls)}};
+   if(list.length)el.src=list[next++];
+ }
+ layer('posterBackgroundLayer',[],'custom-background');
+ layer('posterOrnamentLayer',[profile.ornament],'custom-ornament');
+ layer('posterForegroundLayer',[profile.foreground]);
+ layer('posterTitleLayer',[profile.titleArt],'custom-title');
+ layer('posterCompleteLayer',[profile.completePoster],'custom-complete');
+ layer('posterBrandLayer',[lookupImageSlot('posterBrand'),lookupImageSlot('siteLogo')],'custom-brand');
+ layer('posterEmblemLayer',[],'custom-emblem');
  layer('posterSceneLayer',[profile.scene]);
  const full=String(profile.image||'').trim(),thumb=lookupImageSlot('people.'+name),urls=[...new Set([full,thumb].filter(valid))];
  img.hidden=true;empty.hidden=false;img.onload=null;img.onerror=null;img.removeAttribute('src');img.alt=name+' 일러스트';art.classList.remove('has-full-art');
@@ -3183,97 +3367,159 @@ $('figureDialog').addEventListener('close',()=>document.body.classList.remove('f
 function renderSupporting(n){
  const people=SUPPORTING_FIGURES[n.id]||[];
  if(!people.length)return '';
- return `<section class="figure-secondary"><header class="figure-secondary-head"><strong>${n.id==='demon'?'직속 간부':'기타 주요 인물'}</strong><small>${n.id==='demon'?'DIRECT COMMAND':'SUPPORTING CAST'} · ${String(people.length).padStart(2,'0')}</small></header><div class="figure-secondary-grid">${people.map((p,j)=>`<article class="figure-secondary-card${p.name?'':' is-empty'}"><div class="figure-secondary-photo media-slot" data-support-image="${n.id}:${j}"><span class="slot-await">SUB ${String(j+1).padStart(2,'0')}</span></div><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small>${p.summary?`<p>${ESCAPE(p.summary)}</p>`:''}</article>`).join('')}</div></section>`;
+ return `<section class="figure-secondary"><header class="figure-secondary-head"><strong>${n.id==='demon'?'직속 간부':'기타 주요 인물'}</strong><small>${n.id==='demon'?'DIRECT COMMAND':'SUPPORTING CAST'} · ${String(people.length).padStart(2,'0')}</small></header><div class="figure-secondary-grid">${people.map((p,j)=>`<article class="figure-secondary-card${p.name?'':' is-empty'}">${n.id==='demon'?`<div class="demon-personal-background" data-image-slot="demonFigureBackgrounds.${ESCAPE(p.name)}" aria-hidden="true"></div>`:''}<div class="figure-secondary-photo media-slot" data-support-image="${n.id}:${j}"><span class="slot-await">SUB ${String(j+1).padStart(2,'0')}</span></div><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE([p.age,p.role||'직위 미등록'].filter(Boolean).join(' · '))}</small>${p.summary?`<p>${ESCAPE(p.summary)}</p>`:''}${p.appearance?`<p class="support-appearance"><strong>외형</strong> ${ESCAPE(p.appearance)}</p>`:''}</article>`).join('')}</div></section>`;
+}
+function renderDemonCommandPortraits(){
+ const people=SUPPORTING_FIGURES.demon||[];
+ if(!people.length)return '';
+ return `<div class="figure-portraits demon-command-portraits">${people.map((p,j)=>`<article class="figure-person demon-display-card"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(p.name||'')}"><span class="slot-await">DIRECT ${String(j+1).padStart(2,'0')}</span></span><b>${ESCAPE(p.name||'인물 미등록')}</b><small>${ESCAPE(p.role||'직위 미등록')}</small></article>`).join('')}</div>`;
 }
 function applySupportingImages(root){root.querySelectorAll('[data-support-image]').forEach(el=>{const [country,index]=el.dataset.supportImage.split(':');const url=String(SUPPORTING_FIGURES[country]?.[Number(index)]?.image||'').trim();if(/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(url)){el.style.setProperty('--uploaded-image','url('+JSON.stringify(url)+')');el.classList.add('has-image')}})}
 function renderFactionsAndFigures(){const factions=$('factionCards');if(factions){factions.innerHTML=NATIONS.map((n,i)=>`<button class="fac-select" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero" style="--fac-color:${FACTION_COLORS[n.id]}" type="button" data-faction="${i}" aria-pressed="false"><span class="fs-num">${String(i+1).padStart(2,'0')}</span><span class="fs-icon asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span><span class="fs-text"><strong>${ESCAPE(n.short)}</strong><small>${ESCAPE(n.kind)}</small></span></button>`).join('');applyImageSlots(factions);factions.querySelectorAll('[data-faction]').forEach(b=>b.onclick=()=>{activeFaction=Number(b.dataset.faction);renderFactionDetail()});renderFactionDetail()}
-const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderSupporting({id:'demon'})}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.card" data-image-fallback="countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)})}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
-const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'인물 열람'};
-function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];updateConquestUI();if(conquestMode){if(page==='nations')renderNationSlots();if(page==='factions')renderFactionDetail();}}
+const figures=$('figureCards');if(figures){figures.innerHTML=`<article class="archive-country figure-group demon-command-group" data-image-slot="demonFiguresHeader" data-image-fallback="councilDemonRealm"><small>FACTION 00 · DEMON ARMY</small><h3>마왕군 직속 간부</h3><p class="section-explain">100년 전부터 마왕을 섬겨 온 최측근 7인.</p>${renderDemonCommandPortraits()}</article>`+NATIONS.map((n,i)=>`<article class="archive-country figure-group" data-image-slot="countries.${n.id}.figureBackground" data-image-fallback="countries.${n.id}.card|countries.${n.id}.hero"><small>핵심 인물 ${String(n.leaders.split(' · ').length).padStart(2,'0')} · ${ESCAPE(n.short)}</small><h3><span class="figure-group-emblem asset-symbol" data-image-slot="countries.${n.id}.emblem" aria-hidden="true">${ESCAPE(n.icon)}</span>${ESCAPE(n.name)}</h3><div class="figure-portraits">${n.leaders.split(' · ').map((p,j)=>{const name=p.split(' ').slice(-1)[0];return `<button class="figure-person" type="button" data-figure-person="${i}:${j}" aria-haspopup="dialog" aria-label="${ESCAPE(name)} 상세 보기"><span class="figure-portrait media-slot" data-image-slot="people.${ESCAPE(name)}"><span class="slot-await">PORTRAIT 0${j+1}</span></span><b>${ESCAPE(FIGURE_DETAILS[name]?.displayName||name)}</b><small>${ESCAPE(p.slice(0,p.length-name.length).trim())}</small><span class="figure-card-intro">${ESCAPE(FIGURE_DETAILS[name]?.summary||'')}</span></button>`}).join('')}</div>${renderSupporting(n)}<button class="figure-map-link" type="button" data-figure="${i}">동부대륙에서 이 국가 확인 ↗</button></article>`).join('');applyImageSlots(figures);applySupportingImages(figures);figures.querySelectorAll('[data-figure-person]').forEach(b=>b.onclick=()=>{const [i,j]=b.dataset.figurePerson.split(':').map(Number);openFigurePoster(i,j)});figures.querySelectorAll('[data-demon-person]').forEach(b=>b.onclick=()=>openDemonPoster(Number(b.dataset.demonPerson)))}document.querySelectorAll('[data-figure]').forEach(b=>b.onclick=()=>{selectedIndex=Number(b.dataset.figure);showPage('continent');renderMaps();renderIntel()})} 
+const PAGE_NAMES={command:'마왕군 최고 전략회의실',continent:'동부대륙 전략 지도',nations:'8대 제국',factions:'세력 기밀록',figures:'인물 열람',corruption:'정복 전망 보고서'};
+function showPage(page){if(!PAGE_NAMES[page])return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('#sideNav button').forEach(btn=>{let active=btn.dataset.page===page;btn.classList.toggle('active',active);active?btn.setAttribute('aria-current','page'):btn.removeAttribute('aria-current')});$('topTitle').textContent=PAGE_NAMES[page];if(page==='corruption')renderCorruptionArchive();}
 
 
-// 정복 전후 공통 모드. 두 기존 메뉴에서만 상세 콘텐츠를 교체한다.
-const AFTER_DATA={"luminus": ["빛의 성도, 새로운 깃발 아래", "교황청과 귀족원의 통치 질서를 제국 행정 체계로 재편하고 성도의 치유 시설과 결계망을 관리한다.", "성기사단 → 타락한 발키리", "신성 결계·치유 지원", "여신의 대성당", "제국의 치유·정화 연구 거점", "귀족원 대의사당", "서부 행정 및 영지 조정 기관", "회복 및 신성 마법 연구"], "astria": ["황금의 황도, 일식의 중심으로", "황실의 행정 기반과 대귀족의 교역망을 재편하여 대륙 중앙의 물류와 경제를 연결한다.", "성휘기사단 → 흑휘 기사단", "기사 전력·원정 보급", "황금의 황궁", "중앙 영토의 행정 거점", "황도 대극장", "제국 문화 및 사교 시설", "교역·보급·정예 기사 전력"], "etheria": ["성운의 마탑, 새로운 마법의 시대", "왕실과 마탑의 연구 체계를 개편하여 기존 마도공학과 전이진을 제국의 연구·수송 체계와 연결한다.", "왕립 마법 군단 → 암흑 마법 군단", "마도병기·전이 지원", "성운의 대마탑", "흑마법 및 마도공학 연구 기지", "왕립 대마법학원", "마법 연구와 전문 인력 교육", "마법 기술·연금술·전이망"], "silvarion": ["천공의 궁정, 일식의 비전", "여제 궁정과 원로원의 권한을 재조정하고 부유섬과 고대 비전 기술을 제국의 기반으로 편입한다.", "은빛 마법 여기사단 → 타락 비전 기사단", "공간 마법·천공 결계", "여제의 천공궁", "천공 영토의 행정 중심", "황립 비전 마법원", "비전 마법·영구 마법 부여 연구", "차원문·비전 기술·공중 거점"], "selenia": ["달빛 성역, 일식의 밤", "신탁 중심의 통치 질서를 재편하고 감응망과 치유 성역을 새로운 관리 체계에 연결한다.", "은월 수호대 → 암월 특수부대", "감응망·환영 결계", "달빛 대성소", "월광 마법 및 성역 관리", "거울 호수", "회복과 휴양을 위한 성역", "점성·환영·치유 전력"], "verdia": ["세계수 아래, 새로운 질서", "세계수와 숲의 생태계를 보전하면서 왕실과 드루이드 조직, 정령 네트워크의 운용 체계를 재편한다.", "수해 정찰대 → 제국 정령 척후 전력", "궁수·자연 마법", "세계수의 심장부", "생명력과 자연 마력 연구 거점", "드루이드 성소", "약초·정령술 및 숲 관리", "세계수 영약·생명력·정찰"], "azulon": ["창공 산, 일식의 용기", "청룡 황실과 수인 부족의 관계를 새로운 행정 질서로 재편하고 기상 조절과 목축·공중 수송을 연결한다.", "창공 용기병단 → 제국 공중 전력", "뇌전 마법·수인 지상 전력", "청옥 신궁", "창공 산과 기상 조절 관리", "수인 신전", "부족 교류 및 지역 행정 거점", "공중 전력·기상 조절·보급"], "frijia": ["백석 성봉, 일식의 성룡", "백룡 왕실과 수인 신앙 공동체의 통치 구조를 재편하고 성봉의 용력 및 용천을 제국의 회복 기반으로 관리한다.", "수인 성전 기사단 → 암흑 성전 기사단", "백룡 결전 전력·용언 마법", "성룡 대성전", "고룡 용력과 성봉의 행정 거점", "용천 목욕탕", "용천 기반 회복 시설", "생명력·재생력·고룡 결전 전력"]};
-const AFTER_ART=Object.fromEntries(NATIONS.map(n=>[n.id,{hero:'',nationHero:'',landscape:'',culture:'',capital:'',governance:'',army:'',site1:'',site2:''}])); // 신규 정복 이후 일러스트 슬롯
-const AFTER_RESOURCES={human:{name:'타락 성수',en:'CORRUPTED HOLY WATER',desc:'마기가 농축된 특수 마력액. 마족의 상처와 피로 회복, 고급 연금술 재료로 활용된다.',art:'',shape:'potion'},elf:{name:'음마정석',en:'CRIMSON MANA CRYSTAL',desc:'고순도 마력이 응축된 투명한 진홍빛 결정. 최고급 마정석 화폐, 차원문 및 결계 유지, 마법 증폭과 마도구 제작에 활용된다.',art:'',shape:'crystal'},beast:{name:'마력 성유',en:'MANA ELIXIR',desc:'고농도 마력을 함유한 유백색 특수 영약. 등급에 따라 영양 공급, 마력 회복, 치명상 치유에 활용된다.',art:'',shape:'elixir'}};
-// 핵심 인물 정복 이후 등록용 슬롯: 각 국가 3명, 총 24명. 원본 인물 도감과 독립 관리.
-const AFTER_PERSONNEL=Object.fromEntries(NATIONS.map(n=>[n.id,Object.fromEntries(n.leaders.split(' · ').map(entry=>[entry.split(' ').slice(-1)[0],{image:'',record:''}]))]));
-// 루미나스 핵심 인물 비교 이미지 등록
-AFTER_PERSONNEL.luminus["셀레스티아"].image = "images/people/luminus/celestia-after.webp";
-AFTER_PERSONNEL.luminus["발레리아"].image = "images/people/luminus/valeria-after.webp";
-AFTER_PERSONNEL.luminus["엘레오노라"].image = "images/people/luminus/eleonora-after.webp";
-// 아스트리아 핵심 인물 비교 이미지 등록
-AFTER_PERSONNEL.astria["이리나"].image = "images/people/astria/irina-after.webp";
-AFTER_PERSONNEL.astria["레오나"].image = "images/people/astria/leona-after.webp";
-AFTER_PERSONNEL.astria["세실리아"].image = "images/people/astria/cecilia-after.webp";
-AFTER_PERSONNEL.etheria["에밀리아"].image = "images/people/etheria/emilia-after.webp";
-AFTER_PERSONNEL.etheria["이졸데"].image = "images/people/etheria/isolde-after.webp";
-AFTER_PERSONNEL.etheria["클로에"].image = "images/people/etheria/chloe-after.webp";
-AFTER_PERSONNEL.silvarion["아우렐리아"].image = "images/people/silvarion/aurelia-after.webp";
-AFTER_PERSONNEL.silvarion["루시엘"].image = "images/people/silvarion/luciel-after.webp";
-AFTER_PERSONNEL.silvarion["엘리시아"].image = "images/people/silvarion/elysia-after.webp";
-AFTER_PERSONNEL.selenia["미리엘"].image = "images/people/selenia/miriel-after.webp";
-AFTER_PERSONNEL.selenia["카엘라"].image = "images/people/selenia/kaela-after.webp";
-AFTER_PERSONNEL.selenia["아르테미아"].image = "images/people/selenia/artemia-after.webp";
-AFTER_PERSONNEL.verdia["실피아"].image = "images/people/verdia/silpia-after.webp";
-AFTER_PERSONNEL.verdia["리아나"].image = "images/people/verdia/riana-after.webp";
-AFTER_PERSONNEL.verdia["세레나"].image = "images/people/verdia/serena-after.webp";
-AFTER_PERSONNEL.azulon["아줄리아"].image = "images/people/azulon/azulia-after.webp";
-AFTER_PERSONNEL.azulon["밀레아"].image = "images/people/azulon/milea-after.webp";
-AFTER_PERSONNEL.azulon["울리카"].image = "images/people/azulon/ulrika-after.webp";
-AFTER_PERSONNEL.frijia["프리지아"].image = "images/people/frijia/frijia-after.webp";
-AFTER_PERSONNEL.frijia["설화"].image = "images/people/frijia/seolhwa-after.webp";
-AFTER_PERSONNEL.frijia["미엘"].image = "images/people/frijia/miel-after.webp";
-function renderAfterPersonnel(n){
- const valid=u=>typeof u==='string'&&/^(https?:\/\/|images\/|\.\/images\/|data:image\/)/i.test(u.trim());
- const portrait=(url,label)=>`<figure><div class="ac-personnel-empty"><b aria-hidden="true">◇</b><span>일러스트 등록 예정</span></div>${valid(url)?`<img src="${ESCAPE(url)}" alt="${ESCAPE(label)}" loading="lazy" onerror="this.hidden=true">`:''}<figcaption>${ESCAPE(label)}</figcaption></figure>`;
- return n.leaders.split(' · ').map((entry,j)=>{const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim(),p=FIGURE_DETAILS[name]||{},after=AFTER_PERSONNEL[n.id][name],before=p.image||lookupImageSlot('people.'+name);return `<article class="ac-personnel-card"><header><small>PERSONNEL / ${String(j+1).padStart(2,'0')}</small><h4>${ESCAPE(p.displayName||name)}</h4><p>${ESCAPE(role)}</p></header><div class="ac-personnel-pair">${portrait(before,'정복 이전')}${portrait(after.image,'정복 이후')}</div><div class="ac-personnel-record"><small>CHANGE RECORD / 변화 기록</small><p>${ESCAPE(after.record||'세부 기록 등록 예정')}</p><button type="button" data-after-person="${j}">기존 인물 상세 열람 ↗</button></div></article>`}).join('');
+// 인물 변화 전용 기록. 국가 운영·소속·직책은 플레이어가 결정합니다.
+const PERSONNEL_VARIANTS = {
+  "luminus": {
+    "셀레스티아": {
+      "image": "images/people/luminus/celestia-after.webp",
+      "record": ""
+    },
+    "발레리아": {
+      "image": "images/people/luminus/valeria-after.webp",
+      "record": ""
+    },
+    "엘레오노라": {
+      "image": "images/people/luminus/eleonora-after.webp",
+      "record": ""
+    }
+  },
+  "astria": {
+    "이리나": {
+      "image": "images/people/astria/irina-after.webp",
+      "record": ""
+    },
+    "레오나": {
+      "image": "images/people/astria/leona-after.webp",
+      "record": ""
+    },
+    "세실리아": {
+      "image": "images/people/astria/cecilia-after.webp",
+      "record": ""
+    }
+  },
+  "etheria": {
+    "에밀리아": {
+      "image": "images/people/etheria/emilia-after.webp",
+      "record": ""
+    },
+    "이졸데": {
+      "image": "images/people/etheria/isolde-after.webp",
+      "record": ""
+    },
+    "클로에": {
+      "image": "images/people/etheria/chloe-after.webp",
+      "record": ""
+    }
+  },
+  "silvarion": {
+    "아우렐리아": {
+      "image": "images/people/silvarion/aurelia-after.webp",
+      "record": ""
+    },
+    "루시엘": {
+      "image": "images/people/silvarion/luciel-after.webp",
+      "record": ""
+    },
+    "엘리시아": {
+      "image": "images/people/silvarion/elysia-after.webp",
+      "record": ""
+    }
+  },
+  "selenia": {
+    "미리엘": {
+      "image": "images/people/selenia/miriel-after.webp",
+      "record": ""
+    },
+    "카엘라": {
+      "image": "images/people/selenia/kaela-after.webp",
+      "record": ""
+    },
+    "아르테미아": {
+      "image": "images/people/selenia/artemia-after.webp",
+      "record": ""
+    }
+  },
+  "verdia": {
+    "실피아": {
+      "image": "images/people/verdia/silpia-after.webp",
+      "record": ""
+    },
+    "리아나": {
+      "image": "images/people/verdia/riana-after.webp",
+      "record": ""
+    },
+    "세레나": {
+      "image": "images/people/verdia/serena-after.webp",
+      "record": ""
+    }
+  },
+  "azulon": {
+    "아줄리아": {
+      "image": "images/people/azulon/azulia-after.webp",
+      "record": ""
+    },
+    "밀레아": {
+      "image": "images/people/azulon/milea-after.webp",
+      "record": ""
+    },
+    "울리카": {
+      "image": "images/people/azulon/ulrika-after.webp",
+      "record": ""
+    }
+  },
+  "frijia": {
+    "프리지아": {
+      "image": "images/people/frijia/frijia-after.webp",
+      "record": ""
+    },
+    "설화": {
+      "image": "images/people/frijia/seolhwa-after.webp",
+      "record": ""
+    },
+    "미엘": {
+      "image": "images/people/frijia/miel-after.webp",
+      "record": ""
+    }
+  }
+};
+const VARIANT_TRAITS={luminus:'인간의 마기 각성 · 생명력 및 신체 강화',astria:'인간의 마기 각성 · 생명력 및 신체 강화',etheria:'인간의 마기 각성 · 생명력 및 마력 변화',silvarion:'하이엘프의 마력 각성 · 비전 마법 변화',selenia:'월광 엘프의 영력 각성 · 감응 능력 변화',verdia:'우드엘프의 자연 마력 각성 · 생명력 변화'};
+const variantNote=(n,v)=>v.record||VARIANT_TRAITS[n.id]||'타락 형태의 외형 비교 기록 · 세부 능력 변화 미등록';
+const AWAKENED_RESOURCES=[{"race": "인간", "name": "타락 성수", "en": "CORRUPTED HOLY WATER", "desc": "마기가 농축된 특수 마력액.", "uses": "마족의 상처 및 피로 회복 · 고급 연금술 재료", "shape": "potion"}, {"race": "엘프", "name": "음마정석", "en": "CRIMSON MANA CRYSTAL", "desc": "고순도 마력이 응축된 투명한 진홍빛 결정.", "uses": "마정석 화폐 · 차원문 및 결계 유지 · 마법 증폭 · 마도구 제작", "shape": "crystal"}, {"race": "용인·수인", "name": "마력 성유", "en": "MANA ELIXIR", "desc": "고농도 마력을 함유한 유백색 특수 영약.", "uses": "영양 공급 · 마력 회복 · 등급에 따른 치명상 치유", "shape": "elixir"}];
+function awakenedGraphic(shape){return shape==='crystal'?`<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M45 4 79 31 70 80 45 105 17 80 10 31Z" fill="#a93351" stroke="#f4b5c4" stroke-width="2"/><path d="M45 4 45 105 10 31 79 31 17 80 70 80Z" fill="none" stroke="#f6b6cc" opacity=".65"/><path d="m45 4 16 27-16 45-15-45Z" fill="#f1a0aa" opacity=".6"/></svg>`:`<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M32 8h26v10H32z" fill="#bda180"/><path d="M35 18h20v24c0 9 25 16 25 36 0 21-16 27-35 27S10 99 10 78c0-20 25-27 25-36Z" fill="${shape==='elixir'?'#e6ded3':'#a53651'}" stroke="#f3d6c8" stroke-width="2"/><path d="M18 73Q45 62 72 73M30 23h30" fill="none" stroke="#f3d6c8" stroke-width="2"/><path d="M25 77v8q0 8 11 11" fill="none" stroke="#fff" opacity=".6" stroke-width="3"/></svg>`}
+const FORECAST_GROUPS=[
+ {id:'human',label:'인간 진영',en:'HUMAN',range:[0,1,2],title:'인간 진영 정복 전망',report:'마왕님, 인간 진영의 신성력과 마법공학을 마계의 기술에 접목한다면 새로운 전략 자원을 확보할 가능성이 있습니다. 각국의 회복 마법과 연금술 기반도 주목할 만합니다.',art:'images/forecast/human.webp',resource:'images/forecast/holy-water.webp'},
+ {id:'elf',label:'엘프 진영',en:'ELF',range:[3,4,5],title:'엘프 진영 정복 전망',report:'마왕님, 장명종 엘프의 높은 마력 순도는 중요한 연구 대상입니다. 고순도 마정석을 확보할 수 있다면 일식의 차원문과 고위 마법 체계를 강화할 수 있을 것으로 판단됩니다.',art:'images/forecast/elf.webp',resource:'images/forecast/mana-crystal.webp'},
+ {id:'beast',label:'용인·수인 진영',en:'DRAGON & BEAST',range:[6,7],title:'용인·수인 진영 정복 전망',report:'마왕님, 용인과 수인 진영은 강인한 생명력과 고유 마력을 지니고 있습니다. 이를 바탕으로 한 특수 영약은 원정군의 회복과 전력 유지에 도움이 될 것으로 보입니다.',art:'images/forecast/dragon-beast.webp',resource:'images/forecast/mana-elixir.webp'}
+];
+let variantCountry=0, forecastRace=0;
+function forecastImage(path,alt){return `<img src="${ESCAPE(path)}" alt="${ESCAPE(alt)}" loading="lazy" onerror="this.hidden=true">`}
+function forecastSymbol(){return `<svg viewBox="0 0 100 120" aria-hidden="true"><path d="M50 4 88 22V66Q88 92 50 115 12 92 12 66V22Z" fill="none" stroke="#b99c79" stroke-width="1.4"/><path d="M50 19 70 44 50 80 30 44Z" fill="none" stroke="#b99c79"/><circle cx="50" cy="54" r="27" fill="none" stroke="#8d7263" stroke-dasharray="2 5"/><path d="M50 9V19M50 85V107M18 54H28M72 54H82" stroke="#b99c79"/></svg>`}
+function renderCorruptionArchive(){
+ const g=FORECAST_GROUPS[forecastRace],n=NATIONS[variantCountry],r=AWAKENED_RESOURCES[forecastRace];
+ $('forecastRaces').innerHTML=FORECAST_GROUPS.map((t,i)=>`<button type="button" data-forecast-race="${i}" aria-pressed="${forecastRace===i}"><b>${ESCAPE(t.label)}</b><small>${ESCAPE(t.en)}</small></button>`).join('');
+ $('forecastRaces').querySelectorAll('button').forEach(b=>b.onclick=()=>{forecastRace=Number(b.dataset.forecastRace);variantCountry=FORECAST_GROUPS[forecastRace].range[0];renderCorruptionArchive()});
+ $('forecastBrief').innerHTML=`<div class="forecast-art"><div class="forecast-placeholder">${forecastSymbol()}<span>${ESCAPE(g.label)} 대표 이미지<br>이미지 제작 예정</span></div>${forecastImage(g.art,g.label+' 대표 이미지')}</div><div class="forecast-copy"><small>REPORT BY SERAPHINA</small><h2>세라피나의 보고서</h2><h3>${ESCAPE(g.title)}</h3><p>“${ESCAPE(g.report)}”</p></div>`;
+ $('awakenedResources').innerHTML=`<article class="forecast-resource"><div class="forecast-resource-art">${awakenedGraphic(r.shape)}${forecastImage(g.resource,r.name)}</div><div class="forecast-resource-copy"><small>${ESCAPE(r.race)} / ${ESCAPE(r.en)}</small><h3>${ESCAPE(r.name)}</h3><p>${ESCAPE(r.desc)}</p><div class="forecast-uses"><b>예상 활용처</b>${r.uses.split(' · ').map(u=>`<div>${ESCAPE(u)}</div>`).join('')}</div></div></article>`;
+ $('corruptionPicker').style.setProperty('--country-count',g.range.length);
+ $('corruptionPicker').innerHTML=g.range.map(i=>`<button type="button" data-variant-country="${i}" aria-pressed="${i===variantCountry}">${ESCAPE(NATIONS[i].short)}</button>`).join('');
+ $('corruptionPicker').querySelectorAll('button').forEach(b=>b.onclick=()=>{variantCountry=Number(b.dataset.variantCountry);renderCorruptionArchive()});
+ $('corruptionGrid').innerHTML=n.leaders.split(' · ').map((entry,j)=>{const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim(),p=FIGURE_DETAILS[name]||{},v=PERSONNEL_VARIANTS[n.id]?.[name];return `<article class="corruption-card"><header><small>${ESCAPE(n.short)} / ${String(j+1).padStart(2,'0')}</small><h3>${ESCAPE(p.displayName||name)}</h3><p>${ESCAPE(role)} · 기존 직책</p></header>${v?.image?`<img class="awakened-portrait" src="${ESCAPE(v.image)}" alt="${ESCAPE(name)} 변화 예상도" loading="lazy">`:''}<div class="corruption-record"><button type="button" data-variant-person="${j}">예상 기록 ↗</button></div></article>`}).join('');
+ $('corruptionGrid').querySelectorAll('[data-variant-person]').forEach(b=>b.onclick=()=>openFigurePoster(variantCountry,Number(b.dataset.variantPerson),'after'));
 }
-let conquestMode=false;
-function afterGraphic(shape){return shape==='crystal'?`<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M45 4 79 31 70 80 45 105 17 80 10 31Z" fill="#a93351" stroke="#f4b5c4" stroke-width="2"/><path d="M45 4 45 105 10 31 79 31 17 80 70 80Z" fill="none" stroke="#f6b6cc" opacity=".65"/><path d="m45 4 16 27-16 45-15-45Z" fill="#f1a0aa" opacity=".6"/></svg>`:`<svg viewBox="0 0 90 110" aria-hidden="true"><path d="M32 8h26v10H32z" fill="#bda180"/><path d="M35 18h20v24c0 9 25 16 25 36 0 21-16 27-35 27S10 99 10 78c0-20 25-27 25-36Z" fill="${shape==='elixir'?'#e6ded3':'#a53651'}" stroke="#f3d6c8" stroke-width="2"/><path d="M18 73Q45 62 72 73M30 23h30" fill="none" stroke="#f3d6c8" stroke-width="2"/><path d="M25 77v8q0 8 11 11" fill="none" stroke="#fff" opacity=".6" stroke-width="3"/></svg>`}
-function afterImage(n,key,fallback){const dedicated=AFTER_ART[n.id][key];const url=dedicated||lookupImageSlot('countries.'+n.id+'.'+fallback);return `style="--uploaded-image:url('${ESCAPE(url)}');${dedicated?'--ac-filter:none':''}"`}
-const conquestHeaders = [
- {selector:'#page-nations .chronicle-intro', title:'일식 아래,<br><em>달라진 여덟 세계.</em>', desc:'정복 이후의 국토와 도시, 주민의 생활 및 시설의 변화에 관한 가상 전망 기록입니다.', label:'.chronicle-issue', labelText:'동부대륙 · 정복 이후 국가 기록'},
- {selector:'#page-factions .fac2-introduction', title:'일식 아래의 <em>새로운 권력.</em>', desc:'재편된 통치 조직과 전력, 핵심 인물의 변화 및 특수 자원의 전략적 가치를 열람합니다.', label:'.fac2-overline', labelText:'POST-CONQUEST INTELLIGENCE — 08 KINGDOMS'}
-].map(x=>{const el=document.querySelector(x.selector);return {...x,el,originalTitle:el.querySelector('h1').innerHTML,originalDesc:el.querySelector('p').textContent,originalLabel:el.querySelector(x.label).textContent}});
-function updateConquestUI(){
- document.body.classList.toggle('after-archive',conquestMode);
- $('afterToggle').setAttribute('aria-pressed',String(conquestMode));$('afterToggle').textContent=conquestMode?'정복 이전':'정복 이후';
- $('afterToggle').title=conquestMode?'정복 이전 보기':'정복 이후 가상 전망 보기';
- $('topTitle').textContent=PAGE_NAMES[currentPage]+(conquestMode&&['nations','factions'].includes(currentPage)?' · 정복 이후':'');
- conquestHeaders.forEach(x=>{x.el.querySelector('h1').innerHTML=conquestMode?x.title:x.originalTitle;x.el.querySelector('p').textContent=conquestMode?x.desc:x.originalDesc;x.el.querySelector(x.label).textContent=conquestMode?x.labelText:x.originalLabel});
-}
-function renderConquestDetail(root,index,page){
- const n=NATIONS[index],d=AFTER_DATA[n.id],r=AFTER_RESOURCES[index<3?'human':index<6?'elf':'beast'];
- const nation=page==='nations',art=AFTER_ART[n.id],serial=String(index+1).padStart(2,'0');
- const heading=(no,title,en)=>`<div class="ac-heading"><h3>${no}. ${title}</h3><small>${en}</small></div>`;
- const card=(key,fallback,label,title,desc)=>`<article class="ac-card"><div class="ac-art" ${afterImage(n,key,fallback)} role="img" aria-label="${ESCAPE(title)}${art[key]?'':' — 기존 이미지 시안'}"></div><div class="ac-copy"><small>${label}</small><h3>${ESCAPE(title)}</h3><p>${ESCAPE(desc)}</p></div></article>`;
- const section=(no,title,en,content)=>`<section class="ac-section">${heading(no,title,en)}${content}</section>`;
- const grid=(...cards)=>`<div class="ac-grid">${cards.join('')}</div>`;
- const site2=n.id==='verdia'?'landmarks.4':['frijia','silvarion','etheria','selenia','azulon'].includes(n.id)?'landmarks.3':'landmarks.2';
- const resource=`<article class="ac-resource"><div class="ac-resource-art ${r.art?'has-image':''}" ${r.art?`style="--uploaded-image:url('${ESCAPE(r.art)}')"`:''}>${afterGraphic(r.shape)}</div><div class="ac-copy"><small>${r.en}</small><h3>${r.name}</h3><p>${r.desc}</p>${r.shape==='elixir'?'<div class="ac-grades"><span><b>하급 · 일반 수인산</b> — 영양 보충 및 피로 회복</span><span><b>중상급 · 상위 수인·대무녀산</b> — 마력 회복</span><span><b>최상급 · 고룡·용족 귀족산</b> — 치명상 치유 및 마력 증폭</span></div>':''}</div></article>`;
- const heroKey=nation?(art.nationHero?'nationHero':art.hero?'hero':'nationHero'):'hero';
- const hero=`<header class="ac-hero" ${afterImage(n,heroKey,nation?'hero':'factionHero')}><div class="ac-hero-inner"><span class="ac-hero-tag">POST-CONQUEST / ${serial} · 가상 전망</span><small>${nation?'TERRITORIAL CHRONICLE':'FACTION INTELLIGENCE'} · ${ESCAPE(n.kind)}</small><h2>${ESCAPE(n.name)}</h2><h3>${ESCAPE(d[0])}</h3><p>${ESCAPE(d[1])}</p><div class="ac-facts"><div><small>통치 전망</small><b>제국 통치 체계</b></div><div><small>수도</small><b>${ESCAPE(n.capital)}</b></div><div><small>특수 자원</small><b>${r.name}</b></div></div></div></header>`;
- const assessment=`<section class="ac-assessment"><small>IMPERIAL ASSESSMENT</small><h3>마왕군 종합 분석</h3><p>${ESCAPE(d[8])}</p></section>`;
- root.innerHTML=`<div class="ac-content embedded-conquest">${hero}${nation?
- section('01','영토와 지역 환경','LAND & CLIMATE',grid(card('landscape','landscape','TERRITORY',n.zone,n.geo),card('capital','capital','CAPITAL',n.capital,'기존 수도를 중심으로 정복 이후의 도시 행정과 기반 시설을 재편하는 전망입니다.')))+
- section('02','문명과 주민의 변화','CIVILIZATION & SOCIETY',card('culture','culture','SOCIAL TRANSITION','새로운 생활과 사회 질서',d[1]))+
- section('03','주요 시설의 변화','LANDMARKS',grid(card('site1','landmarks.1','PRIMARY SITE',d[4],d[5]),card('site2',site2,'SECONDARY SITE',d[6],d[7])))+
- section('04','새로운 자원','RESOURCE ARCHIVE',resource)
- :section('01','권력 구조와 조직의 재편','GOVERNANCE',card('governance','factionGovernance','GOVERNANCE','새로운 통치 질서',d[1]))+
- section('02','군사력과 방어 체계','MILITARY',card('army','factionArmy','MILITARY',d[2],d[3]))+
- section('03','핵심 인물의 변화','PERSONNEL ARCHIVE',`<p class="ac-personnel-note">${Object.values(AFTER_PERSONNEL[n.id]).every(p=>p.image)?'핵심 인물 3인의 정복 전·후 일러스트를 비교합니다. 세부 변화 기록은 추후 등록합니다.':'정복 전·후 비교 이미지 및 변화 기록은 추후 등록합니다.'}</p><div class="ac-personnel-grid">${renderAfterPersonnel(n)}</div>`)+
- section('04','종족별 특수 자원','RESOURCE ARCHIVE',resource)+assessment}
- <div class="ac-compare"><button type="button" data-conquest-link="${nation?'factions':'nations'}">↗ 정복 이후 ${nation?'세력 기밀록':'8대 제국'}</button><button type="button" data-conquest-before>↶ 정복 이전으로 전환</button></div><p class="ac-note">가상 전망 · 신규 일러스트와 상세 설정 등록 전에는 기존 이미지를 색상 보정하여 표시합니다.</p></div>`;
- root.querySelectorAll('[data-after-person]').forEach(b=>b.onclick=()=>openFigurePoster(index,Number(b.dataset.afterPerson)));
- root.querySelector('[data-conquest-link]').onclick=()=>{activeChronicle=activeFaction=index;showPage(nation?'factions':'nations')};
- root.querySelector('[data-conquest-before]').onclick=toggleAfter;
-}
-function toggleAfter(){
- const index=currentPage==='nations'?activeChronicle:currentPage==='factions'?activeFaction:currentPage==='continent'?selectedIndex:activeChronicle;
- conquestMode=!conquestMode;activeChronicle=activeFaction=index;updateConquestUI();renderNationSlots();renderFactionDetail();
-}
-$('afterToggle').onclick=toggleAfter;
 
 $('sideNav').querySelectorAll('button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));document.querySelectorAll('[data-council-nav]').forEach(b=>b.onclick=()=>showPage(b.dataset.councilNav));
 makeMap('continentMap');applyImageSlots($('continentMap'));
