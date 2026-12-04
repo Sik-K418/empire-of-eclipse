@@ -1490,6 +1490,15 @@ body{background:var(--bg);color:var(--cream)}body.has-image{background:linear-gr
 #page-corruption .corruption-picker{grid-template-columns:repeat(var(--country-count,3),minmax(0,1fr));gap:7px}#page-corruption .corruption-picker button{white-space:normal;word-break:keep-all;background:#241f27;border-color:#70534c;color:#d6bdab}#page-corruption .corruption-picker button[aria-pressed=true]{background:#56343d;border-color:#c9a17c;color:#f8e4cb}#page-corruption .corruption-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#page-corruption .corruption-card{border-color:#76534f;background:#211a23}#page-corruption .corruption-card header{padding:12px}#page-corruption .corruption-card header h3{font-size:clamp(15px,2vw,23px)}#page-corruption .corruption-card header p{font-size:11px;word-break:keep-all}#page-corruption .corruption-card header small{color:#b59a80;font-size:10px}#page-corruption .awakened-portrait{aspect-ratio:832/1216;object-fit:contain;display:block;width:100%;height:auto}#page-corruption .corruption-record{padding:10px}#page-corruption .corruption-record button{width:100%;white-space:normal;font-size:12px}.forecast-disclaimer{font-size:12px;color:#a9978a;border-top:1px solid var(--fr-line);padding-top:17px;line-height:1.8}
 @media(max-width:650px){.forecast-brief{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:12px}.forecast-copy h2{font-size:20px}.forecast-copy h3{font-size:12px;margin-bottom:10px}.forecast-copy p{font-size:12px;padding-top:10px}.forecast-copy small{font-size:8px;letter-spacing:0}.forecast-races button{padding:12px 3px}.forecast-races button small{font-size:8px;letter-spacing:0}.forecast-mast{font-size:8px;letter-spacing:.4px}#page-corruption .forecast-resource{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}.forecast-resource-copy p,.forecast-uses div{font-size:12px}.forecast-resource-copy small{font-size:8px;letter-spacing:0}#page-corruption .corruption-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#page-corruption .corruption-card header{padding:7px 5px}#page-corruption .corruption-card header p{font-size:10px}#page-corruption .corruption-card header small{font-size:8px}#page-corruption .corruption-record{padding:5px}#page-corruption .corruption-record button{font-size:10px;padding:8px 3px}}
 </style>
+<style id="forecast-visible-personnel-v5">
+#page-corruption .corruption-card{display:flex;flex-direction:column}
+#page-corruption .corruption-record{display:flex;flex:1;flex-direction:column;gap:12px;padding:clamp(12px,1.6vw,20px)}
+#page-corruption .forecast-person-summary{display:grid;gap:7px;word-break:keep-all;overflow-wrap:anywhere}
+#page-corruption .forecast-person-summary small{color:#d8af91;font-size:11px;letter-spacing:.04em;font-weight:700}
+#page-corruption .forecast-person-summary p{font-size:13px;line-height:1.8;margin:0 0 8px;color:#e0cfc5}
+#page-corruption .corruption-record button{margin-top:auto}
+@media(max-width:650px){#page-corruption .corruption-grid{grid-template-columns:1fr;gap:16px}#page-corruption .corruption-card header{padding:14px}#page-corruption .corruption-card header h3{font-size:21px}#page-corruption .corruption-card header p{font-size:13px}#page-corruption .corruption-record{padding:15px}#page-corruption .corruption-record button{font-size:13px;padding:12px}}
+</style>
 </head>
 <body data-image-slot="siteBackground">
 <!-- 첫 진입: 마왕성의 흑철 관문 -->
@@ -3277,6 +3286,17 @@ function openFigurePoster(i,j,state="normal"){
  $('figureProfileData').hidden=!basics.length;
  $('figureProfileSections').innerHTML=details.map(([key,label])=>`<section class="figure-profile-section"><h3>${label}</h3><p>${ESCAPE(profile[key])}</p></section>`).join('');
  $('figureProfilePending').hidden=!!(basics.length||details.length||String(profile.description||'').trim());
+ if(isAfter){
+  const change=FORECAST_PERSONNEL[name];
+  $('figurePosterDescription').hidden=true;$('figurePosterQuote').hidden=true;
+  $('figureProfileRole').textContent='정복 전망 · 변화 예상 기록';
+  $('figureProfileData').hidden=true;$('figureProfilePending').hidden=true;
+  $('figureChangeRecord').hidden=false;
+  $('figureChangeRecord').querySelector('h3').textContent=change?.[0]||'각성 특성';
+  $('figureChangeText').textContent=change?.[1]||variantNote(n,variant);
+  $('figureChangeRecord').querySelector('small').textContent='정복 전 사전 분석 · 실제 변화와 활용 방향은 미확정입니다.';
+  $('figureProfileSections').innerHTML=change?`<section class="figure-profile-section"><h3>복식 변화 · 시각 자료</h3><p>${ESCAPE(change[2])}</p></section><section class="figure-profile-section"><h3>분석 기준</h3><p>변화 예상 일러스트와 종족별 특성에 근거한 전망입니다. 기존 인물 정보는 인물 열람에서 확인할 수 있습니다.</p></section>`:'';
+ }
  const all=NATIONS.flatMap((nation,ni)=>nation.leaders.split(' · ').map((_,nj)=>[ni,nj]));
  const index=all.findIndex(([ni,nj])=>ni===i&&nj===j);
  $('figureProfilePosition').textContent=String(index+1).padStart(2,'0')+' / '+String(all.length).padStart(2,'0');
@@ -3496,6 +3516,128 @@ const PERSONNEL_VARIANTS = {
     }
   }
 };
+const FORECAST_PERSONNEL = {
+  "셀레스티아": [
+    "신성력 반전 · 전성기 고정",
+    "인간 공통의 마기 문양으로 노화가 멈추고 전성기 외형을 유지하는 변화가 예상됩니다. 신성력이 마기로 반전되면 타락 성수와 관련된 치유·정화 연구의 핵심 사례가 됩니다.",
+    "백금발과 성녀의 상징을 유지하되 암흑 성의로 변화하는 모습입니다."
+  ],
+  "발레리아": [
+    "타락 발키리 · 신체 강화",
+    "전성기 고정과 신체 능력 강화가 예상됩니다. 조국과 부하를 우선하는 성향이 정복 상황에서 중요한 변수이며, 기존 성기사단의 전투 경험은 타락 발키리 운용의 기반이 될 수 있습니다.",
+    "성기사단의 갑주와 문장을 마계식으로 변형한 장비입니다."
+  ],
+  "엘레오노라": [
+    "귀족 권위의 변화 · 전성기 고정",
+    "기존 귀족 질서가 흔들리는 상황에서 인간 공통의 마기 문양과 전성기 고정이 예상됩니다. 강한 계급 의식과 남성에 대한 멸시가 새로운 질서와 충돌할 수 있습니다.",
+    "귀족 예복의 고급 소재와 어두운 장식을 살린 변화 예상 복식입니다."
+  ],
+  "이리나": [
+    "황실 권위의 변화 · 전성기 고정",
+    "냉철한 야심과 황실의 권위를 지닌 인물로, 정복에 따른 정치적 지위 변화가 주요 변수입니다. 인간 공통의 마기 문양으로 노화 정지와 전성기 유지가 예상됩니다.",
+    "황실 예복의 장식과 마계풍 흑금색을 결합한 예상 복식입니다."
+  ],
+  "레오나": [
+    "흑휘 검술 · 신체 강화",
+    "성휘 검술과 제국 마법에 마기를 융합하는 흑휘 기사 전력의 핵심 후보입니다. 전성기 고정과 신체 능력 강화가 더해질 경우 기존 기동·돌격 능력을 활용할 수 있습니다.",
+    "성휘기사단의 갑주를 바탕으로 한 암흑 기사 장비입니다."
+  ],
+  "세실리아": [
+    "귀족 특권의 변화 · 전성기 고정",
+    "기존 사치와 가문의 특권에 의존하는 인물로, 상류층 권위의 변화가 중요한 관찰 요소입니다. 인간 공통의 마기 문양과 전성기 유지가 예상됩니다.",
+    "아스트리아 귀족 드레스의 화려한 장식에 마계풍 색채를 더한 예상 복식입니다."
+  ],
+  "에밀리아": [
+    "마력 봉인 · 왕실 마력 변화",
+    "기존 마력의 봉인 여부가 왕실 마법 운용을 결정하는 중요한 변수입니다. 인간 공통의 전성기 고정과 마기 감응, 기존 왕실 마법과 흑마법의 융합 가능성을 검토합니다.",
+    "왕실 마법 예복과 암흑 마도 장식의 변형입니다."
+  ],
+  "이졸데": [
+    "마력 제어 · 흑마법 연구",
+    "마력 봉인 및 마기 감응에 따른 제어 능력 변화가 관찰 대상입니다. 대마탑의 마법공학과 연금술 지식을 활용한 흑마법 연구 가능성이 있습니다.",
+    "대마탑주의 로브에 마계식 마도 장식을 더한 예상 복식입니다."
+  ],
+  "클로에": [
+    "마기 감응 · 마법 적응",
+    "기존 마법 재능과 인간 공통의 전성기 유지 특성이 주요 관찰 대상입니다. 새로운 마력에 대한 적응은 예상 가능하나 구체적인 강화 효과는 확정되지 않았습니다.",
+    "왕립 대마법학원 제복을 바탕으로 한 마도 복식의 변형입니다."
+  ],
+  "아우렐리아": [
+    "비전 마력 · 정기 흡수 체질",
+    "선택받은 엘프에게 나타나는 정기 흡수 체질의 각성으로 마력과 역량이 상승할 가능성이 있습니다. 고순도 비전 마력은 음마정석과 고위 마법의 연구 가치가 높습니다.",
+    "하이엘프의 궁정 양식을 유지하는 변화 예상 복식입니다."
+  ],
+  "루시엘": [
+    "타락 비전 기사단 · 마기 융합",
+    "궁정 대마법사의 비전 마법에 마기가 융합되는 전투 형태가 예상됩니다. 타락 비전 기사단의 지휘와 고위 마법 전력으로의 활용은 마왕의 결정에 따릅니다.",
+    "비전 마법 예복과 마계식 장비의 결합입니다."
+  ],
+  "엘리시아": [
+    "하이엘프 · 정기 흡수 체질",
+    "하이엘프 공통의 정기 흡수 체질과 고순도 마력 강화가 예상되는 범위입니다. 제공된 정복 원문에는 원로원 영애의 이름이 세라피나로 되어 있어 개별 변화는 확정하지 않습니다.",
+    "기존 등록 이미지에 나타난 변화 형태를 참고합니다."
+  ],
+  "아르테미아": [
+    "월광 영력 · 정기 흡수 체질",
+    "선택받은 엘프의 정기 흡수 체질 각성 시 영력과 역량의 상승이 예상됩니다. 월광 신성력과 영적 감응망의 변화는 성역의 회복 기능에도 영향을 줄 수 있습니다.",
+    "월광 제례 성의와 남보라색 마력의 조화를 살린 예상 복식입니다."
+  ],
+  "미리엘": [
+    "월광 무녀 · 영력 각성",
+    "선택받은 무녀에게 나타나는 정기 흡수 체질과 영력 강화가 관찰 대상입니다. 기존 월광 신앙과 결계 유지에 관한 지식도 중요한 자산입니다.",
+    "월광 무녀의 전통 복식을 바탕으로 한 변화 예상 형태입니다."
+  ],
+  "카엘라": [
+    "암월 특수부대 · 전투 역량",
+    "은월 수호대의 전투 경험을 활용해 암월 특수부대로 재편할 가능성이 있습니다. 구체적 임무와 소속은 정복 이후의 선택에 따릅니다.",
+    "은월 수호대의 전투복을 기반으로 한 암월 장비입니다."
+  ],
+  "실피아": [
+    "세계수 교감 · 생명력 각성",
+    "선택받은 우드엘프의 정기 흡수 체질은 생명력과 자연 친화력을 높이는 특성이 있습니다. 세계수와의 교감은 자연 마력 및 회복 자원의 연구에 중요한 요소입니다.",
+    "세계수 왕실 복식의 자연 소재와 마계풍 장식이 대비되는 예상 형태입니다."
+  ],
+  "리아나": [
+    "드루이드 마법 · 자연 친화력",
+    "우드엘프 공통 각성에 따른 자연 친화력 변화가 예상됩니다. 식물 마법과 희귀 약초에 대한 전문 지식은 세계수 영약 및 자연 마력 연구에 활용할 수 있습니다.",
+    "드루이드 의복의 식물 장식과 자연 소재를 유지한 예상 형태입니다."
+  ],
+  "세레나": [
+    "원시 정령 · 척후 전력",
+    "원시 정령과의 교감 능력은 정령 부대 및 숲의 정찰 전력과 연계할 수 있습니다. 우드엘프 공통의 생명력과 자연 친화력 변화는 각성 여부에 따라 달라집니다.",
+    "정령사의 자연 친화적 복식을 바탕으로 한 변화입니다."
+  ],
+  "아줄리아": [
+    "청룡 용력 · 생명력",
+    "청룡의 고유 용력과 생명력은 용인 계열의 주요 분석 대상입니다. 개별 각성 조건과 정복 이후 변화는 원문 미확인으로 미확정입니다.",
+    "기존 청룡 용인 변화 일러스트를 참고합니다."
+  ],
+  "밀레아": [
+    "수인 영력 · 생명력",
+    "수인 계열의 고유 생명력과 영력 변화가 공통 분석 대상입니다. 개별 각성 조건과 정복 이후 역할은 원문 미확인으로 미확정입니다.",
+    "기존 무녀 변화 일러스트를 참고합니다."
+  ],
+  "울리카": [
+    "수인 신체 능력 · 전투 전력",
+    "수인의 신체 능력과 기존 지상 전력의 활용 가능성을 검토합니다. 개별 각성 효과와 정복 이후 역할은 원문 미확인으로 미확정입니다.",
+    "기존 수인 전투 복식의 변화 일러스트를 참고합니다."
+  ],
+  "프리지아": [
+    "백룡 용력 · 생명력",
+    "백룡의 고유 용력과 생명력은 용인 계열의 주요 분석 대상입니다. 개별 각성 조건과 정복 이후 변화는 원문 미확인으로 미확정입니다.",
+    "기존 백룡 왕실 변화 일러스트를 참고합니다."
+  ],
+  "설화": [
+    "백여우 영력 · 생명력",
+    "백여우 수인의 영력과 생명력에 대한 공통 전망입니다. 개별 각성 조건과 정복 이후 역할은 원문 미확인으로 미확정입니다.",
+    "기존 백여우 무녀 변화 일러스트를 참고합니다."
+  ],
+  "미엘": [
+    "수인 생명력 · 마력 특성",
+    "수인 고유의 생명력과 마력 특성에 대한 공통 전망입니다. 개별 각성 조건과 정복 이후 역할은 원문 미확인으로 미확정입니다.",
+    "기존 시녀 변화 일러스트를 참고합니다."
+  ]
+};
 const VARIANT_TRAITS={luminus:'인간의 마기 각성 · 생명력 및 신체 강화',astria:'인간의 마기 각성 · 생명력 및 신체 강화',etheria:'인간의 마기 각성 · 생명력 및 마력 변화',silvarion:'하이엘프의 마력 각성 · 비전 마법 변화',selenia:'월광 엘프의 영력 각성 · 감응 능력 변화',verdia:'우드엘프의 자연 마력 각성 · 생명력 변화'};
 const variantNote=(n,v)=>v.record||VARIANT_TRAITS[n.id]||'타락 형태의 외형 비교 기록 · 세부 능력 변화 미등록';
 const AWAKENED_RESOURCES=[{"race": "인간", "name": "타락 성수", "en": "CORRUPTED HOLY WATER", "desc": "마기가 농축된 특수 마력액.", "uses": "마족의 상처 및 피로 회복 · 고급 연금술 재료", "shape": "potion"}, {"race": "엘프", "name": "음마정석", "en": "CRIMSON MANA CRYSTAL", "desc": "고순도 마력이 응축된 투명한 진홍빛 결정.", "uses": "마정석 화폐 · 차원문 및 결계 유지 · 마법 증폭 · 마도구 제작", "shape": "crystal"}, {"race": "용인·수인", "name": "마력 성유", "en": "MANA ELIXIR", "desc": "고농도 마력을 함유한 유백색 특수 영약.", "uses": "영양 공급 · 마력 회복 · 등급에 따른 치명상 치유", "shape": "elixir"}];
@@ -3512,12 +3654,12 @@ function renderCorruptionArchive(){
  const g=FORECAST_GROUPS[forecastRace],n=NATIONS[variantCountry],r=AWAKENED_RESOURCES[forecastRace];
  $('forecastRaces').innerHTML=FORECAST_GROUPS.map((t,i)=>`<button type="button" data-forecast-race="${i}" aria-pressed="${forecastRace===i}"><b>${ESCAPE(t.label)}</b><small>${ESCAPE(t.en)}</small></button>`).join('');
  $('forecastRaces').querySelectorAll('button').forEach(b=>b.onclick=()=>{forecastRace=Number(b.dataset.forecastRace);variantCountry=FORECAST_GROUPS[forecastRace].range[0];renderCorruptionArchive()});
- $('forecastBrief').innerHTML=`<div class="forecast-art"><div class="forecast-placeholder">${forecastSymbol()}<span>${ESCAPE(g.label)} 대표 이미지<br>이미지 제작 예정</span></div>${forecastImage(g.art,g.label+' 대표 이미지')}</div><div class="forecast-copy"><small>REPORT BY SERAPHINA</small><h2>세라피나의 보고서</h2><h3>${ESCAPE(g.title)}</h3><p>“${ESCAPE(g.report)}”</p></div>`;
+ $('forecastBrief').innerHTML=`<div class="forecast-art"><div class="forecast-placeholder">${forecastSymbol()}<span>${ESCAPE(g.label)} 대표 이미지</span></div>${forecastImage(g.art,g.label+' 대표 이미지')}</div><div class="forecast-copy"><small>REPORT BY SERAPHINA</small><h2>세라피나의 보고서</h2><h3>${ESCAPE(g.title)}</h3><p>“${ESCAPE(g.report)}”</p></div>`;
  $('awakenedResources').innerHTML=`<article class="forecast-resource"><div class="forecast-resource-art">${awakenedGraphic(r.shape)}${forecastImage(g.resource,r.name)}</div><div class="forecast-resource-copy"><small>${ESCAPE(r.race)} / ${ESCAPE(r.en)}</small><h3>${ESCAPE(r.name)}</h3><p>${ESCAPE(r.desc)}</p><div class="forecast-uses"><b>예상 활용처</b>${r.uses.split(' · ').map(u=>`<div>${ESCAPE(u)}</div>`).join('')}</div></div></article>`;
  $('corruptionPicker').style.setProperty('--country-count',g.range.length);
  $('corruptionPicker').innerHTML=g.range.map(i=>`<button type="button" data-variant-country="${i}" aria-pressed="${i===variantCountry}">${ESCAPE(NATIONS[i].short)}</button>`).join('');
  $('corruptionPicker').querySelectorAll('button').forEach(b=>b.onclick=()=>{variantCountry=Number(b.dataset.variantCountry);renderCorruptionArchive()});
- $('corruptionGrid').innerHTML=n.leaders.split(' · ').map((entry,j)=>{const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim(),p=FIGURE_DETAILS[name]||{},v=PERSONNEL_VARIANTS[n.id]?.[name];return `<article class="corruption-card"><header><small>${ESCAPE(n.short)} / ${String(j+1).padStart(2,'0')}</small><h3>${ESCAPE(p.displayName||name)}</h3><p>${ESCAPE(role)} · 기존 직책</p></header>${v?.image?`<img class="awakened-portrait" src="${ESCAPE(v.image)}" alt="${ESCAPE(name)} 변화 예상도" loading="lazy">`:''}<div class="corruption-record"><button type="button" data-variant-person="${j}">예상 기록 ↗</button></div></article>`}).join('');
+ $('corruptionGrid').innerHTML=n.leaders.split(' · ').map((entry,j)=>{const name=entry.split(' ').slice(-1)[0],role=entry.slice(0,entry.length-name.length).trim(),p=FIGURE_DETAILS[name]||{},v=PERSONNEL_VARIANTS[n.id]?.[name];return `<article class="corruption-card"><header><small>${ESCAPE(n.short)} / ${String(j+1).padStart(2,'0')}</small><h3>${ESCAPE(p.displayName||name)}</h3><p>${ESCAPE(FORECAST_PERSONNEL[name]?.[0]||'변화 예상')}</p></header>${v?.image?`<img class="awakened-portrait" src="${ESCAPE(v.image)}" alt="${ESCAPE(name)} 변화 예상도" loading="lazy">`:''}<div class="corruption-record"><div class="forecast-person-summary"><small>예상 각성 및 변화</small><p>${ESCAPE(FORECAST_PERSONNEL[name]?.[1]||"개별 변화 미확정")}</p><small>복식 변화</small><p>${ESCAPE(FORECAST_PERSONNEL[name]?.[2]||"기존 일러스트 참고")}</p></div><button type="button" data-variant-person="${j}">상세 기록 ↗</button></div></article>`}).join('');
  $('corruptionGrid').querySelectorAll('[data-variant-person]').forEach(b=>b.onclick=()=>openFigurePoster(variantCountry,Number(b.dataset.variantPerson),'after'));
 }
 
